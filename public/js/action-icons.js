@@ -32,7 +32,7 @@ export function actionGlyph(label,id=''){
  if(/move earlier|^↑$/.test(s))return 'up';if(/move later|^↓$/.test(s))return 'down';
  if(/previous|^back$|^←$/.test(s))return 'back';if(/next|continue|^→$/.test(s))return 'arrow';
  if(/pause animation|animation off/.test(s))return 'pause';if(/play animation/.test(s))return 'play';
- if(/refresh|check connection/.test(s))return 'refresh';if(/export|download/.test(s))return 'download';
+ if(/open spreadsheet/.test(s))return 'north';if(/refresh|check connection/.test(s))return 'refresh';if(/export|download/.test(s))return 'download';
  if(/upload/.test(s))return 'upload';if(/copy/.test(s))return 'copy';if(/enlarge/.test(s))return 'expand';
  if(/send|submit/.test(s))return 'send';if(/email/.test(s)&&!/confirm|subscribe/.test(s))return 'mail';
  if(/activate/.test(s))return 'usercheck';if(/confirm|update status/.test(s))return 'check';
