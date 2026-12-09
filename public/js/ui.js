@@ -1,3 +1,4 @@
+import {setupIconActions} from './action-icons.js';
 import {setupFeedback} from './interaction.js';
 
 export const $=s=>document.querySelector(s);
@@ -29,3 +30,5 @@ export function detail(row,kind){
 }
 
 setupFeedback();
+
+if(typeof document!=='undefined')setupIconActions();

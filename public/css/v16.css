@@ -97,3 +97,19 @@ body{background:#f5f8fc}h1,h2,h3{font-weight:750}a,button,input,select,textarea{
 .public .advisor-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),360px))}
 .public .site-main,#view{min-width:0}.admin .admin-welcome{background:#102644!important;color:#fff;border-color:#25456c}.admin .admin-welcome h2{color:#fff}.admin .admin-welcome p,.admin .admin-welcome .eyebrow{color:#d5e6fa}
 @media(max-width:760px){.public .aisa-page-heading,.public .aisa-page-heading--home{grid-template-columns:minmax(0,1fr);min-height:0;padding:24px 20px;gap:15px;border-radius:14px}.public .aisa-page-heading--home h1{font-size:clamp(36px,9vw,50px)}.public .aisa-page-heading:not(.aisa-page-heading--home) .aisa-heading-visual{display:none}.public .aisa-heading-visual .ai-stage{max-width:230px}.public .aisa-heading-visual .ai-orbit{max-height:205px}.public .aisa-service-rail{min-height:0;padding:19px;gap:10px}.public .about-editorial{grid-template-columns:minmax(0,1fr)}.public .editorial-metrics,.public .directory-stat{padding:13px 9px}}
+
+/* Shared icon commands; navigation labels and filter choices remain readable. */
+.action-name{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
+body .icon-action{display:inline-flex;position:relative;align-items:center;justify-content:center;gap:0;min-width:44px!important;min-height:44px!important;width:44px!important;max-width:44px!important;height:44px!important;padding:0!important;flex:0 0 44px!important;line-height:1;vertical-align:middle}
+body .icon-action svg{width:21px;height:21px;flex:none;pointer-events:none}
+body .icon-action .button-spinner{width:19px;height:19px}
+body .icon-action:focus-visible{outline:2px solid #155bc7;outline-offset:3px}
+body .icon-action:active:not(:disabled){transform:scale(.96)}
+body .icon-action:disabled{opacity:.55;cursor:not-allowed}
+.public .aisa-page-heading .icon-action:focus-visible{outline-color:#a9d9ff}
+.public .aisa-heading-actions .icon-action{width:52px!important;height:52px!important;min-width:52px!important;min-height:52px!important;max-width:52px!important;flex-basis:52px!important}
+.action-tooltip{position:fixed;z-index:20000;max-width:min(260px,calc(100vw - 12px));pointer-events:none;padding:7px 10px;background:#102644;color:white;border:1px solid #7091b5;border-radius:6px;font:500 12px/1.4 system-ui,sans-serif;overflow-wrap:anywhere}
+body .nav-toggle.icon-action,body .mobile-only.icon-action{display:none}
+@media(max-width:900px){.public .nav-toggle.icon-action{display:inline-flex}}
+@media(max-width:760px){.admin .mobile-only.icon-action{display:inline-flex}}
+@media(prefers-reduced-motion:reduce){body .icon-action:active{transform:none}}

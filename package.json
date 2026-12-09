@@ -1,7 +1,7 @@
 {
   "name": "aisa-uitm-web",
   "private": true,
-  "version": "16.0.0-preview",
+  "version": "16.8.0",
   "type": "module",
   "scripts": {
     "build": "node scripts/build-static.mjs",
@@ -9,8 +9,9 @@
     "test": "node tests/club-rules.mjs",
     "test:direct": "node migration/google-direct/core.test.mjs && node migration/google-direct/client.test.mjs",
     "test:vanilla": "node --test tests/vanilla-sync.test.mjs",
-    "test:all": "npm test && npm run test:direct && npm run test:vanilla && npm run test:registration && npm run test:hci && npm run build",
+    "test:all": "npm test && npm run test:direct && npm run test:vanilla && npm run test:registration && npm run test:hci && npm run test:icons && npm run build",
     "test:registration": "node --test tests/registration.test.mjs",
-    "test:hci": "node --test tests/hci-source.test.mjs"
+    "test:hci": "node --test tests/hci-source.test.mjs",
+    "test:icons": "node --test tests/action-icons.test.mjs"
   }
 }

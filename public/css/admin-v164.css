@@ -41,3 +41,5 @@
 @media(max-width:760px){.admin .editor-actions{bottom:-16px}.admin .sync-actions .sync-meter{flex-basis:auto}.admin .module-tabs{scroll-padding-inline:8px}}
 
 .admin .workspace>aside .brand small{font-size:10px;max-width:130px;white-space:normal;line-height:1.3}
+
+.admin .workspace>aside .sidebar-end .icon-action{width:44px!important;margin-left:8px;background:#284e7e!important;color:#fff}.admin .record-actions,.admin .table-actions{gap:8px}.admin .icon-action.danger,.admin .icon-action.confirm-danger{color:#a22532;background:#fff0f1;border:1px solid #eccbd1}.admin .icon-action.confirm-danger{color:white;background:#b42335!important}.admin .icon-action:focus-visible{outline-offset:3px}
