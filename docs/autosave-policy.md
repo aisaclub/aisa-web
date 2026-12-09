@@ -1,0 +1,2 @@
+# Three-second auto-save
+Existing activities, notices, advisors, committee appointments, ordinary settings and verified member profile changes save after 3 seconds of inactivity. No initial writes; invalid forms pause; serial writes; errors retain edits with Retry save. New public records, committee appointments, membership status changes, verified admin corrections, email changes, academic-session/recruitment changes, registration, renewal, and email sending retain deliberate confirmation. No changes to database schema. Existing 60-second data sync is independent.
