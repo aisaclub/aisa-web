@@ -19,7 +19,7 @@ export function renderAisaEmail(subject,message,kind){
  const info=EMAIL_TYPES[kind]||EMAIL_TYPES.committee_message,e=escape;
  const member=['membership_welcome','membership_access'].includes(kind),pref=['subscribe_confirm','unsubscribe_confirm'].includes(kind),privateType=member||pref;
  const token=member?String(message).match(/https:\/\/aisa-club\.pages\.dev\/#membership\/[a-f0-9]{64}(?![a-f0-9])/i):pref?String(message).match(/https:\/\/aisa-club\.pages\.dev\/#notice-confirm\/[a-f0-9]{64}(?![a-f0-9])/i):null;
- const ref=String(message).match(/(?:Application|Membership) reference:\s*(AISA-\d{4}-(?:[A-F0-9]{16}|\d{10}))/i);
+ const ref=String(message).match(/(?:Application|Membership) reference:\s*(MEM[0-9]{6}|AISA-\d{4}-(?:[A-F0-9]{16}|\d{10}))/i);
  let copy=String(message);for(const m of [token,ref])if(m)copy=copy.replace(m[0],'');
  copy=copy.replace(/https:\/\/aisa-club\.pages\.dev\/#(?:membership|notice-confirm)\/[a-f0-9]{64}/gi,'[Private link omitted]');
  const title=String(subject).replace(/^AISA\s*\|\s*/,'').trim()||info[1];
