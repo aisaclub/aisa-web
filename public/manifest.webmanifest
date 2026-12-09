@@ -1,13 +1,13 @@
 {
   "id": "/",
-  "name": "Artificial Intelligent Student Association",
+  "name": "Artificial Intelligence Student Association",
   "short_name": "AISA",
   "description": "AISA UiTM Jasin student club",
-  "start_url": "/#home",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#f4f7fb",
-  "theme_color": "#f4f7fb",
+  "theme_color": "#102644",
   "icons": [
     {
       "src": "/aisa-app-icon.svg",
