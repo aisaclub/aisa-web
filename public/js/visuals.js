@@ -1,5 +1,21 @@
 
 const paths={
+ monitor:'<rect x="3" y="3" width="18" height="14" rx="2"/><path d="M12 17v4M8 21h8"/>',
+ layers:'<path d="m12 3 10 5-10 5L2 8l10-5Zm-10 9 10 5 10-5M2 16l10 5 10-5"/>',
+ clipboard:'<rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="2" width="6" height="5" rx="1"/><path d="m9 13 2 2 4-4"/>',
+ trophy:'<path d="M8 3h8v7a4 4 0 0 1-8 0V3ZM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 14v5M8 21h8"/>',
+ medal:'<circle cx="12" cy="15" r="5"/><path d="m7 11-4-8h5l4 7 4-7h5l-4 8m-7 8-2 3 4-1 4 1-2-3"/>',
+ certificate:'<path d="M14 2H5v20h14V7l-5-5Zm0 0v6h5M8 12h8m-8 4h4"/><path d="m13 17 2 2 3-4"/>',
+ book:'<path d="M12 5C9 3 5 3 2 4v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-3-1-7-1-10 1Zm0 0v15"/>',
+ mic:'<rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-3 0h6"/>',
+ ticket:'<path d="M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4V6Zm12 0v3m0 2v2m0 2v3"/>',
+ wallet:'<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 7V5l14-3v3m4 5h-6a2 2 0 0 0 0 4h6"/><circle cx="16" cy="12" r=".6"/>',
+ chart:'<path d="M3 3v18h18M7 17v-5m5 5V8m5 9V4"/>',
+ handshake:'<path d="m2 9 4-5 6 2 6-2 4 5-5 7-5 4-5-4-5-7Zm5-2 4 4 3-3 5 5M6 15l3-3m0 6 3-3m2 4 2-2"/>',
+ lightbulb:'<path d="M9 18h6m-5 4h4M8 15a7 7 0 1 1 8 0l-1 3H9l-1-3Z"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>',
+ message:'<path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-6 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M7 9h10M7 13h7"/>',
+
  spark:'<path d="M12 2l2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7L12 2Z"/>',
  arrow:'<path d="M5 12h14m-6-6 6 6-6 6"/>',
  north:'<path d="M6 18 18 6M7 6h11v11"/>',

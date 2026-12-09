@@ -312,3 +312,15 @@ dialog.academic-dialog{width:min(700px,calc(100% - 28px));padding:0;max-height:9
 .public .recruitment-cta .hero-primary{background:#eff7ff;color:#102644;border:1px solid #d9edff;min-height:44px;white-space:normal}
 .public .recruitment-cta small{color:#d5e6fa;font-size:12px}
 @media(max-width:540px){.public .recruitment-cta{gap:14px;margin-top:20px}.public .recruitment-cta-action{width:100%}.public .recruitment-cta-action .btn{width:100%}}
+
+
+/* Compact editorial highlights: distinct contextual glyphs, quiet dividers. */
+.public .activity-highlights{gap:0}
+.public .activity-highlights li{border:0;border-bottom:1px solid #e4ebf3;border-radius:0;background:transparent;padding:15px 2px;gap:13px}
+.public .activity-highlights li:first-child{padding-top:4px}
+.public .activity-highlights li:last-child{border-bottom:0;padding-bottom:3px}
+.public .activity-highlight-mark{width:36px;height:36px;border-radius:10px;background:#e7effb;color:#185294}
+.public .activity-highlight-mark svg{width:20px;height:20px}
+.public .activity-highlights h3{font-size:15px;line-height:1.4;margin:1px 0 5px}
+.public .activity-highlights p{font-size:14px;line-height:1.6}
+@media(max-width:540px){.public .activity-highlights li{padding:12px 0;gap:10px}.public .activity-highlight-mark{width:32px;height:32px}.public .activity-highlight-mark svg{width:18px;height:18px}}
