@@ -43,3 +43,25 @@
 .admin .workspace>aside .brand small{font-size:10px;max-width:130px;white-space:normal;line-height:1.3}
 
 .admin .workspace>aside .sidebar-end .icon-action{width:44px!important;margin-left:8px;background:#284e7e!important;color:#fff}.admin .record-actions,.admin .table-actions{gap:8px}.admin .icon-action.danger,.admin .icon-action.confirm-danger{color:#a22532;background:#fff0f1;border:1px solid #eccbd1}.admin .icon-action.confirm-danger{color:white;background:#b42335!important}.admin .icon-action:focus-visible{outline-offset:3px}
+
+
+/* Member rows retain readable status and stable actions; use card layout on phones. */
+.admin .table-wrap td[data-label="Status"],.admin .table-wrap th{white-space:nowrap}
+.admin .table-wrap td[data-label="Status"] .tag{white-space:nowrap;overflow-wrap:normal;word-break:normal;max-width:none}
+.admin .table-wrap td[data-label="Membership ID"],.admin .table-wrap td[data-label="Academic session"]{white-space:nowrap;font-variant-numeric:tabular-nums}
+.admin .table-wrap td[data-label="Actions"]{min-width:156px}
+.admin .table-wrap td[data-label="Email"]{overflow-wrap:anywhere}
+.admin .table-actions{flex-wrap:nowrap}
+.admin .login-card{width:min(440px,calc(100% - 32px));max-width:440px;gap:14px}
+.admin .login-card .password-field{display:flex;align-items:center;gap:8px;margin-top:-8px}
+.admin .login-card .password-field input{min-width:0;flex:1}
+.admin .login-card .login-submit{width:100%;min-height:48px;justify-content:center}
+.admin .login-card .login-back{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;font-size:13px}
+.admin .login-back svg{transform:rotate(180deg)}
+.admin .login-card #login-note:empty{display:none}
+.admin .login-card #login-note:not(:empty){color:#a22532;font-size:13px}
+.admin .workspace>aside .sidebar-end #signout.label-action{width:auto;align-self:stretch;background:#284e7e;color:#fff}
+.admin #dialog.member-dialog{width:min(520px,calc(100% - 24px))}
+.admin .member-dialog .editor-actions{justify-content:flex-end}
+.admin .member-dialog .member-profile .tag{white-space:nowrap}
+@media(max-width:760px){.admin .table-wrap td[data-label="Actions"]{min-width:0}.admin .table-actions{flex-wrap:wrap}.admin .table-wrap td[data-label="Status"]{white-space:normal}.admin .table-wrap td[data-label="Status"] .tag{justify-self:start}.admin .login-card{margin:24px auto}}

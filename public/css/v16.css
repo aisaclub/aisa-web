@@ -113,3 +113,20 @@ body .nav-toggle.icon-action,body .mobile-only.icon-action{display:none}
 @media(max-width:900px){.public .nav-toggle.icon-action{display:inline-flex}}
 @media(max-width:760px){.admin .mobile-only.icon-action{display:inline-flex}}
 @media(prefers-reduced-motion:reduce){body .icon-action:active{transform:none}}
+
+
+/* Adaptive actions: readable primary actions, compact contextual tools. */
+body .label-action{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;max-width:100%;height:auto;line-height:1.35;white-space:normal;text-align:center;padding:10px 15px;flex:0 1 auto}
+body .label-action .action-name{position:static!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important;overflow:visible!important;clip-path:none!important;white-space:normal!important}
+body .label-action .line-icon{width:19px;height:19px;flex:none}
+body .label-action .button-spinner{flex:none}
+body .tag{white-space:nowrap;overflow-wrap:normal;word-break:normal;flex:none;max-width:none}
+.public .team-copy{display:flex;flex-direction:column;align-items:stretch;gap:8px;flex:1}
+.public .team-copy h3{overflow-wrap:normal;word-break:normal}
+.public .team-copy button{margin-top:auto;align-self:stretch;width:100%;justify-content:center}
+.public .team-copy p{margin-bottom:8px}
+.public .site-header nav a.nav-cta.label-action{padding:10px 16px;white-space:nowrap}
+.public .aisa-heading-actions .label-action{min-height:48px}
+#dialog-title:focus{outline:none}
+.aisa-confirm .confirm-actions .label-action{min-width:88px}
+@media(max-width:760px){.public .team-copy button.label-action{font-size:13px;padding:10px 12px}.public .site-header nav a.nav-cta.label-action{justify-content:center}}

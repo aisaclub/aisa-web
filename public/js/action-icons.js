@@ -1,5 +1,6 @@
 import {icon} from './visuals.js';
 const paths={
+ eyeoff:'<path d="m3 3 18 18M10.5 10.5a2 2 0 0 0 3 3M9 5.4A13 13 0 0 1 12 5c6 0 10 7 10 7a19 19 0 0 1-3.3 3.8M6 6C3.4 8 2 12 2 12s4 7 10 7a11 11 0 0 0 4-.8"/>',
  eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
  edit:'<path d="m14 5 5 5M4 20l4-1 12-12-5-5L3 14l1 6Z"/>',
  trash:'<path d="M3 6h18M9 6V3h6v3m-10 0 1 15h12l1-15M10 10v7m4-7v7"/>',
@@ -27,14 +28,14 @@ export function actionGlyph(label,id=''){
  if(/submitting|saving|working|sending|loading|checking|signing in/.test(s))return 'busy';
  if(/cancel registration/.test(s))return 'trash';if(/dismiss|close dialog|cancel|discard|^×$|^✕$/.test(s))return 'x';
  if(/end appointment|delete|remove|unsubscribe/.test(s))return 'trash';
- if(/sign out/.test(s))return 'logout';if(/sign in/.test(s))return 'login';
+ if(/hide password/.test(s))return 'eyeoff';if(/show password/.test(s))return 'eye';if(/sign out/.test(s))return 'logout';if(/sign in/.test(s))return 'arrow';
  if(/close registration/.test(s))return 'lock';if(/enable registration/.test(s))return 'unlock';
  if(/move earlier|^↑$/.test(s))return 'up';if(/move later|^↓$/.test(s))return 'down';
  if(/previous|^back$|^←$/.test(s))return 'back';if(/next|continue|^→$/.test(s))return 'arrow';
  if(/pause animation|animation off/.test(s))return 'pause';if(/play animation/.test(s))return 'play';
- if(/open spreadsheet/.test(s))return 'north';if(/refresh|check connection/.test(s))return 'refresh';if(/export|download/.test(s))return 'download';
+ if(/official academic profile/.test(s))return 'north';if(/open spreadsheet/.test(s))return 'north';if(/refresh|check connection/.test(s))return 'refresh';if(/export|download/.test(s))return 'download';
  if(/upload/.test(s))return 'upload';if(/copy/.test(s))return 'copy';if(/enlarge/.test(s))return 'expand';
- if(/send|submit/.test(s))return 'send';if(/email/.test(s)&&!/confirm|subscribe/.test(s))return 'mail';
+ if(/manage (membership|status)|membership status/.test(s))return 'shield';if(/edit member profile/.test(s))return 'edit';if(/renew membership/.test(s))return 'refresh';if(/send|submit/.test(s))return 'send';if(/email/.test(s)&&!/confirm|subscribe/.test(s))return 'mail';
  if(/activate/.test(s))return 'usercheck';if(/confirm|update status/.test(s))return 'check';
  if(/edit|manage/.test(s))return 'edit';if(/preview|view|read|details/.test(s))return 'eye';
  if(/save/.test(s))return 'save';if(/join aisa|register for activity|add member/.test(s))return 'userplus';
@@ -46,20 +47,28 @@ export function actionGlyph(label,id=''){
 }
 function svg(name){return paths[name]?'<svg class="line-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths[name]+'</svg>':icon(name)}
 const selector='button,a.btn,a.event-arrow,a.nav-cta,a.editorial-link';
+/* Default to a visible label. Only small, familiar local tools are icon-only. */
+export function actionMode(label,{id='',compact=false,confirmation=false,primary=false}={}){
+ const s=String(label).toLowerCase();
+ if(confirmation||primary)return 'label';
+ if(compact||['menu','nav-toggle','refresh','csv','password-toggle','open-spreadsheet','copy-reference','zoom-image','prev-image','next-image'].includes(id)||/^(close dialog|dismiss|show password|hide password|refresh|export csv|copy reference|enlarge image|previous image|next image|move earlier|move later|pause animation|play animation)$/.test(s))return 'icon';
+ return 'label';
+}
 export function enhanceAction(el){
  if(!el.matches(selector)||el.matches('.filter-tab,[data-photo]'))return;
  const old=el.querySelector(':scope > .action-name');
  const raw=el.textContent.trim().replace(/^[↻+]\s*/,'').replace(/\s*[↗→]$/,'');
  const previous=el.dataset.actionLabel,explicit=el.getAttribute('aria-label');
- const name=(old?old.textContent:(explicit&&explicit!==previous?explicit:raw||explicit||el.title));
+ const name=old?old.textContent:(explicit&&explicit!==previous?explicit:raw||explicit||el.title);
  if(!name)return;
  const busy=el.getAttribute('aria-busy')==='true'||actionGlyph(name,el.id)==='busy';
  const glyph=busy?'busy':actionGlyph(name,el.id);
- if(old&&el.dataset.actionGlyph===glyph&&previous===name&&el.children.length===2)return;
- el.classList.add('icon-action');el.dataset.actionGlyph=glyph;el.dataset.actionLabel=name;
- el.setAttribute('aria-label',name);el.title=name;
- const hidden=document.createElement('span');hidden.className='action-name';hidden.textContent=name;
- el.innerHTML=glyph==='busy'?'<span class="button-spinner" aria-hidden="true"></span>':svg(glyph);el.append(hidden);
+ const mode=actionMode(name,{id:el.id,compact:!!el.closest('.table-actions,.record-actions,.media-preview')||el.matches('.close-dialog,.mobile-only,.nav-toggle,[data-icon-only]'),confirmation:!!el.closest('.confirm-actions'),primary:el.matches('.nav-cta,#wizard-next,#wizard-back')||!!el.closest('.login-card,.editor-actions')&&!el.matches('#password-toggle')});
+ if(old&&el.dataset.actionGlyph===glyph&&previous===name&&el.dataset.actionMode===mode&&el.children.length===2)return;
+ el.classList.toggle('icon-action',mode==='icon');el.classList.toggle('label-action',mode==='label');el.dataset.actionMode=mode;el.dataset.actionGlyph=glyph;el.dataset.actionLabel=name;
+ el.setAttribute('aria-label',name);if(mode==='icon')el.title=name;else el.removeAttribute('title');
+ const label=document.createElement('span');label.className='action-name';label.textContent=name;
+ el.innerHTML=glyph==='busy'?'<span class="button-spinner" aria-hidden="true"></span>':svg(glyph);el.append(label);
 }
 export function setupIconActions(){
  const scan=root=>{if(root.nodeType!==1)return;if(root.matches(selector))enhanceAction(root);root.querySelectorAll(selector).forEach(enhanceAction)};
