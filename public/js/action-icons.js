@@ -25,7 +25,7 @@ export function actionGlyph(label,id=''){
  const s=String(label).toLowerCase();
  if(id==='menu'||id==='nav-toggle'||/toggle menu|navigation/.test(s))return 'menu';
  if(/submitting|saving|working|sending|loading|checking|signing in/.test(s))return 'busy';
- if(/dismiss|close dialog|cancel|discard|^×$|^✕$/.test(s))return 'x';
+ if(/cancel registration/.test(s))return 'trash';if(/dismiss|close dialog|cancel|discard|^×$|^✕$/.test(s))return 'x';
  if(/end appointment|delete|remove|unsubscribe/.test(s))return 'trash';
  if(/sign out/.test(s))return 'logout';if(/sign in/.test(s))return 'login';
  if(/close registration/.test(s))return 'lock';if(/enable registration/.test(s))return 'unlock';
