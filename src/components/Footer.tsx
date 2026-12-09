@@ -13,11 +13,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
           {/* Col 1: Club Info */}
           <div className="md:col-span-2">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-purple-800 via-indigo-700 to-amber-500 p-0.5 shadow-sm">
-                <div className="w-full h-full bg-white rounded-[10px] flex items-center justify-center">
-                  <Cpu className="w-5 h-5 text-purple-800" />
-                </div>
-              </div>
+              <img src="/aisa-logo.webp" alt="AISA official club logo" width="48" height="48" className="w-12 h-12 object-contain" />
               <div>
                 <span className="font-space font-black text-xl text-slate-900">AISA UiTM JASIN</span>
                 <span className="text-[10px] text-slate-500 block">

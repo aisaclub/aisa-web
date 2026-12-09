@@ -15,14 +15,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <a href="#" className="flex items-center gap-3 group">
-            <div className="relative">
-              <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-purple-800 via-indigo-700 to-amber-500 p-0.5 shadow-md shadow-purple-900/10 group-hover:rotate-3 transition-transform">
-                <div className="w-full h-full bg-white rounded-[14px] flex items-center justify-center">
-                  <Cpu className="w-5 h-5 text-purple-800 group-hover:scale-110 transition-transform" />
-                </div>
-              </div>
-              <span className="absolute -bottom-1 -right-1 w-3 h-3 rounded-full bg-emerald-500 border-2 border-white" />
-            </div>
+            <img src="/aisa-logo.webp" alt="AISA official club logo" width="48" height="48" className="w-12 h-12 object-contain" />
 
             <div>
               <div className="flex items-center gap-1.5">
