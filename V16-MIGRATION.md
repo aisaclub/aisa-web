@@ -5,3 +5,6 @@
 - Existing root hash routes redirect to separate HTML pages, including private membership and confirmation links. Token remains in fragment.
 - Preview branch only. Do not merge to main before verifying Google OAuth, admin sessions, data read/write, all forms, media, email, legacy links, accessibility, responsive rendering, and exact feature parity.
 - Run npm run test:vanilla, npm test, npm run test:direct, npm run build. Real production API writes and email tests require controlled demo records.
+
+## V16.1 visual refresh
+Recruitment-first landing page with original animated SVG AI visual, pause control, reduced-motion preference, responsive navigation, truthful registration CTA and actual Google Sheets statistics. Admin includes compact workspace, membership activation visualization and consistent icons. No external animation libraries, generated activity images or fake statistics. Visual browser verification is still required.
