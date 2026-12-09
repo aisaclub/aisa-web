@@ -1,6 +1,6 @@
 import {json} from './_auth';
 import {sendRealEmail} from './_mailer';
-type Env={DB?:any;RESEND_API_KEY?:string;GMAIL_RELAY_URL?:string};
+type Env={DB?:any;RESEND_API_KEY?:string;GMAIL_RELAY_URL?:string;GMAIL_RELAY_SECRET?:string};
 const hash=async(v:string)=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v))),b=>b.toString(16).padStart(2,'0')).join('');
 const emailOK=(s:string)=>s.length<=254&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
 export async function limited(db:any,request:Request,kind:string,max:number,seconds:number){const ip=request.headers.get('CF-Connecting-IP')||'unknown',key=kind+':'+await hash(ip),now=Math.floor(Date.now()/1000);const r=await db.prepare('INSERT INTO aisa_limits(key,count,expires) VALUES(?,1,?) ON CONFLICT(key) DO UPDATE SET count=CASE WHEN expires<=? THEN 1 ELSE count+1 END,expires=CASE WHEN expires<=? THEN excluded.expires ELSE expires END RETURNING count').bind(key,now+seconds,now,now).first();return Number(r.count)>max}
@@ -14,7 +14,7 @@ export async function notices(request:Request,env:Env,action:string){const db=en
   const now=Date.now();await db.prepare('DELETE FROM club_notice_tokens WHERE expires<? OR email=? AND operation=?').bind(now,email,operation).run();
   await db.prepare('INSERT INTO club_notice_tokens(token_hash,email,operation,expires) VALUES(?,?,?,?)').bind(tokenHash,email,operation,now+3600000).run();
   const link=new URL('/#notice-confirm/'+token,request.url).href;const subject=operation==='subscribe'?'AISA | Confirm your notice subscription':'AISA | Confirm unsubscribe request';
-  const m=await sendRealEmail({to:email,subject,html:'<div style="font-family:Arial;color:#172b4a;padding:28px"><h2>'+subject+'</h2><p>Confirm this request within one hour. If you did not request this, ignore this email.</p><a href="'+link+'" style="display:inline-block;background:#1261c9;color:white;border-radius:10px;padding:14px;text-decoration:none">Confirm request</a></div>',apiKey:env.RESEND_API_KEY,gmailRelayUrl:env.GMAIL_RELAY_URL});
+  const m=await sendRealEmail({to:email,subject,html:'<div style="font-family:Arial;color:#172b4a;padding:28px"><h2>'+subject+'</h2><p>Confirm this request within one hour. If you did not request this, ignore this email.</p><a href="'+link+'" style="display:inline-block;background:#1261c9;color:white;border-radius:10px;padding:14px;text-decoration:none">Confirm request</a></div>',apiKey:env.RESEND_API_KEY,gmailRelayUrl:env.GMAIL_RELAY_URL,gmailRelaySecret:env.GMAIL_RELAY_SECRET});
   if(!m.sent){await db.prepare('DELETE FROM club_notice_tokens WHERE token_hash=?').bind(tokenHash).run();return json({error:'Could not send the confirmation email. Please try again later.'},503)}
   return json({success:true})
  }

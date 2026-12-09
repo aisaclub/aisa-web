@@ -35,6 +35,7 @@ export interface SendEmailOptions {
   apiKey?: string;
   fromName?: string;
   gmailRelayUrl?: string;
+  gmailRelaySecret?: string;
   replyTo?: string;
 }
 
@@ -45,28 +46,25 @@ export async function sendRealEmail({
   apiKey,
   fromName = 'AISA UiTM Melaka Jasin',
   gmailRelayUrl,
+  gmailRelaySecret,
   replyTo = 'aisaclub.uitmjasin@gmail.com',
 }: SendEmailOptions): Promise<{ sent: boolean; status: string; data?: any; error?: string }> {
-  // Method 1: Google Apps Script Webhook Relay (Sends DIRECTLY from aisaclub.uitmjasin@gmail.com for FREE)
+  // Prefer the verified AISA Gmail relay. Never retry via another provider after an ambiguous send.
   if (gmailRelayUrl && gmailRelayUrl.trim() !== '') {
+    if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(gmailRelayUrl.trim()) || !gmailRelaySecret || gmailRelaySecret.length < 32) {
+      return {sent:false,status:'RELAY_NOT_CONFIGURED'};
+    }
     try {
       const gRes = await fetch(gmailRelayUrl.trim(), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          to,
-          subject,
-          html,
-          fromName,
-          replyTo,
-        }),
+        method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({secret:gmailRelaySecret,to,subject,html,fromName,replyTo}),
       });
-      const gJson = (await gRes.json()) as any;
-      if (gRes.ok && gJson.success) {
-        return { sent: true, status: 'DELIVERED_VIA_GMAIL', data: gJson };
-      }
-    } catch (gErr: any) {
-      console.warn('Gmail relay error, falling back to Resend if available:', gErr.message);
+      const gJson = await gRes.json() as any;
+      return gRes.ok && gJson.success===true
+        ? {sent:true,status:'ACCEPTED_VIA_GMAIL'}
+        : {sent:false,status:'GMAIL_REJECTED'};
+    } catch {
+      return {sent:false,status:'GMAIL_RESULT_UNKNOWN'};
     }
   }
 
