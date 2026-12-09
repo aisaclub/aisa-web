@@ -121,3 +121,19 @@ function eventProcess(ss,a,m,d){if(a==='student-code'&&m==='POST')return request
  if(a==='certificate-verify'&&m==='POST'){const code=str(d.code,80).toUpperCase();if(!/^CERT-[A-F0-9]{32}$/.test(code))fail(400,'Enter a valid certificate reference.');const c=rows(ss,'Certificates').find(x=>x.id===code);if(!c||c.status!=='Issued')return {valid:false};const activity=rows(ss,'Activities').find(x=>x.id===c.activity_id),member=rows(ss,'Applications').find(x=>x.id===c.member_id);return {valid:true,activity:activity?.title||'Archived activity',issuedAt:c.issued_at,nameMatches:!!member&&normalizeName(str(d.name,150))===normalizeName(String(member.full_name))}}
  if(a==='finance'&&m==='POST'){const date=str(d.date,10),type=str(d.type,20),category=str(d.category,100),description=str(d.description,400),reference=str(d.reference,100),amount=Number(d.amount_myr);if(!validDate(date)||!['Income','Expense'].includes(type)||!category||!description||!Number.isFinite(amount)||amount<=0||amount>1000000||Math.abs(amount*100-Math.round(amount*100))>0.00001)fail(400,'Enter a valid date, category, description and positive amount (two decimal places).');save(ss,'Finance',{id:uid(),date,type,category,description,amount_myr:Math.round(amount*100)/100,reference,recorded_at:now()});audit(ss,'RECORD_TRANSACTION','finance',date);return {success:true}}
  return null}
+
+
+// Public version check: no access to workbook, email or credentials.
+function doGet(){return ContentService.createTextOutput(JSON.stringify({service:'AISA',release:'mail-direct-v2',mailer:'MailApp'})).setMimeType(ContentService.MimeType.JSON)}
+// Editor-only diagnostic. Sends one test message to the official club inbox.
+function testAisaEmail(){
+ const ss=SpreadsheetApp.openById(WORKBOOK);
+ const last=rows(ss,'Email_Queue').slice(-1)[0];
+ Logger.log('Previous mail attempt: '+JSON.stringify(last?{status:last.status,last_error:last.last_error}:{status:'NO_RECORD'}));
+ Logger.log('Remaining quota: '+MailApp.getRemainingDailyQuota());
+ const subject='AISA | Email connection test';
+ const message='This is a manual connection test from the AISA Spreadsheet Backend. No student records were changed.';
+ const html=renderAisaEmail(subject,message,'notice');
+ MailApp.sendEmail({to:'aisaclub.uitmjasin@gmail.com',subject:subject,body:message,htmlBody:html,name:'AISA UiTM Melaka Jasin',replyTo:'aisaclub.uitmjasin@gmail.com'});
+ Logger.log('PASS: MailApp accepted the test email to the official AISA inbox.');
+}
