@@ -27,9 +27,9 @@ function fail(status,msg){const e=new Error(msg);e.status=status;throw e}
 function result(status,data){return ContentService.createTextOutput(JSON.stringify({status,data})).setMimeType(ContentService.MimeType.JSON)}
 function equal(a,b){if(typeof a!=='string'||typeof b!=='string'||a.length!==b.length)return false;let diff=0;for(let i=0;i<a.length;i++)diff|=a.charCodeAt(i)^b.charCodeAt(i);return diff===0}
 function literal(v){return typeof v==='string'&&/^[=+\-@]/.test(v)?"'"+v:v==null?'':v}
-function normal(v){return v instanceof Date?v.toISOString():v}
+function normal(v,k){return v instanceof Date?['date','event_date','deadline','registration_deadline'].includes(k)?Utilities.formatDate(v,'Asia/Kuala_Lumpur','yyyy-MM-dd'):v.toISOString():v}
 function sheet(ss,t){const s=ss.getSheetByName(t);if(!s)fail(503,'Missing required tab: '+t);const h=TABLES[t],actual=s.getRange(1,1,1,h.length).getValues()[0];if(h.some((x,i)=>actual[i]!==x))fail(503,'Unexpected headers in '+t);return s}
-function rows(ss,t){const s=sheet(ss,t),h=TABLES[t],last=s.getLastRow();if(last<2)return [];return s.getRange(2,1,last-1,h.length).getValues().map((r,i)=>Object.assign({_row:i+2},Object.fromEntries(h.map((k,j)=>[k,normal(r[j])])))).filter(r=>String(r[h[0]]||'')!=='')}
+function rows(ss,t){const s=sheet(ss,t),h=TABLES[t],last=s.getLastRow();if(last<2)return [];return s.getRange(2,1,last-1,h.length).getValues().map((r,i)=>Object.assign({_row:i+2},Object.fromEntries(h.map((k,j)=>[k,normal(r[j],k)])))).filter(r=>String(r[h[0]]||'')!=='')}
 function rowData(t,o){return TABLES[t].map(k=>literal(o[k]??''))}
 function save(ss,t,o){const s=sheet(ss,t),h=TABLES[t],id=h[0],old=rows(ss,t).find(r=>String(r[id])===String(o[id]));let n=old?old._row:Math.max(1,...rows(ss,t).map(r=>r._row))+1;if(n>s.getMaxRows())s.insertRowsAfter(s.getMaxRows(),Math.max(200,n-s.getMaxRows()));s.getRange(n,1,1,h.length).setValues([rowData(t,{...old,...o})]);return o[id]}
 function remove(ss,t,id){const r=rows(ss,t).find(x=>String(x[TABLES[t][0]])===String(id));if(!r)return false;sheet(ss,t).getRange(r._row,1,1,TABLES[t].length).clearContent();return true}
