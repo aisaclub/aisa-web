@@ -5,4 +5,4 @@ export const validPhone=(v:string)=>/^\+60(?:11\d{8}|15\d{7,8}|1[02346789]\d{7})
 export const validStudentId=(v:string)=>/^\d{10}$/.test(v);
 export const normalizeEmail=(v:string)=>v.trim().toLowerCase();
 export const validEmail=(v:string)=>v.length<=254&&/^[A-Z0-9.!#$%&'*+/=?^_\x60{|}~-]+@[A-Z0-9](?:[A-Z0-9-]*[A-Z0-9])?(?:\.[A-Z0-9](?:[A-Z0-9-]*[A-Z0-9])?)+$/i.test(v)&&!v.split('@')[0].includes('..')&&!v.startsWith('.')&&!v.split('@')[0].endsWith('.');
-export const validStudentEmail=(email:string,id:string)=>validEmail(email)&&email===id+'@isiswa.uitm.edu.my';
+export const validStudentEmail=(email:string,id:string)=>validEmail(email)&&email===id+'@student.uitm.edu.my';

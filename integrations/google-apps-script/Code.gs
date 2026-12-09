@@ -19,7 +19,7 @@ const validPhone=(v)=>/^\+60(?:11\d{8}|15\d{7,8}|1[02346789]\d{7})$/.test(v);
 const validStudentId=(v)=>/^\d{10}$/.test(v);
 const normalizeEmail=(v)=>v.trim().toLowerCase();
 const validEmail=(v)=>v.length<=254&&/^[A-Z0-9.!#$%&'*+/=?^_\x60{|}~-]+@[A-Z0-9](?:[A-Z0-9-]*[A-Z0-9])?(?:\.[A-Z0-9](?:[A-Z0-9-]*[A-Z0-9])?)+$/i.test(v)&&!v.split('@')[0].includes('..')&&!v.startsWith('.')&&!v.split('@')[0].endsWith('.');
-const validStudentEmail=(email,id)=>validEmail(email)&&email===id+'@isiswa.uitm.edu.my';
+const validStudentEmail=(email,id)=>validEmail(email)&&email===id+'@student.uitm.edu.my';
 
 const emailOK=s=>typeof s==='string'&&validEmail(s);
 const urlOK=s=>!s||typeof s==='string'&&(/^https:\/\/[^\s]+$/i.test(s)||/^\/api\/club\?action=media&key=[a-f0-9-]{36}\.(png|jpg|webp)$/.test(s));
