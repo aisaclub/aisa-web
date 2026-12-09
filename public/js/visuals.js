@@ -32,6 +32,6 @@ export function aiVisual(){
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 let observer,motionPaused=false;
 export function enhance(root=document){
- observer?.disconnect();if(!reduced()&&'IntersectionObserver' in window){observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('revealed');observer.unobserve(e.target)}})},{threshold:.1});root.querySelectorAll('[data-reveal]').forEach(el=>observer.observe(el))}
+ observer?.disconnect();if(!reduced()&&'IntersectionObserver' in window){observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('revealed');observer.unobserve(e.target)}})},{threshold:.1});root.querySelectorAll('[data-reveal]:not(.revealed)').forEach(el=>observer.observe(el))}
  const pause=root.querySelector('#motion-toggle');if(pause){const hero=root.querySelector('.hero');pause.onclick=()=>{const paused=hero.classList.toggle('motion-paused');motionPaused=paused;pause.setAttribute('aria-pressed',String(paused));pause.textContent=paused?'Play animation':'Pause animation'};if(motionPaused){hero.classList.add('motion-paused');pause.setAttribute('aria-pressed','true');pause.textContent='Play animation'}if(reduced()){hero.classList.add('motion-paused');pause.textContent='Animation off';pause.disabled=true}}
 }

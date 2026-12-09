@@ -1,15 +1,18 @@
+import {requestStart,requestEnd} from './interaction.js';
 
 export const SYNC_INTERVAL=60_000;
 export async function api(action,method='GET',body){
+ requestStart();try{
  const response=await fetch('/api/club?action='+encodeURIComponent(action),{method,credentials:'same-origin',cache:'no-store',headers:body===undefined?{}:{'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),signal:AbortSignal.timeout(25000)});
  let data;try{data=await response.json()}catch{throw Error('Server returned an invalid response. Please retry.')}
  if(!response.ok){const error=Error(data.error||'Request failed.');error.status=response.status;throw error}return data;
+ }finally{requestEnd()}
 }
 export function autoSync({read,apply,status,blocked=()=>false,interval=SYNC_INTERVAL,doc=document,clock=globalThis}){
  let active=false,stopped=false,revision=0,pending=false;
  async function refresh(force=false){
   if(stopped)return;
-  if(active||blocked()||(!force&&doc.visibilityState==='hidden')){pending=true;return}
+  if(active||blocked()||(!force&&doc.visibilityState==='hidden')){pending=true;if(!active&&blocked())status('paused');return}
   active=true;pending=false;const ticket=revision;status('syncing');
   try{const data=await read();if(stopped)return;if(ticket!==revision||blocked()){pending=true;status('paused');return}apply(data);status('ok',new Date())}catch(error){if(!stopped)status('error',error)}finally{active=false}
  }

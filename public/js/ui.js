@@ -1,3 +1,4 @@
+import {setupFeedback} from './interaction.js';
 
 export const $=s=>document.querySelector(s);
 export const all=s=>Array.from(document.querySelectorAll(s));
@@ -13,7 +14,7 @@ export const empty=t=>'<div class="empty">'+esc(t)+'</div>';
 export const avatar=(name,url)=>'<div class="avatar">'+(safe(url)?'<img src="'+esc(safe(url))+'" alt="" data-avatar="'+esc(initials(name))+'">':esc(initials(name)))+'</div>';
 function initials(n){return String(n||'AISA').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase()}
 export const brand=()=>'<a class="brand" href="/"><img src="/aisa-logo.webp" alt="AISA"><span>AISA.<small>UiTM Jasin</small></span></a>';
-export function message(text='',type='success'){const el=$('#message');el.innerHTML=text?'<div class="message '+esc(type)+'">'+esc(text)+'</div>':''}
+export function message(text='',type='success'){const el=$('#message');el.innerHTML=text?'<div class="message '+esc(type)+'"><span>'+esc(text)+'</span><button type="button" class="message-close secondary" aria-label="Dismiss message">×</button></div>':'';el.querySelector('button')?.addEventListener('click',()=>el.replaceChildren());if(text&&type==='error'){const target=$('#dialog[open] #editor-error');if(target)target.textContent=text}}
 export function dialog(title,html){const d=$('#dialog');$('#dialog-title').textContent=title;$('#dialog-body').innerHTML=html;if(!d.open)d.showModal();document.body.classList.add('dialog-open');d.querySelector('.close-dialog').focus({preventScroll:true});return d}
 export function closeDialog(){$('#dialog').close()}
 document.querySelector('.close-dialog').onclick=closeDialog;
@@ -26,3 +27,5 @@ export function detail(row,kind){
  const pairs=person?[['Position',row.role||row.title],['Department / faculty',row.department||row.faculty],['Speciality',row.ai_specialty],['Programme',row.year_program],['Session',row.term_session]]:[['Date',date(row.event_date||row.date)],['Location',row.location],['Event status',row.event_status||row.status],['Organiser',row.organizer],['Speaker',row.speaker_or_trainer],['Registration count',row.registration_count],['Deadline',row.registration_deadline||row.deadline]];
  dialog(person?(kind==='advisors'?'Academic advisor':'Committee profile'):name,(person?'<div class="profile-hero">'+avatar(name,row.photo_url)+'<div><h2>'+esc(name)+'</h2><p>'+esc(row.role||row.title||row.faculty)+'</p></div></div>':(images.length?'<a href="'+esc(safe(images[0]))+'" target="_blank" rel="noopener noreferrer"><img class="poster" src="'+esc(safe(images[0]))+'" alt="'+esc(name)+' — open full image"></a>':'')+(images.length>1?'<div class="gallery">'+images.slice(1).map(u=>'<a href="'+esc(safe(u))+'" target="_blank" rel="noopener noreferrer"><img src="'+esc(safe(u))+'" alt="Activity photo"></a>').join('')+'</div>':''))+(row.description||row.summary||row.bio||row.research_area?'<p class="detail-copy">'+esc(row.description||row.summary||row.bio||row.research_area)+'</p>':'')+'<div class="facts">'+pairs.filter(p=>p[1]!==undefined&&p[1]!==null&&p[1]!=='').map(([k,v])=>'<div><small>'+esc(k)+'</small><strong>'+esc(v)+'</strong></div>').join('')+'</div>'+(row.highlight_text?'<div><h3>Highlights</h3><p class="detail-copy">'+esc(row.highlight_text)+'</p></div>':'')+'<div class="row">'+[['Event website',row.external_link],['Registration website',row.registration_link],['LinkedIn',row.linkedin_url],['GitHub',row.github_url]].filter(p=>safe(p[1])).map(([k,v])=>'<a class="btn secondary" href="'+esc(safe(v))+'" target="_blank" rel="noopener noreferrer">'+esc(k)+' ↗</a>').join('')+(row.registration_link==='#join-us'?'<a class="btn" href="/join.html">Join AISA</a>':'')+(row.event_status==='Registration open'?'<a class="btn" href="/events.html?activity='+encodeURIComponent(row.id)+'">Register</a>':'')+'</div>');
 }
+
+setupFeedback();
