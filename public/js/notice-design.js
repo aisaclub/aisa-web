@@ -1,4 +1,5 @@
 // Preserve plain-text notice content; only recognise explicit, well-formed sections.
+export const agendaItems=value=>String(value||'').split(/\r?\n/).map(x=>x.trim().replace(/^\d+[.)]\s+/, '')).filter(Boolean);
 export function parseNotice(row){
  const source=String(row.description||'').replace(/\r\n?/g,'\n').trim();
  const blocks=source?source.split(/\n[ \t]*\n+/):[],parts=[],details={};
@@ -10,6 +11,8 @@ export function parseNotice(row){
    parts.push({type:'agenda',heading:heading.replace(/:$/,''),items:lines.slice(1).map(l=>l.trim().replace(/^\d+[.)]\s+/,''))})
   }else parts.push({type:'paragraph',text:block});
  }
+ const structured=agendaItems(row.agenda);
+ if(structured.length){const at=parts.findIndex(x=>x.type==='agenda');const section={type:'agenda',heading:'Proposed agenda',items:structured};if(at>=0){parts.splice(at,1,section);for(let i=parts.length-1;i>at;i--)if(parts[i].type==='agenda')parts.splice(i,1)}else parts.splice(Math.min(1,parts.length),0,section)}
  const pick=(...xs)=>xs.find(x=>String(x??'').trim())||'';
  const meeting=/^meeting$/i.test(row.category||'')||Object.keys(details).length>0;
  return {meeting,summary:parts.find(x=>x.type==='paragraph')?.text||'',parts,details:{date:pick(row.event_date,details.date,meeting?'TBA':''),time:pick(row.event_time,details.time,meeting?'TBA':''),venue:pick(row.location,details.venue,meeting?'TBA':'')}};
