@@ -4,6 +4,7 @@ import {sendRealEmail} from './_mailer';
 import {communication} from './_communication';
 import {limited,notices} from './_notices';
 import {media,mediaURL} from './_media';
+import {sheets} from './_sheets';
 interface Env extends AdminEnv{DB?:any;RESEND_API_KEY?:string;GMAIL_RELAY_URL?:string;MEDIA?:any;AISA_DATA_STORE?:string;AISA_SHEETS_URL?:string;AISA_SHEETS_SECRET?:string}
 type Context={request:Request;env:Env};
 type Row=Record<string,any>;
@@ -65,6 +66,7 @@ export async function onRequest({request,env}:Context){
   }
   if(!env.DB)return json({error:'Service temporarily unavailable.'},503);
   const db=env.DB;await ensureSupportTables(db);
+  if(env.AISA_DATA_STORE==='sheets')return await sheets(request,{...env,DB:db},action);
   if(action==='public'&&method==='GET'){const s=await settings(db);const pairs=await Promise.all(Object.keys(collections).map(async k=>[k,await records(db,k)]));const count=await db.prepare("SELECT COUNT(*) AS n FROM club_registrations WHERE status IN ('Lulus','Aktif')").first();return json({settings:{...s,recruitmentOpen:open(s)},stats:{members:Number(count?.n||0)},...Object.fromEntries(pairs)})}
   if(action==='register'&&method==='POST'){if(await limited(db,request,'register',12,3600))return json({error:'Too many applications from this connection. Try again later.'},429);return await register(request,env,await request.json() as Row)}
   if(action==='track'&&method==='POST'){if(await limited(db,request,'track',25,3600))return json({error:'Too many requests. Try again later.'},429);const d=await request.json() as Row,ref=val(d.reference).toUpperCase(),email=val(d.email).toLowerCase();if(!/^AISA-\d{4}-[A-F0-9]{16}$/.test(ref)||!emailOK(email))return json({error:'Enter your new-format reference and email. For older applications, contact AISA.'},400);const row=await db.prepare('SELECT full_name,membership_id,status,registered_at FROM club_registrations WHERE membership_id=? AND lower(email)=?').bind(ref,email).first();if(!row)return json({error:'No matching application found.'},404);return json({reference:row.membership_id,status:row.status,registeredAt:row.registered_at,name:row.full_name,member:['Lulus','Aktif'].includes(row.status)})}
