@@ -18,3 +18,5 @@ html{scroll-padding-top:96px}.v6-portal .mini-row{flex-wrap:wrap}.v6-portal .min
 
 /* Quiet public data refresh; only show recovery text on a real failure. */
 .v11-update-note{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;color:var(--muted);padding-block:8px}.v11-update-note button{background:none;border:0;cursor:pointer;font:inherit;color:var(--accent);white-space:nowrap}
+
+.admin-extra{margin:16px 0;border:1px solid #dce6f4;border-radius:14px;padding:12px 16px}.admin-extra summary{cursor:pointer;font-weight:650;color:var(--ink);padding:4px 0}.admin-extra[open]>.form-grid{margin-top:16px}.admin-recruitment{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.admin-recruitment h2{margin:6px 0}.admin-quick-actions{display:flex;gap:10px;flex-wrap:wrap}.admin-quick-actions .btn{white-space:normal}.admin-extra .v2-email-preview{margin-top:16px}@media(max-width:600px){.admin-recruitment>.btn{width:100%}.admin-quick-actions .btn{flex:1 1 45%}}
