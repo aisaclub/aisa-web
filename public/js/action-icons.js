@@ -26,7 +26,7 @@ export function actionGlyph(label,id=''){
  if(id==='menu'||id==='nav-toggle'||/toggle menu|navigation/.test(s))return 'menu';
  if(/submitting|saving|working|sending|loading|checking|signing in/.test(s))return 'busy';
  if(/dismiss|close dialog|cancel|discard|^×$|^✕$/.test(s))return 'x';
- if(/delete|remove|unsubscribe/.test(s))return 'trash';
+ if(/end appointment|delete|remove|unsubscribe/.test(s))return 'trash';
  if(/sign out/.test(s))return 'logout';if(/sign in/.test(s))return 'login';
  if(/close registration/.test(s))return 'lock';if(/enable registration/.test(s))return 'unlock';
  if(/move earlier|^↑$/.test(s))return 'up';if(/move later|^↓$/.test(s))return 'down';
@@ -38,7 +38,7 @@ export function actionGlyph(label,id=''){
  if(/activate/.test(s))return 'usercheck';if(/confirm|update status/.test(s))return 'check';
  if(/edit|manage/.test(s))return 'edit';if(/preview|view|read|details/.test(s))return 'eye';
  if(/save/.test(s))return 'save';if(/join aisa|register for activity|add member/.test(s))return 'userplus';
- if(/add/.test(s))return 'plus';if(/membership/.test(s))return 'usercheck';
+ if(/assign committee/.test(s))return 'userplus';if(/add/.test(s))return 'plus';if(/membership/.test(s))return 'usercheck';
  if(/activities|registrations/.test(s))return 'calendar';if(/people/.test(s))return 'users';
  if(/search/.test(s))return 'search';if(/filter/.test(s))return 'filter';if(/sort/.test(s))return 'sort';
  if(/more actions/.test(s))return 'more';if(/website|official event|linkedin|github/.test(s))return 'north';
