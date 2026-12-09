@@ -48,3 +48,6 @@ Run npm test for the in-memory registration, member recovery, activity, organisa
 
 ### V13.2 — email design system
 All nine operational email variants use a compact navy/Blue Frost, table-based HTML layout with official logo, type-specific heading and action, readable membership reference, and context-sensitive footer. Admin's notice/meeting/invitation selection now selects the actual sent design; automatic private-link types are not selectable for manual sending. Communication includes a draft preview and a sandboxed library of backend-rendered dummy samples. No new emails or schema changes. Existing spreadsheet template wording remains editable; no live spreadsheet access was available. Deploy updated Code.gs using the existing deployment. Actual Gmail/Outlook/dark-mode rendering and real delivery must be verified separately.
+
+### V13.3 — monochromatic Blue Frost email refinement
+All nine operational designs now use one blue accent (#1261c9), white branding header, inset ice-blue title card and navy text. Removed green/teal accents and decorative status codes. Updated generated email samples and composer preview. No functional changes, real email sends, or sheet modifications. Deploy latest Code.gs to apply actual emails.
