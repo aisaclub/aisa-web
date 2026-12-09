@@ -1,13 +1,14 @@
 import {authenticated,json} from './_auth';
-import {call} from './_sheets';
+import {call,sheetsConfigured} from './_sheets';
 import type {SheetsEnv} from './_sheets';
 const keyPattern=/^[a-f0-9-]{36}\.(png|jpg|webp)$/;
 export function mediaURL(v:unknown){return typeof v==='string'&&v.startsWith('/api/club?action=media&key=')&&keyPattern.test(v.slice('/api/club?action=media&key='.length))}
 function encode(bytes:Uint8Array){let binary='';for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(binary)}
 export async function media(request:Request,env:SheetsEnv,action:string){
+ if(!sheetsConfigured(env))return json({error:'Google media connection is not configured.'},503);
  if(action==='media'&&request.method==='GET'){
   const key=new URL(request.url).searchParams.get('key')||'';if(!keyPattern.test(key))return json({error:'Invalid media key.'},400);
-  const cache=(caches as CacheStorage&{default?:Cache}).default,cacheKey=new Request(new URL('/api/club?action=media&key='+key,request.url).toString());
+  const cache=(caches as CacheStorage&{default?:Cache}).default,cacheKey=new Request(new URL('/api/club?action=media&key='+key+'&version=15',request.url).toString());
   try{const hit=await cache?.match(cacheKey);if(hit)return hit}catch{}
   const r=await call(request,env,'media-get','POST',{key});if(!r.ok)return r;const d=await r.json() as {contentType:string;base64:string};
   if(!['image/png','image/jpeg','image/webp'].includes(d.contentType)||typeof d.base64!=='string'||d.base64.length>6990512)return json({error:'Invalid image response.'},502);

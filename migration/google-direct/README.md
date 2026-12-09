@@ -1,0 +1,21 @@
+# AISA V15 — Direct Google APIs (preview, not yet live)
+
+No Apps Script runtime or email agent. Existing UI and Blue Frost emails stay unchanged. Pages Functions use Google Sheets API, Google Drive API and Gmail API. Old Apps Script source is retained for rollback/reference only.
+
+## One-time authorization
+Use official account aisaclub.uitmjasin@gmail.com. Enable Sheets, Drive and Gmail API in a Google Cloud project. Configure an OAuth web client and consent; request offline access with scopes openid, email, spreadsheets, gmail.send and appropriate Drive scope. drive.file requires explicit grants for existing media files; broader drive scope may require restricted-scope review. The dedicated account is verified at token refresh. External apps in Testing usually receive seven-day refresh tokens; address production publishing/verification before cutover.
+
+Set encrypted Cloudflare secrets GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REFRESH_TOKEN. Set GOOGLE_SPREADSHEET_ID and GOOGLE_MEDIA_FOLDER_ID. Retain AISA_ADMIN_PASSWORD and AISA_SESSION_SECRET. For preview use a separate private workbook and folder, AISA_PUBLIC_ORIGIN=exact preview origin, AISA_DIRECT_ENABLED=1. Never put credentials in GitHub or chat. Workbook and media folder must stay Restricted.
+
+Run node migration/google-direct/setup.mjs once with Google env values in the local process environment. It creates hidden Notice_Confirmations if absent, checks all 17 headers and private permissions. No Apps Script needed. Production existing media folder needs correct folder ID and owner access.
+
+## Email
+Gmail API users/me/messages/send sends MIME multipart text/HTML from the verified official mailbox. No AI agent. Provider acceptance is not proof of inbox delivery. Keep existing sending quotas and recovery flow. AISA does not need a separate email relay.
+
+## Write coordination
+Named range ID aisa_v15_write_lock serializes writers across Pages isolates. Duplicate IDs are rejected by Google Sheets. A failed/uncertain write keeps the lock for manual investigation. Never steal it automatically; verify no operation remains in flight before clearing stale range. Old Apps Script and manual spreadsheet edits do not honor this lock. Stop old writer before cutover. No Cloudflare data storage.
+
+## Cutover
+Test against private copy and test folder: production-equivalent registration and concurrency, existing SHA-256 link compatibility, Gmail actual delivery, admin auth, CRUD, notices, uploads and quotas. Existing notice confirmation links use old script properties and expire in one hour; drain outstanding links before cutover. Verify OAuth refresh and access to all legacy media. Only then deploy production secrets, stop legacy writer, run setup on live workbook, switch deployment and smoke test. Archive old Apps Script afterward. Preview must not access live workbook. Main remains unchanged.
+
+Tests: npm run test:direct (mock core and Google transport). Live API and real delivery not tested.

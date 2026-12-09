@@ -25,7 +25,7 @@ async function requestNotice(ss,d,origin){
  const token=(uid()+uid()).replace(/-/g,'').toLowerCase(),key=await hash(token);
  for(const r of rows(ss,'Notice_Confirmations'))if(Number(r.expires_at)<clock()||r.email===email&&r.operation===op)remove(ss,'Notice_Confirmations',r.token_hash);
  save(ss,'Notice_Confirmations',{token_hash:key,email,operation:op,expires_at:clock()+3600000});
- if(!await mail(ss,email,'',String(template.subject),String(template.body).replace(/\{\{confirmation_link\}\}/g,()=>origin+'/#notice-confirm/'+token),String(template.template_id)))fail(503,'Email delivery could not be confirmed. Please retry later.');
+ if(!await mail(ss,email,'',String(template.subject),String(template.body).replace(/\{\{confirmation_link\}\}/g,()=>origin+'/#notice-confirm/'+token),String(template.template_id))){await ss.flush();fail(503,'Email delivery could not be confirmed. Please retry later.')}
  return {success:true};
 }
 async function confirmNotice(ss,d){
