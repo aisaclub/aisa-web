@@ -2,7 +2,7 @@ import {TABLES} from './core.mjs';
 const S='https://sheets.googleapis.com/v4/spreadsheets/',D='https://www.googleapis.com/drive/v3/',G='https://gmail.googleapis.com/gmail/v1/users/me/',OWNER='aisaclub.uitmjasin@gmail.com',LOCK='aisa_v15_write_lock';
 const enc=encodeURIComponent,form=o=>Object.entries(o).map(([k,v])=>enc(k)+'='+enc(v)).join('&'),idOK=v=>typeof v==='string'&&/^[a-zA-Z0-9_-]{10,200}$/.test(v),keyOK=v=>typeof v==='string'&&/^[a-f0-9-]{36}\.(png|jpg|webp)$/.test(v);
 export class GoogleError extends Error{constructor(stage,status){super('Google '+stage+' failed ('+status+').');this.stage=stage;this.status=status}}
-export function configuredGoogle(e){return !!(e.GOOGLE_CLIENT_ID&&e.GOOGLE_CLIENT_SECRET&&e.GOOGLE_REFRESH_TOKEN&&idOK(e.GOOGLE_SPREADSHEET_ID)&&idOK(e.GOOGLE_MEDIA_FOLDER_ID))}
+export function configuredGoogle(e){return ['GOOGLE_CLIENT_ID','GOOGLE_CLIENT_SECRET','GOOGLE_REFRESH_TOKEN'].every(k=>typeof e[k]==='string'&&e[k].trim().length>0)&&idOK(e.GOOGLE_SPREADSHEET_ID)&&idOK(e.GOOGLE_MEDIA_FOLDER_ID)}
 const abc='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
 export function b64(bytes){let s='';for(let i=0;i<bytes.length;i+=3){const a=bytes[i],b=bytes[i+1]||0,c=bytes[i+2]||0;s+=abc[a>>2]+abc[((a&3)<<4)|(b>>4)]+(i+1<bytes.length?abc[((b&15)<<2)|(c>>6)]:'=')+(i+2<bytes.length?abc[c&63]:'=')}return s}
 function text64(v){const s=encodeURIComponent(v),a=[];for(let i=0;i<s.length;i++){if(s[i]==='%'){a.push(parseInt(s.slice(i+1,i+3),16));i+=2}else a.push(s.charCodeAt(i))}return b64(a)}

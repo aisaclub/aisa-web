@@ -1,4 +1,5 @@
 import {createCore,TABLES} from './core.mjs';
+import {directEnabled} from './config.mjs';
 import {googleDirect,configuredGoogle,GoogleError} from './client.mjs';
 export {configuredGoogle};
 const PUBLIC=['Settings','Members','Reference_Data','News','Activities','Activity_Gallery','Committee','Advisors','Event_Registrations'],ADMIN=[...PUBLIC,'Subscribers','Email_Templates','Email_Logs','Audit_Logs'];
@@ -7,7 +8,7 @@ let current;
 function client(e){const identity=[e.GOOGLE_CLIENT_ID,e.GOOGLE_CLIENT_SECRET,e.GOOGLE_REFRESH_TOKEN,e.GOOGLE_SPREADSHEET_ID,e.GOOGLE_MEDIA_FOLDER_ID].join('\0');if(!current||current.identity!==identity)current={identity,google:googleDirect(e)};return current.google}
 export async function directCall(request,env,action,method,body){
  const origin=new URL(request.url).origin,expected=env.AISA_PUBLIC_ORIGIN||official;
- if(env.AISA_DIRECT_ENABLED!=='1'||!configuredGoogle(env))return {status:503,data:{error:'Direct Google API connection is not configured.'}};
+ if(!directEnabled(env)||!configuredGoogle(env))return {status:503,data:{error:'Direct Google API connection is not configured.'}};
  if(origin!==expected||origin!==official&&env.GOOGLE_SPREADSHEET_ID===liveSheet)return {status:403,data:{error:'This deployment cannot access the live club database.'}};
  let session;
  try{const google=client(env),logic=createCore({send:google.sendMail});if(action==='media-status')return {status:200,data:await google.mediaStatus()};if(action==='media-get')return {status:200,data:await google.readMedia(String(body.key||''))};
