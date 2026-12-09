@@ -11,19 +11,19 @@ export function createAutosave({snapshot,write,valid=()=>true,blocked=()=>false,
   if(running){schedule();return false}
   if(!changed()){dirty(false);state('idle','All changes saved');return true}
   if(blocked()){schedule(300);return false}
-  if(!valid()){dirty(true);state('invalid','Complete or correct the required fields before auto-save.');return false}
+  const validity=valid();if(validity!==true){dirty(true);state('invalid',typeof validity==='string'?validity:'Complete or correct the required fields before auto-save.');return false}
   const payload=snapshot(),encoded=JSON.stringify(payload),ticket=epoch;running=true;dirty(true);state('saving','Saving…');
   let success=false;
   try{const result=await write(payload);if(stopped||!connected())return false;saved=encoded;success=true;const more=changed();dirty(more);state(more?'pending':'saved',more?'New changes pending · auto-save in 3 seconds':typeof result==='string'?result:'Changes saved successfully.');return true}
   catch(e){if(!stopped&&connected()){dirty(true);state('error','Not saved. '+(e?.message||'Please try again.'))}return false}
-  finally{running=false;if(!stopped&&connected()&&changed()&&(success||epoch!==ticket)){const now=clock.Date?.now?.()??Date.now();schedule(Math.max(0,delay-(now-lastEdit)))}}
+  finally{running=false;clear();if(!stopped&&connected()&&changed()&&(success||epoch!==ticket)){const now=clock.Date?.now?.()??Date.now();schedule(Math.max(0,delay-(now-lastEdit)))}}
  }
  return {touch,flush,stop(){stopped=true;clear()},pending:()=>running||changed(),isRunning:()=>running};
 }
 export function bindAutosave(form,{snapshot,write,valid=()=>form.checkValidity(),blocked,dirty,onSaved=()=>{},onError=()=>{},status=form.querySelector('[data-autosave-status]'),retry=form.querySelector('[data-autosave-retry]')}){
  const controller=createAutosave({snapshot,write,valid,blocked,connected:()=>form.isConnected,dirty,state:(kind,label)=>{if(status){status.dataset.state=kind;status.textContent=label}if(retry)retry.hidden=kind!=='error';if(kind==='saved')onSaved(label);if(kind==='error')onError(label)}});
  form.addEventListener('input',controller.touch);form.addEventListener('change',controller.touch);
- form.addEventListener('submit',e=>{e.preventDefault();void controller.flush()});
+ form.addEventListener('submit',e=>{e.preventDefault();controller.touch()});
  retry?.addEventListener('click',()=>void controller.flush());
  return controller;
 }
