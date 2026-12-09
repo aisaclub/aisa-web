@@ -9,7 +9,7 @@ export function EventPortal({activities,ready}:{activities:Row[];ready:boolean})
  const token=location.hash.split('/')[2]||'';
  const [event,setEvent]=useState(()=>{try{return decodeURIComponent(location.hash.split('/')[1]||'')}catch{return ''}}),[records,setRecords]=useState<Row[]>([]),[loaded,setLoaded]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState('');
  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kuala_Lumpur',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const day=['year','month','day'].map(k=>today.find(x=>x.type===k)?.value).join('-');
- const available=activities.filter(a=>truth(a.registration_open)&&date(a.registration_deadline)>=day&&date(a.event_date)>=day);
+ const available=activities.filter(a=>truth(a.registration_open)&&date(a.registration_deadline)>=day&&date(a.event_date)>=day&&a.event_status!=='Fully booked');
  const cred={token};
  async function run(register:boolean){if(busy||!token)return;setBusy(true);setError('');setNotice('');try{if(register){const d=await api('event-register','POST',{...cred,activityId:event});setNotice(d.emailSent?'Registration saved. Confirmation email accepted.':'Registration saved. Keep your membership reference; email confirmation was not accepted.')}const d=await api('event-records','POST',cred);setRecords(d.records||[]);setLoaded(true)}catch(e){setError((e as Error).message)}finally{setBusy(false)}}
  function submit(e:FormEvent){e.preventDefault();const button=(e.nativeEvent as SubmitEvent).submitter as HTMLButtonElement|null;run(button?.value==='register')}
