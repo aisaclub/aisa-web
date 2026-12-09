@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {createCore,TABLES} from './core.mjs';
+const store=Object.fromEntries(Object.keys(TABLES).map(t=>[t,[]]));
+store.Settings=[{Key:'recruitmentOpen',Value:true}];
+store.Reference_Data=Object.entries({programme:['CS230'],semester:['Semester 2'],ai_interest:['AI'],status:['Awaiting email','Active','Suspended','Withdrawn'],activity_category:['Workshop'],notice_operation:['subscribe','unsubscribe'],email_audience:['members']}).flatMap(([type,vs])=>vs.map((value,display_order)=>({type,value,label:value,display_order})));
+store.Email_Templates=[{template_id:'event_received',active:true,subject:'Registered',body:'{{event}}'},{template_id:'subscribe_confirm',active:true,subject:'Confirm',body:'{{confirmation_link}}'}];
+const ss={rows:t=>store[t].map(x=>({...x})),save:(t,o)=>{const k=TABLES[t][0],i=store[t].findIndex(x=>x[k]===o[k]);if(i<0)store[t].push({...o});else store[t][i]={...store[t][i],...o}},remove:(t,id)=>{store[t]=store[t].filter(x=>x[TABLES[t][0]]!==id);return true},flush:async()=>{}};
+const sent=[];const logic=createCore({clock:()=>Date.parse('2026-12-09T12:00:00Z'),send:async v=>sent.push(v)});
+const p=(a,m,d={})=>logic.process(ss,a,m,d,'https://aisa-club.pages.dev');
+const reg={fullName:'TEST STUDENT',studentId:'2026123456',email:'test@example.com',phoneNumber:'0123456789',program:'CS230',semester:'Semester 2',aiInterest:'AI',consent:true};
+assert.equal((await p('register','POST',reg)).emailSent,true);const token=sent[0].text.match(/#membership\/([a-f0-9]{64})/)[1];assert.equal(store.Members[0].status,'Awaiting email');await assert.rejects(()=>p('register','POST',reg),{status:409});assert.equal((await p('membership','POST',{token,activate:true})).active,true);assert.equal(sent.length,1);assert.equal((await p('membership','POST',{token})).active,true);assert.equal((await p('admin','GET')).applications.length,1);assert.ok(!JSON.stringify(await p('public','GET')).includes(reg.email));
+const activity=(await p('activities','POST',{title:'QA',category:'Workshop',summary:'QA',event_date:'2026-12-10',registration_open:true,capacity:1,registration_deadline:'2026-12-10'})).id;
+assert.equal((await p('event-register','POST',{token,activityId:activity})).success,true);await assert.rejects(()=>p('event-register','POST',{token,activityId:activity}),{status:409});await assert.rejects(()=>p('activities','DELETE',{id:activity}),{status:409});
+const preview=await p('mail-preview','POST',{audience:'members'});assert.equal((await p('send-mail','POST',{audience:'members',recipientIds:[preview.recipients[0].id],subject:'QA',body:'Hello',confirm:true})).sent,1);
+await p('notice-request','POST',{email:'sub@example.com',operation:'subscribe',consent:true});const t=sent.at(-1).text.match(/#notice-confirm\/([a-f0-9]{64})/)[1];await p('notice-confirm','POST',{token:t});assert.equal(store.Subscribers[0].is_active,true);await assert.rejects(()=>p('notice-confirm','POST',{token:t}),{status:400});
+await p('application','PATCH',{id:store.Members[0].id,expectedStatus:'Active',status:'Suspended'});await assert.rejects(()=>p('membership','POST',{token}),{status:403});console.log('V15 direct core smoke tests passed');
