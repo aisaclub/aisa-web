@@ -18,7 +18,10 @@ export function googleDirect(env,{fetcher=(url,init)=>globalThis.fetch(url,init)
  if(!configuredGoogle(env))throw new GoogleError('configuration',503);
  const spreadsheet=env.GOOGLE_SPREADSHEET_ID,folder=env.GOOGLE_MEDIA_FOLDER_ID,root=S+enc(spreadsheet);let token='',expiry=0,flight;
  async function fetchGoogle(url,stage,init={}){
-  try{return await fetcher(url,{...init,redirect:'error'})}catch{throw new GoogleError(stage+'-network',503)}
+  // manual works on the project's 2024 compatibility date; never follow redirects carrying secrets.
+  let r;try{r=await fetcher(url,{...init,redirect:'manual'})}catch{throw new GoogleError(stage+'-network',503)}
+  if([301,302,303,307,308].includes(r.status))throw new GoogleError(stage+'-redirect',502);
+  return r;
  }
  async function parse(r,stage){try{const d=await r.json();if(!d||typeof d!=='object')throw Error('Invalid JSON');return d}catch{throw new GoogleError(stage+'-response',502)}}
  async function getToken(){
