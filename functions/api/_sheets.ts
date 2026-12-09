@@ -1,8 +1,8 @@
 import {authenticated,json} from './_auth';
 import type {AdminEnv} from './_auth';
 export type SheetsEnv=AdminEnv&{AISA_SHEETS_URL?:string;AISA_SHEETS_SECRET?:string};
-const publicMethods:Record<string,string>={public:'GET',register:'POST',track:'POST','notice-request':'POST','notice-confirm':'POST','student-code':'POST','event-register':'POST','event-records':'POST','event-feedback':'POST','certificate-verify':'POST'};
-const privateMethods:Record<string,string[]>={admin:['GET'],settings:['PATCH'],application:['PATCH'],subscriber:['DELETE'],news:['POST','PATCH','DELETE'],activities:['POST','PATCH','DELETE'],committee:['POST','PATCH','DELETE'],advisors:['POST','PATCH','DELETE'],'mail-preview':['POST'],'send-mail':['POST'],attendance:['PATCH'],certificate:['POST','PATCH'],finance:['POST']};
+const publicMethods:Record<string,string>={public:'GET',register:'POST',track:'POST','notice-request':'POST','notice-confirm':'POST','student-code':'POST','event-register':'POST','event-records':'POST'};
+const privateMethods:Record<string,string[]>={admin:['GET'],settings:['PATCH'],application:['PATCH'],subscriber:['DELETE'],news:['POST','PATCH','DELETE'],activities:['POST','PATCH','DELETE'],committee:['POST','PATCH','DELETE'],advisors:['POST','PATCH','DELETE'],'mail-preview':['POST'],'send-mail':['POST']};
 export function sheetsConfigured(env:SheetsEnv){return /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(env.AISA_SHEETS_URL||'')&&(env.AISA_SHEETS_SECRET?.length||0)>=32}
 // Send the envelope once, then retrieve Google's one-time response using GET.
 export async function fetchSheetsResponse(endpoint:string,payload:string,fetcher:typeof fetch=fetch){
