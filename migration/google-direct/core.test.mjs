@@ -51,4 +51,8 @@ await p('application','PATCH',{id:store.Members[0].id,expectedStatus:'Active',st
 const activeSession={expectedCurrentId:draft,expectedStatus:'Active',confirm:true};
 await p('committee-transition','POST',{...activeSession,operation:'dissolve',reason:'Annual review decision'});assert.equal((await p('public','GET')).committeeLifecycle.status,'Dissolved');assert.equal((await p('public','GET')).committee.length,0);assert.equal(store.Members[0].status,'Graduated');
 await assert.rejects(()=>p('committee-transition','POST',{...activeSession,operation:'dissolve',reason:'Duplicate action'}),{status:409});
+const after={expectedCurrentId:draft,expectedStatus:'Dissolved',confirm:true};
+const abandoned=(await p('committee-transition','POST',{...after,operation:'prepare',academicSession:'2028/2029',handoverDate:'2026-12-11',reason:'End of committee term'})).id;
+await p('committee-transition','POST',{...after,operation:'cancel',draftId:abandoned});assert.equal(store.Committee_Sessions.find(x=>x.id===abandoned).status,'Cancelled');
+assert.equal(store.Committee_Sessions.find(x=>x.id===draft).status,'Dissolved');assert.equal(store.Committee.length,2);
 console.log('AISA annual business workflow tests passed');
