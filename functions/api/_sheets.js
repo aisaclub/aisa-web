@@ -3,8 +3,8 @@ import {authenticated,json} from './_auth.js';
 import {directCall,configuredGoogle} from '../../migration/google-direct/service.mjs';
 import {directEnabled} from '../../migration/google-direct/config.mjs';
 
-const publicMethods={public:'GET',register:'POST',membership:'POST','membership-recover':'POST','notice-request':'POST','notice-confirm':'POST','event-register':'POST','event-records':'POST'};
-const privateMethods={admin:['GET'],'connection-check':['GET'],settings:['PATCH'],application:['PATCH'],subscriber:['DELETE'],news:['POST','PATCH','DELETE'],activities:['POST','PATCH','DELETE'],committee:['POST','PATCH','DELETE'],advisors:['POST','PATCH','DELETE'],'mail-preview':['POST'],'send-mail':['POST']};
+const publicMethods={public:'GET',register:'POST',membership:'POST','membership-recover':'POST','notice-request':'POST','notice-confirm':'POST','event-register':'POST','event-records':'POST','event-cancel':'POST','membership-renew':'POST','profile-update':'POST','profile-confirm':'POST'};
+const privateMethods={admin:['GET'],'connection-check':['GET'],settings:['PATCH'],application:['PATCH'],'member-correction':['PATCH'],'member-recovery':['POST'],subscriber:['DELETE'],news:['POST','PATCH','DELETE'],activities:['POST','PATCH','DELETE'],committee:['POST','PATCH','DELETE'],advisors:['POST','PATCH','DELETE'],'mail-preview':['POST'],'send-mail':['POST']};
 export function sheetsConfigured(env){return directEnabled(env)&&configuredGoogle(env)&&(env.AISA_SESSION_SECRET?.length||0)>=32}
 export async function call(request,env,action,method,body){if(!sheetsConfigured(env))return json({error:'Direct Google API connection is not configured.'},503);const d=await directCall(request,env,action,method,body);return json(d.data,d.status)}
 export function loginLimit(request,env){return call(request,env,'login-limit','POST',{})}

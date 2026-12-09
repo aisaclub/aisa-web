@@ -3,6 +3,7 @@ import {campusWording} from '../../public/js/campus-wording.js';
 const SITE='https://aisa-club.pages.dev';
 const escape=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const EMAIL_TYPES=Object.freeze({
+ profile_confirm:['MEMBERSHIP SECURITY','Confirm your updated email','Verify new email','/track.html','This verification link expires after one hour. Do not forward this email.'],
  membership_welcome:['MEMBERSHIP','Welcome to AISA','Activate membership','/track.html','Confirm your membership using your private link. Do not forward this email.'],
  membership_access:['MEMBERSHIP ACCESS','Your private membership link','Access my membership','/track.html','If you requested a replacement link, confirming it retires your previous link. Do not forward this email.'],
  event_received:['ACTIVITY REGISTRATION','Registration confirmed','My activities','/events.html','Your activity registration has been recorded. Access your records using your private membership link.'],
@@ -17,11 +18,12 @@ export const EMAIL_TYPES=Object.freeze({
 export function renderAisaEmail(subject,message,kind){
  subject=campusWording(subject);message=campusWording(message);
  const info=EMAIL_TYPES[kind]||EMAIL_TYPES.committee_message,e=escape;
- const member=['membership_welcome','membership_access'].includes(kind),pref=['subscribe_confirm','unsubscribe_confirm'].includes(kind),privateType=member||pref;
- const token=member?String(message).match(/https:\/\/aisa-club\.pages\.dev\/#membership\/[a-f0-9]{64}(?![a-f0-9])/i):pref?String(message).match(/https:\/\/aisa-club\.pages\.dev\/#notice-confirm\/[a-f0-9]{64}(?![a-f0-9])/i):null;
+ const member=['membership_welcome','membership_access'].includes(kind),pref=['subscribe_confirm','unsubscribe_confirm'].includes(kind),profile=kind==='profile_confirm',privateType=member||pref||profile;
+ const token=member?String(message).match(/https:\/\/aisa-club\.pages\.dev\/#membership\/[a-f0-9]{64}(?![a-f0-9])/i):pref?String(message).match(/https:\/\/aisa-club\.pages\.dev\/#notice-confirm\/[a-f0-9]{64}(?![a-f0-9])/i):profile?String(message).match(/https:\/\/aisa-club\.pages\.dev\/membership\.html#profile\/[a-f0-9]{64}(?![a-f0-9])/i):null;
  const ref=String(message).match(/(?:Application|Membership) reference:\s*(MEM[0-9]{6}|AISA-\d{4}-(?:[A-F0-9]{16}|\d{10}))/i);
  let copy=String(message);for(const m of [token,ref])if(m)copy=copy.replace(m[0],'');
  copy=copy.replace(/https:\/\/aisa-club\.pages\.dev\/#(?:membership|notice-confirm)\/[a-f0-9]{64}/gi,'[Private link omitted]');
+ copy=copy.replace(/https:\/\/aisa-club\.pages\.dev\/membership\.html#profile\/[a-f0-9]{64}/gi,'[Private link omitted]');
  const title=String(subject).replace(/^AISA\s*\|\s*/,'').trim()||info[1];
  const cta=kind==='membership_access'&&/activate/i.test(title)?'Activate membership':info[2],href=token?token[0]:SITE+info[3];
  const paragraphs=copy.split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean).map(p=>'<p style="margin:0 0 17px;font-size:16px;line-height:1.65;color:#465d78;overflow-wrap:anywhere">'+e(p).replace(/\n/g,'<br>')+'</p>').join('');
