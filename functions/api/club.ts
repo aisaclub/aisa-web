@@ -17,6 +17,15 @@ const val=(v:unknown)=>typeof v==='string'?v.trim():'';
 const emailOK=(s:string)=>s.length<=254&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
 const urlOK=(s:string)=>!s||/^https:\/\/[^\s]+$/i.test(s);
 function esc(s:string){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!))}
+async function ensureSupportTables(db:any){
+  await db.batch([
+    db.prepare('CREATE TABLE IF NOT EXISTS club_site_settings (id INTEGER PRIMARY KEY CHECK(id=1),data TEXT NOT NULL)'),
+    db.prepare("INSERT OR IGNORE INTO club_site_settings(id,data) VALUES(1,'{}')"),
+    db.prepare('CREATE TABLE IF NOT EXISTS aisa_limits (key TEXT PRIMARY KEY,count INTEGER NOT NULL,expires INTEGER NOT NULL)'),
+    db.prepare('CREATE TABLE IF NOT EXISTS club_notice_tokens (token_hash TEXT PRIMARY KEY,email TEXT NOT NULL,operation TEXT NOT NULL,expires INTEGER NOT NULL)'),
+    db.prepare('CREATE INDEX IF NOT EXISTS club_notice_tokens_expiry ON club_notice_tokens(expires)')
+  ]);
+}
 async function settings(db:any){const row=await db.prepare('SELECT data FROM club_site_settings WHERE id=1').first();if(!row)throw Error('Settings unavailable');return {...defaults,...JSON.parse(row.data)}}
 function open(s:typeof defaults){return s.recruitmentOpen===true&&(!s.deadline||Date.now()<=Date.parse(s.deadline+'T23:59:59+08:00'))}
 async function records(db:any,key:string,admin=false){const c=collections[key];const cols=c.fields.filter(f=>admin||key!=='advisors'||!['email','room'].includes(f));const {results}=await db.prepare('SELECT id,'+cols.join(',')+' FROM '+c.table+' ORDER BY '+c.order).all();return results}
@@ -37,19 +46,19 @@ export async function onRequest({request,env}:Context){
  if(method!=='GET'&&!sameOrigin(request))return json({error:'Forbidden.'},403);
  try{
   if(action==='session'){
-   if(method==='GET')return json({authenticated:await authenticated(request,env)});
+   if(method==='GET')return json({authenticated:await authenticated(request,env),configured:configured(env)});
    if(method==='DELETE')return json({authenticated:false},200,{'Set-Cookie':'aisa_session=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0'});
    if(method!=='POST')return json({error:'Method not allowed.'},405);
    if(!configured(env)||!env.DB)return json({error:'Committee access is not configured.'},503);
-   if(await limited(env.DB,request,'login',8,900))return json({error:'Too many sign-in attempts. Try again later.'},429);
+   await ensureSupportTables(env.DB);if(await limited(env.DB,request,'login',8,900))return json({error:'Too many sign-in attempts. Try again later.'},429);
    const d=await request.json() as Row;if(!await validPassword(d.password,env))return json({error:'Invalid access password.'},401);
    return json({authenticated:true},200,{'Set-Cookie':await sessionCookie(env)});
   }
   if(!env.DB)return json({error:'Service temporarily unavailable.'},503);
-  const db=env.DB;
+  const db=env.DB;await ensureSupportTables(db);
   if(action==='public'&&method==='GET'){const s=await settings(db);const pairs=await Promise.all(Object.keys(collections).map(async k=>[k,await records(db,k)]));return json({settings:{...s,recruitmentOpen:open(s)},...Object.fromEntries(pairs)})}
   if(action==='register'&&method==='POST'){if(await limited(db,request,'register',12,3600))return json({error:'Too many applications from this connection. Try again later.'},429);return await register(request,env,await request.json() as Row)}
-  if(action==='track'&&method==='POST'){if(await limited(db,request,'track',25,3600))return json({error:'Too many requests. Try again later.'},429);const d=await request.json() as Row,ref=val(d.reference).toUpperCase(),email=val(d.email).toLowerCase();if(!/^AISA-\d{4}-[A-F0-9]{16}$/.test(ref)||!emailOK(email))return json({error:'Enter your new-format reference and email. For older applications, contact AISA.'},400);const row=await db.prepare('SELECT membership_id,status,registered_at FROM club_registrations WHERE membership_id=? AND lower(email)=?').bind(ref,email).first();if(!row)return json({error:'No matching application found.'},404);return json({reference:row.membership_id,status:row.status,registeredAt:row.registered_at})}
+  if(action==='track'&&method==='POST'){if(await limited(db,request,'track',25,3600))return json({error:'Too many requests. Try again later.'},429);const d=await request.json() as Row,ref=val(d.reference).toUpperCase(),email=val(d.email).toLowerCase();if(!/^AISA-\d{4}-[A-F0-9]{16}$/.test(ref)||!emailOK(email))return json({error:'Enter your new-format reference and email. For older applications, contact AISA.'},400);const row=await db.prepare('SELECT full_name,membership_id,status,registered_at FROM club_registrations WHERE membership_id=? AND lower(email)=?').bind(ref,email).first();if(!row)return json({error:'No matching application found.'},404);return json({reference:row.membership_id,status:row.status,registeredAt:row.registered_at,name:row.full_name,member:['Lulus','Aktif'].includes(row.status)})}
   if(['notice-request','notice-confirm'].includes(action)&&method==='POST')return await notices(request,env,action);
   if(!await authenticated(request,env))return json({error:'Committee authentication required.'},401);
   if(['mail-preview','send-mail'].includes(action)&&method==='POST')return await communication(request,env,action);
