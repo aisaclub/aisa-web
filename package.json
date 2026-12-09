@@ -6,13 +6,14 @@
   "scripts": {
     "build": "node scripts/build-static.mjs",
     "dev": "npm run build && npx wrangler pages dev dist",
-    "test": "npm run test:direct && npm run test:vanilla && npm run test:registration && npm run test:hci && npm run test:icons && npm run test:autosave",
+    "test": "npm run test:direct && npm run test:vanilla && npm run test:registration && npm run test:hci && npm run test:icons && npm run test:autosave && npm run test:notices",
     "test:direct": "node migration/google-direct/core.test.mjs && node migration/google-direct/client.test.mjs",
     "test:vanilla": "node --test tests/vanilla-sync.test.mjs",
     "test:all": "npm test && npm run build",
     "test:registration": "node --test tests/registration.test.mjs",
     "test:hci": "node --test tests/hci-source.test.mjs",
     "test:icons": "node --test tests/action-icons.test.mjs",
-    "test:autosave": "node --test tests/autosave.test.mjs"
+    "test:autosave": "node --test tests/autosave.test.mjs",
+    "test:notices": "node --test tests/notice-design.test.mjs"
   }
 }

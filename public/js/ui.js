@@ -1,5 +1,7 @@
 import {setupIconActions} from './action-icons.js';
 import {setupFeedback} from './interaction.js';
+import {noticeBody} from './notice-design.js';
+import {icon} from './visuals.js';
 
 export const $=s=>document.querySelector(s);
 export const all=s=>Array.from(document.querySelectorAll(s));
@@ -16,13 +18,14 @@ export const avatar=(name,url)=>'<div class="avatar">'+(safe(url)?'<img src="'+e
 function initials(n){return String(n||'AISA').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase()}
 export const brand=()=>'<a class="brand" href="/"><img src="/aisa-logo.webp" alt="AISA"><span>AISA.<small>UiTM Melaka Kampus Jasin</small></span></a>';
 export function message(text='',type='success'){const el=$('#message');el.innerHTML=text?'<div class="message '+esc(type)+'"><span>'+esc(text)+'</span><button type="button" class="message-close secondary" aria-label="Dismiss message">×</button></div>':'';el.querySelector('button')?.addEventListener('click',()=>el.replaceChildren());if(text&&type==='error'){const target=$('#dialog[open] #editor-error');if(target)target.textContent=text}}
-export function dialog(title,html){const d=$('#dialog');$('#dialog-title').textContent=title;$('#dialog-body').innerHTML=html;if(!d.open)d.showModal();document.body.classList.add('dialog-open');const titleEl=$('#dialog-title');titleEl.tabIndex=-1;titleEl.focus({preventScroll:true});return d}
+export function dialog(title,html,variant=''){const d=$('#dialog');d.classList.toggle('notice-dialog',variant==='notice');$('#dialog-title').textContent=title;$('#dialog-body').innerHTML=html;if(!d.open)d.showModal();d.scrollTop=0;document.body.classList.add('dialog-open');const titleEl=$('#dialog-title');titleEl.tabIndex=-1;titleEl.focus({preventScroll:true});return d}
 export function closeDialog(){$('#dialog').close()}
 document.querySelector('.close-dialog').onclick=closeDialog;
 $('#dialog').addEventListener('close',()=>document.body.classList.remove('dialog-open'));
 document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement&&e.target.hasAttribute('data-avatar')){e.target.parentElement.textContent=e.target.dataset.avatar}},true);
 export function table(rows,cols,actions){return rows.length?'<div class="table-wrap"><table><thead><tr>'+cols.map(c=>'<th scope="col">'+esc(c[1])+'</th>').join('')+(actions?'<th scope="col">Actions</th>':'')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+cols.map(c=>'<td data-label="'+esc(c[1])+'">'+(c[2]?c[2](r[c[0]],r):esc(r[c[0]]??'—'))+'</td>').join('')+(actions?'<td data-label="Actions"><div class="row table-actions">'+actions(r)+'</div></td>':'')+'</tr>').join('')+'</tbody></table></div>':empty('No matching records.')}
 export function detail(row,kind){
+ if(kind==='news')return dialog(row.title||'Official notice',noticeBody(row,{esc,icon,date,safe,tag}),'notice');
  const person=['committee','advisors'].includes(kind),name=row.name||row.title||'Details';
  const images=[...new Set([row.cover_image,row.banner_url,...list(row.gallery)].filter(safe))];
  const pairs=person?[['Position',row.role||row.title],['Department / faculty',row.department||row.faculty],['Speciality',row.ai_specialty],['Programme',row.year_program],['Session',row.term_session]]:[['Date',date(row.event_date||row.date)],['Location',row.location],['Event status',row.event_status||row.status],['Organiser',row.organizer],['Speaker',row.speaker_or_trainer],['Registration count',row.registration_count],['Deadline',row.registration_deadline||row.deadline]];
