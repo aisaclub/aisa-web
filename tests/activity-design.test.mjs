@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {activityHighlights,activityExcerpt,activityHighlightMarkup} from '../public/js/activity-design.js';
+test('legacy bullets and structured highlight labels',()=>{const x=activityHighlights('• National competition.\nFormat: Hybrid exhibition.\n2. Closing');assert.equal(x.length,3);assert.equal(x[1].label,'Format');assert.equal(x[0].text,'National competition.');assert.equal(x[2].text,'Closing')});
+test('short excerpt does not duplicate dots or exceed limit',()=>{assert.equal(activityExcerpt('Short text'),'Short text');const x=activityExcerpt('Long description '.repeat(100));assert.ok(x.length<=211);assert.ok(x.endsWith('…'))});
+test('highlight content uses escaped semantic list',()=>{const x=activityHighlightMarkup('Topic: <script>',{esc:s=>s.replaceAll('<','&lt;'),icon:()=>''});assert.ok(x.includes('<ul'));assert.ok(x.includes('&lt;script>'));assert.ok(!x.includes('<script>'))});

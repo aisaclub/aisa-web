@@ -6,7 +6,7 @@
   "scripts": {
     "build": "node scripts/build-static.mjs",
     "dev": "npm run build && npx wrangler pages dev dist",
-    "test": "npm run test:direct && npm run test:vanilla && npm run test:registration && npm run test:hci && npm run test:icons && npm run test:autosave && npm run test:notices && npm run test:advisors",
+    "test": "npm run test:direct && npm run test:vanilla && npm run test:registration && npm run test:hci && npm run test:icons && npm run test:autosave && npm run test:notices && npm run test:advisors && npm run test:activities-design",
     "test:direct": "node migration/google-direct/core.test.mjs && node migration/google-direct/client.test.mjs",
     "test:vanilla": "node --test tests/vanilla-sync.test.mjs",
     "test:all": "npm test && npm run build",
@@ -15,6 +15,7 @@
     "test:icons": "node --test tests/action-icons.test.mjs",
     "test:autosave": "node --test tests/autosave.test.mjs",
     "test:notices": "node --test tests/notice-design.test.mjs",
-    "test:advisors": "node --test tests/advisor-design.test.mjs"
+    "test:advisors": "node --test tests/advisor-design.test.mjs",
+    "test:activities-design": "node --test tests/activity-design.test.mjs"
   }
 }
