@@ -1,0 +1,1 @@
+import {handleClubApi} from './_club';export const onRequest=(context:any)=>handleClubApi(context.request,context.env);
