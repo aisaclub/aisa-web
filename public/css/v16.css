@@ -298,3 +298,17 @@ dialog.academic-dialog{width:min(700px,calc(100% - 28px));padding:0;max-height:9
 .activity-back{font-size:13px}
 @media(max-width:1000px){.public .activity-editorial-layout{grid-template-columns:minmax(0,1fr) minmax(225px,290px)}}
 @media(max-width:760px){.public .activity-editorial-layout{grid-template-columns:minmax(0,1fr)}.public .event-grid .event-tile{grid-template-columns:1fr}.public .event-grid .event-cover{aspect-ratio:16/9;max-height:240px}.public .event-grid .event-tile-body{padding:16px}.activity-editorial-hero{padding:20px;border-radius:15px}.activity-editorial-layout .card{padding:16px}.activity-side{gap:12px}}
+
+
+/* AISA recruitment campaign — consistent navy, editorial typography, no duplicate hero. */
+.public .aisa-page-heading .aisa-heading-subtitle{font-size:clamp(19px,2.3vw,30px);font-weight:650;letter-spacing:-.025em;line-height:1.3;color:#c5defb;margin:0;overflow-wrap:anywhere;max-width:100%}
+.public .home-ai-context{margin-top:12px}
+.public .recruitment-cta{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:linear-gradient(115deg,#102644,#214c7c);color:#fff;padding:clamp(19px,3vw,32px);border-radius:18px;margin-top:28px}
+.public .recruitment-cta>div:first-child{flex:1 1 260px;min-width:0}
+.public .recruitment-cta .eyebrow{color:#bed8f9;font-size:11px}
+.public .recruitment-cta h2{font-size:clamp(20px,2.6vw,29px);line-height:1.25;color:#fff;letter-spacing:-.025em;margin:7px 0}
+.public .recruitment-cta p{color:#d5e6fa;font-size:14px;line-height:1.65;margin:0;max-width:640px}
+.public .recruitment-cta-action{display:grid;gap:7px;max-width:100%;text-align:center}
+.public .recruitment-cta .hero-primary{background:#eff7ff;color:#102644;border:1px solid #d9edff;min-height:44px;white-space:normal}
+.public .recruitment-cta small{color:#d5e6fa;font-size:12px}
+@media(max-width:540px){.public .recruitment-cta{gap:14px;margin-top:20px}.public .recruitment-cta-action{width:100%}.public .recruitment-cta-action .btn{width:100%}}

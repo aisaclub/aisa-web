@@ -2,7 +2,7 @@
 import {api} from './api.js';
 import {esc,options,selectOptions,date} from './ui.js';
 import {icon} from './visuals.js';
-import {serviceRail} from './public-design.js';
+import {serviceRail,recruitmentCopy} from './public-design.js';
 import {normalizeName,normalizePhone,validateStep,registrationPayload,nameInput,studentIdInput,phoneInput} from './registration-validation.js';
 
 export function mountRegistration(root,data,{onDirty,onBusy,onResume}){
@@ -13,7 +13,7 @@ export function mountRegistration(root,data,{onDirty,onBusy,onResume}){
  const $=q=>root.querySelector(q);
  const field=(key,label,type='text',attrs='',hint='')=>'<label class="wizard-field '+(['fullName','email','other'].includes(key)?'wide':'')+'"><span>'+label+'</span><input name="'+key+'" type="'+type+'" value="'+esc(model[key])+'" '+attrs+' aria-describedby="'+key+'-hint '+key+'-error"><small id="'+key+'-hint">'+hint+'</small><small class="field-error" id="'+key+'-error"></small></label>';
  const select=(key,label,ref)=>'<label class="wizard-field wide"><span>'+label+'</span><select name="'+key+'" required aria-describedby="'+key+'-error">'+selectOptions(refOptions[ref],model[key])+'</select><small class="field-error" id="'+key+'-error"></small></label>';
- const rail=serviceRail({label:'AISA MEMBERSHIP',title:'Join AISA',description:'Explore artificial intelligence, build projects and learn with your peers.',note:'Your details are used for membership administration.'});
+ const rail=serviceRail({label:recruitmentCopy.label,title:recruitmentCopy.title,description:recruitmentCopy.subtitle+' '+recruitmentCopy.description,note:'Join a community of curious students. No expert-level AI knowledge needed. Your details are used for membership administration.'});
  if(!s.recruitmentOpen){root.innerHTML='<div class="join-layout">'+rail+'<section class="join-wizard card stack"><span class="eyebrow">MEMBERSHIP</span><h1>Registration is closed.</h1><p>Stay connected with AISA and explore our activities.</p><div class="row"><a class="btn" href="/activities.html">Explore activities '+icon('arrow')+'</a><a class="btn secondary" href="/notices.html">Get updates</a></div><a href="/track.html">Already registered? Access your membership.</a></section></div>';return}
  function clearError(){root.querySelectorAll('.field-error').forEach(e=>e.textContent='');root.querySelectorAll('[aria-invalid]').forEach(e=>e.removeAttribute('aria-invalid'));const e=$('#wizard-error');if(e)e.textContent=''}
  function showError(problem){const [key,text]=problem,el=$('[name="'+key+'"]'),target=$('#'+key+'-error');if(target)target.textContent=text;if(el){el.setAttribute('aria-invalid','true');el.focus()}$('#wizard-error').textContent=text}
