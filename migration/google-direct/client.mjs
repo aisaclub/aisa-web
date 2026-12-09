@@ -34,7 +34,7 @@ export function googleDirect(env,{fetcher=fetch,clock=()=>Date.now(),uuid=()=>cr
  async function open(names,writable=false){
   if(!names.length||names.some(t=>!Object.hasOwn(TABLES,t)))throw new GoogleError('table-selection',400);
   await restricted(spreadsheet);const metadata=await meta(),props=Object.fromEntries(metadata.sheets.map(x=>[x.properties.title,x.properties]));
-  if(names.some(t=>!props[t]||props[t].gridProperties.columnCount<TABLES[t].length))throw new GoogleError('schema',503);
+  const invalid=names.find(t=>!props[t]||props[t].gridProperties.columnCount<TABLES[t].length);if(invalid)throw new GoogleError('schema-'+invalid,503);
   let held=false,poison=false;const dirty=new Map();
   if(writable){try{await batch([{addNamedRange:{namedRange:{namedRangeId:LOCK,name:'AISA_LOCK_'+uuid().replace(/-/g,''),range:{sheetId:props.System_Limits.sheetId,startRowIndex:0,endRowIndex:1,startColumnIndex:0,endColumnIndex:1}}}}],'write-lock');held=true}catch(e){if(e.status===400||e.status===409)throw new GoogleError('records-busy',503);throw e}}
   async function close(){if(held&&!poison){held=false;await batch([{deleteNamedRange:{namedRangeId:LOCK}}],'unlock')}}

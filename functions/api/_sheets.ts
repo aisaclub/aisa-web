@@ -3,7 +3,7 @@ import type {AdminEnv} from './_auth';
 import {directCall,configuredGoogle} from '../../migration/google-direct/service.mjs';
 export type SheetsEnv=AdminEnv&{AISA_DIRECT_ENABLED?:string;AISA_PUBLIC_ORIGIN?:string;GOOGLE_CLIENT_ID?:string;GOOGLE_CLIENT_SECRET?:string;GOOGLE_REFRESH_TOKEN?:string;GOOGLE_SPREADSHEET_ID?:string;GOOGLE_MEDIA_FOLDER_ID?:string};
 const publicMethods:Record<string,string>={public:'GET',register:'POST',membership:'POST','membership-recover':'POST','notice-request':'POST','notice-confirm':'POST','event-register':'POST','event-records':'POST'};
-const privateMethods:Record<string,string[]>={admin:['GET'],settings:['PATCH'],application:['PATCH'],subscriber:['DELETE'],news:['POST','PATCH','DELETE'],activities:['POST','PATCH','DELETE'],committee:['POST','PATCH','DELETE'],advisors:['POST','PATCH','DELETE'],'mail-preview':['POST'],'send-mail':['POST']};
+const privateMethods:Record<string,string[]>={admin:['GET'],'connection-check':['GET'],settings:['PATCH'],application:['PATCH'],subscriber:['DELETE'],news:['POST','PATCH','DELETE'],activities:['POST','PATCH','DELETE'],committee:['POST','PATCH','DELETE'],advisors:['POST','PATCH','DELETE'],'mail-preview':['POST'],'send-mail':['POST']};
 export function sheetsConfigured(env:SheetsEnv){return env.AISA_DIRECT_ENABLED==='1'&&configuredGoogle(env)&&(env.AISA_SESSION_SECRET?.length||0)>=32}
 export async function call(request:Request,env:SheetsEnv,action:string,method:string,body:unknown){if(!sheetsConfigured(env))return json({error:'Direct Google API connection is not configured.'},503);const d=await directCall(request,env,action,method,body);return json(d.data,d.status)}
 export function loginLimit(request:Request,env:SheetsEnv){return call(request,env,'login-limit','POST',{})}
