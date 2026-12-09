@@ -51,3 +51,6 @@ All nine operational email variants use a compact navy/Blue Frost, table-based H
 
 ### V13.3 — monochromatic Blue Frost email refinement
 All nine operational designs now use one blue accent (#1261c9), white branding header, inset ice-blue title card and navy text. Removed green/teal accents and decorative status codes. Updated generated email samples and composer preview. No functional changes, real email sends, or sheet modifications. Deploy latest Code.gs to apply actual emails.
+
+### V14 — Google Drive media and activity links
+Replace Code.gs, save, run setupAisaAdminV14 as owner BEFORE deploying. It creates a private AISA Website Media folder and appends external_link to Activities without changing old records. Authorize Drive if requested, then update existing deployment. Image bytes (JPG/PNG/WebP, max 5 MiB) are uploaded through the authenticated bridge and stored in Drive. Public opaque media URLs proxy only files in that folder, with browser/edge caching; no Cloudflare storage binding or new secret. Uploaded website images are intended for public display. Do not upload private student records. Orphan images from cancelled editors may remain in Drive. Actual production media operations require the new script and owner authorization.

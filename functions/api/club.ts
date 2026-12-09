@@ -2,7 +2,7 @@ import {authenticated,configured,validPassword,sessionCookie,json,sameOrigin} fr
 import {media} from './_media';
 import {sheets,loginLimit,sheetsConfigured} from './_sheets';
 import type {SheetsEnv} from './_sheets';
-type Env=SheetsEnv&{MEDIA?:any};
+type Env=SheetsEnv;
 // Cache only successful, anonymous public directory responses at the Cloudflare edge.
 export async function cachedPublic(request:Request,env:Env,waitUntil?:(task:Promise<unknown>)=>void){
  if(!sheetsConfigured(env))return sheets(request,env,'public');
@@ -22,8 +22,8 @@ export async function onRequest({request,env,waitUntil}:{request:Request;env:Env
  if(action!=='media-upload'&&method!=='GET'&&Number(request.headers.get('Content-Length')||0)>32000)return json({error:'Request too large.'},413);
  if(method!=='GET'&&!sameOrigin(request))return json({error:'Forbidden.'},403);
  try{
-  if(action==='health'&&method==='GET')return json({service:'AISA',release:'13.0',sheetsConfigured:sheetsConfigured(env),adminConfigured:configured(env),mediaConfigured:!!env.MEDIA});
-  if(action==='media'||action==='media-upload')return await media(request,env,action);
+  if(action==='health'&&method==='GET')return json({service:'AISA',release:'13.0',sheetsConfigured:sheetsConfigured(env),adminConfigured:configured(env),mediaProvider:'Google Drive'});
+  if(action==='media'||action==='media-upload'||action==='media-status')return await media(request,env,action);
   if(action==='session'){
    if(method==='GET')return json({authenticated:await authenticated(request,env),configured:configured(env)&&sheetsConfigured(env)});
    if(method==='DELETE')return json({authenticated:false},200,{'Set-Cookie':'aisa_session=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0'});
