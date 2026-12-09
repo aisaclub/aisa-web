@@ -15,7 +15,7 @@ export async function onRequest({request,env}:{request:Request;env:Env}){
    if(method==='GET')return json({authenticated:await authenticated(request,env),configured:configured(env)&&sheetsConfigured(env)});
    if(method==='DELETE')return json({authenticated:false},200,{'Set-Cookie':'aisa_session=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0'});
    if(method!=='POST')return json({error:'Method not allowed.'},405);
-   if(!configured(env)||!sheetsConfigured(env))return json({error:'Committee access or Google Sheets backend is not configured.'},503);
+   if(!configured(env))return json({error:'Admin authentication is not configured. Check AISA_ADMIN_PASSWORD (minimum 8 characters) and AISA_SESSION_SECRET (minimum 32 characters) in production.'},503);if(!sheetsConfigured(env))return json({error:'Google Sheets backend is not configured. Check AISA_SHEETS_URL and AISA_SHEETS_SECRET in production.'},503);
    const limit=await loginLimit(request,env);if(!limit.ok)return limit;
    const raw=await request.text();if(raw.length>1024)return json({error:'Request too large.'},413);let d:any;try{d=JSON.parse(raw)}catch{return json({error:'Invalid request.'},400)}
    if(!await validPassword(d?.password,env))return json({error:'Invalid access password.'},401);
