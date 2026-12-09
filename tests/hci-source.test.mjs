@@ -1,0 +1,8 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const clean=s=>s.replace(/^import .*;$/gm,'').replace(/^export /gm,'');
+const layout=new Function("const esc=s=>String(s);const icon=()=>'';const adminIcons={};"+clean(read('public/js/admin-layout.js'))+"\nreturn {groups,route,adminUrl}")();
+test('six modules and compatible old tab routes',()=>{assert.equal(layout.groups.length,6);assert.equal(layout.route('advisors').active,'advisors');assert.equal(layout.route('activities','participants').active,'participants');assert.equal(layout.route('communications','email-logs').active,'email-logs');assert.equal(layout.route('organisation','invalid').active,'committee');for(const g of layout.groups)assert.ok(read('public'+layout.adminUrl(g.id).split('?')[0]))});
+test('custom confirmation and official favicon source',()=>{assert.doesNotMatch(read('public/js/admin.js'),/\b(?:window\.)?confirm\s*\(/);assert.match(read('public/index.html'),/\/aisa-logo\.png\?v=164/);assert.ok(readFileSync(new URL('../public/aisa-logo.png',import.meta.url)).length>0)});
+test('one details link per activity tile',()=>{const line=read('public/js/pages.js').split('\n').find(l=>l.startsWith('const eventCard'));assert.equal(line.match(/eventLink\(r\)/g).length,1)});
+test('source hooks for request feedback and reduced motion',()=>{assert.match(read('public/js/api.js'),/finally\{requestEnd\(\)\}/);assert.match(read('public/js/interaction.js'),/prefers-reduced-motion/);assert.match(read('public/css/v16.css'),/min-height:44px/)});
