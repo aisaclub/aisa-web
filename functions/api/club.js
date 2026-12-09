@@ -6,7 +6,7 @@ import {sheets,loginLimit,sheetsConfigured} from './_sheets.js';
 // Cache only successful, anonymous public directory responses at the Cloudflare edge.
 export async function cachedPublic(request,env,waitUntil){
  if(!sheetsConfigured(env))return sheets(request,env,'public');
- const key=new Request(new URL('/api/club?action=public&cache=v16.0-preview',request.url).toString());
+ const key=new Request(new URL('/api/club?action=public&cache=v16.8-preview',request.url).toString());
  let cache;
  try{cache=caches.default;const hit=await cache?.match(key);if(hit)return new Response(hit.body,{status:200,headers:{'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-AISA-Cache':'HIT'}})}catch{}
  const response=await sheets(request,env,'public');
@@ -22,7 +22,7 @@ export async function onRequest({request,env,waitUntil}){
  if(action!=='media-upload'&&method!=='GET'&&Number(request.headers.get('Content-Length')||0)>32000)return json({error:'Request too large.'},413);
  if(method!=='GET'&&!sameOrigin(request))return json({error:'Forbidden.'},403);
  try{
-  if(action==='health'&&method==='GET')return json({service:'AISA',release:'16.0-preview-direct',directEnabled:directEnabled(env),configuration:configStatus(env),sheetsConfigured:sheetsConfigured(env),adminConfigured:configured(env),mediaProvider:'Google Drive',mailProvider:'Official AISA Gmail API',backend:'Direct Google APIs'});
+  if(action==='health'&&method==='GET')return json({service:'AISA',release:'16.8-preview-direct',directEnabled:directEnabled(env),configuration:configStatus(env),sheetsConfigured:sheetsConfigured(env),adminConfigured:configured(env),mediaProvider:'Google Drive',mailProvider:'Official AISA Gmail API',backend:'Direct Google APIs'});
   if(action==='media'||action==='media-upload'||action==='media-status')return await media(request,env,action);
   if(action==='session'){
    if(method==='GET')return json({authenticated:await authenticated(request,env),configured:configured(env)&&sheetsConfigured(env)});

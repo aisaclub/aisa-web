@@ -1,6 +1,6 @@
 # AISA V15 — Direct Google APIs (preview, not yet live)
 
-No Apps Script runtime or email agent. Existing UI and Blue Frost emails stay unchanged. Pages Functions use Google Sheets API, Google Drive API and Gmail API. Old Apps Script source is retained for rollback/reference only.
+No Apps Script runtime or email agent. Current V16 uses a shared navy AISA identity for UI and email. Pages Functions use Google Sheets API, Google Drive API and Gmail API. Old Apps Script source is retained in Git history for rollback/reference only.
 
 ## One-time authorization
 Use official account aisaclub.uitmjasin@gmail.com. Enable Sheets, Drive and Gmail API in a Google Cloud project. Configure an OAuth web client and consent; request offline access with scopes openid, email, spreadsheets, gmail.send and appropriate Drive scope. drive.file requires explicit grants for existing media files; broader drive scope may require restricted-scope review. The dedicated account is verified at token refresh. External apps in Testing usually receive seven-day refresh tokens; address production publishing/verification before cutover.
