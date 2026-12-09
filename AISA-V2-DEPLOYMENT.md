@@ -45,3 +45,6 @@ Deploy latest Code.gs, then run repairAisaRegistration as owner to align spreads
 
 ### Extended QA
 Run npm test for the in-memory registration, member recovery, activity, organisation, notice, admin and email regressions. No real records or email deliveries are created. Production authentication, owner deployment, mail delivery and visual/browser testing must still be checked live.
+
+### V13.2 — email design system
+All nine operational email variants use a compact navy/Blue Frost, table-based HTML layout with official logo, type-specific heading and action, readable membership reference, and context-sensitive footer. Admin's notice/meeting/invitation selection now selects the actual sent design; automatic private-link types are not selectable for manual sending. Communication includes a draft preview and a sandboxed library of backend-rendered dummy samples. No new emails or schema changes. Existing spreadsheet template wording remains editable; no live spreadsheet access was available. Deploy updated Code.gs using the existing deployment. Actual Gmail/Outlook/dark-mode rendering and real delivery must be verified separately.
