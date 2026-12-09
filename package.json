@@ -9,6 +9,7 @@
     "test": "node tests/club-rules.mjs",
     "test:direct": "node migration/google-direct/core.test.mjs && node migration/google-direct/client.test.mjs",
     "test:vanilla": "node --test tests/vanilla-sync.test.mjs",
-    "test:all": "npm test && npm run test:direct && npm run test:vanilla && npm run build"
+    "test:all": "npm test && npm run test:direct && npm run test:vanilla && npm run test:registration && npm run build",
+    "test:registration": "node --test tests/registration.test.mjs"
   }
 }
