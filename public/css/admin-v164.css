@@ -65,3 +65,19 @@
 .admin .member-dialog .editor-actions{justify-content:flex-end}
 .admin .member-dialog .member-profile .tag{white-space:nowrap}
 @media(max-width:760px){.admin .table-wrap td[data-label="Actions"]{min-width:0}.admin .table-actions{flex-wrap:wrap}.admin .table-wrap td[data-label="Status"]{white-space:normal}.admin .table-wrap td[data-label="Status"] .tag{justify-self:start}.admin .login-card{margin:24px auto}}
+
+
+/* Shared admin header: compact sync cluster aligned to the content's right edge. */
+.admin .work-header .sync-actions{
+ display:grid;grid-template-columns:minmax(0,1fr) 44px;grid-template-rows:auto auto;
+ column-gap:12px;row-gap:5px;align-items:center;justify-content:end;
+ width:max-content;max-width:100%;min-width:0;margin-inline-start:auto;
+}
+.admin .work-header .sync-actions #sync-state{grid-column:1;grid-row:1;justify-self:end;text-align:right;min-width:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.admin .work-header .sync-actions #refresh{grid-column:2;grid-row:1/span 2;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;justify-self:end;align-self:center}
+.admin .work-header .sync-actions .sync-meter{grid-column:1;grid-row:2;order:0;min-width:0;max-width:none;width:100%;text-align:right}
+.admin .work-header .sync-actions .sync-meter small{overflow-wrap:anywhere}
+@media(max-width:760px){
+ .admin .work-header .sync-actions{width:100%;max-width:100%;grid-template-columns:minmax(0,1fr) 44px;column-gap:10px}
+ .admin .work-header .sync-actions .sync-meter{width:min(100%,220px);justify-self:end}
+}
