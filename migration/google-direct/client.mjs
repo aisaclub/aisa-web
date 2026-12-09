@@ -14,19 +14,25 @@ export function mimeMessage({to,subject,text,html},uuid){
 }
 export function imageFormat(b,t){const sig=(a,o=0)=>a.every((v,i)=>b[i+o]===v);return t==='image/png'&&sig([137,80,78,71,13,10,26,10])?'png':t==='image/jpeg'&&sig([255,216,255])?'jpg':t==='image/webp'&&sig([82,73,70,70])&&sig([87,69,66,80],8)?'webp':''}
 const date=(v,k)=>typeof v==='number'&&['date','event_date','deadline','registration_deadline'].includes(k)?new Date(Math.round((v-25569)*86400000)).toISOString().slice(0,10):v;
-export function googleDirect(env,{fetcher=fetch,clock=()=>Date.now(),uuid=()=>crypto.randomUUID()}={}){
+export function googleDirect(env,{fetcher=(url,init)=>globalThis.fetch(url,init),clock=()=>Date.now(),uuid=()=>crypto.randomUUID()}={}){
  if(!configuredGoogle(env))throw new GoogleError('configuration',503);
  const spreadsheet=env.GOOGLE_SPREADSHEET_ID,folder=env.GOOGLE_MEDIA_FOLDER_ID,root=S+enc(spreadsheet);let token='',expiry=0,flight;
+ async function fetchGoogle(url,stage,init={}){
+  try{return await fetcher(url,{...init,redirect:'error'})}catch{throw new GoogleError(stage+'-network',503)}
+ }
+ async function parse(r,stage){try{const d=await r.json();if(!d||typeof d!=='object')throw Error('Invalid JSON');return d}catch{throw new GoogleError(stage+'-response',502)}}
  async function getToken(){
   if(token&&clock()<expiry)return token;if(flight)return flight;
-  flight=(async()=>{const r=await fetcher('https://oauth2.googleapis.com/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:form({client_id:env.GOOGLE_CLIENT_ID,client_secret:env.GOOGLE_CLIENT_SECRET,refresh_token:env.GOOGLE_REFRESH_TOKEN,grant_type:'refresh_token'}),redirect:'error'});
-   if(!r.ok)throw new GoogleError('authorization',r.status);const d=await r.json();if(!d.access_token)throw new GoogleError('authorization-response',502);
-   const u=await fetcher('https://openidconnect.googleapis.com/v1/userinfo',{headers:{Authorization:'Bearer '+d.access_token},redirect:'error'});if(!u.ok)throw new GoogleError('owner-verification',u.status);
-   const a=await u.json();if(a.email!==OWNER||a.email_verified!==true)throw new GoogleError('wrong-google-account',403);
+  flight=(async()=>{
+   const r=await fetchGoogle('https://oauth2.googleapis.com/token','authorization',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:form({client_id:env.GOOGLE_CLIENT_ID,client_secret:env.GOOGLE_CLIENT_SECRET,refresh_token:env.GOOGLE_REFRESH_TOKEN,grant_type:'refresh_token'})});
+   if(!r.ok){let code;try{code=(await r.json()).error}catch{}throw new GoogleError(code==='invalid_grant'?'authorization-grant':code==='invalid_client'?'authorization-client':'authorization',r.status)}
+   const d=await parse(r,'authorization');if(typeof d.access_token!=='string'||!d.access_token)throw new GoogleError('authorization-response',502);
+   const u=await fetchGoogle('https://openidconnect.googleapis.com/v1/userinfo','owner-verification',{headers:{Authorization:'Bearer '+d.access_token}});if(!u.ok)throw new GoogleError('owner-verification',u.status);
+   const a=await parse(u,'owner-verification');if(a.email!==OWNER||a.email_verified!==true)throw new GoogleError('wrong-google-account',403);
    token=d.access_token;expiry=clock()+Math.max(0,Number(d.expires_in||0)-60)*1000;return token})();
   try{return await flight}finally{flight=undefined}
  }
- async function req(url,stage,init={}){if(![S,D,G,'https://www.googleapis.com/upload/drive/v3/'].some(p=>url.startsWith(p)))throw new GoogleError('destination',400);const t=await getToken();let r;try{r=await fetcher(url,{...init,headers:{...init.headers,Authorization:'Bearer '+t},redirect:'error'})}catch{throw new GoogleError(stage,503)}if(!r.ok){if(r.status===401){token='';expiry=0}throw new GoogleError(stage,r.status)}return r}
+ async function req(url,stage,init={}){if(![S,D,G,'https://www.googleapis.com/upload/drive/v3/'].some(p=>url.startsWith(p)))throw new GoogleError('destination',400);const t=await getToken();const r=await fetchGoogle(url,stage,{...init,headers:{...init.headers,Authorization:'Bearer '+t}});if(!r.ok){if(r.status===401){token='';expiry=0}throw new GoogleError(stage,r.status)}return r}
  async function restricted(id){if(!idOK(id))throw new GoogleError('file-id',400);let pageToken='',owner=false;do{const p=await(await req(D+'files/'+enc(id)+'/permissions?'+form({fields:'nextPageToken,permissions(type,role)',pageSize:100,...(pageToken?{pageToken}:{})}),'permissions')).json();if(!Array.isArray(p.permissions)||p.permissions.some(x=>['anyone','domain'].includes(x.type)))throw new GoogleError('restricted-access-required',403);owner||=p.permissions.some(x=>x.role==='owner');pageToken=p.nextPageToken||''}while(pageToken);if(!owner)throw new GoogleError('owner-permission-missing',503)}
  const meta=async()=> (await req(root+'?fields=sheets(properties(sheetId,title,gridProperties(rowCount,columnCount)),namedRanges(namedRangeId,name)','schema')).json();
  const batch=async(requests,stage)=>(await req(root+':batchUpdate',stage,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({requests})})).json();
