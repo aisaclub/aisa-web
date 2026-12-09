@@ -9,6 +9,7 @@ export async function onRequest({request,env}:{request:Request;env:Env}){
  if(action!=='media-upload'&&method!=='GET'&&Number(request.headers.get('Content-Length')||0)>32000)return json({error:'Request too large.'},413);
  if(method!=='GET'&&!sameOrigin(request))return json({error:'Forbidden.'},403);
  try{
+  if(action==='health'&&method==='GET')return json({service:'AISA',release:'4.0',sheetsConfigured:sheetsConfigured(env),adminConfigured:configured(env),mediaConfigured:!!env.MEDIA});
   if(action==='media'||action==='media-upload')return await media(request,env,action);
   if(action==='session'){
    if(method==='GET')return json({authenticated:await authenticated(request,env),configured:configured(env)&&sheetsConfigured(env)});
