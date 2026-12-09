@@ -2,7 +2,7 @@ import {createCore,TABLES} from './core.mjs';
 import {directEnabled} from './config.mjs';
 import {googleDirect,configuredGoogle,GoogleError} from './client.mjs';
 export {configuredGoogle};
-const PUBLIC=['Settings','Members','Reference_Data','News','Activities','Activity_Gallery','Committee','Advisors','Event_Registrations'],ADMIN=[...PUBLIC,'Subscribers','Email_Templates','Email_Logs','Audit_Logs'];
+const PUBLIC=['Settings','Members','Reference_Data','News','Activities','Activity_Gallery','Committee','Committee_Sessions','Advisors','Event_Registrations'],ADMIN=[...PUBLIC,'Subscribers','Email_Templates','Email_Logs','Audit_Logs'];
 const official='https://aisa-club.pages.dev',liveSheet='15M42k4-rsDrK5WnOhfwZGKjOIVA2nSwfDZYsWIe0Lj8';
 // Never share an in-flight OAuth promise across Cloudflare request contexts.
 function client(e){return googleDirect(e)}

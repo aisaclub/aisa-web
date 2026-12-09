@@ -13,7 +13,7 @@ export function mimeMessage({to,subject,text,html},uuid){
  return text64(['From: Artificial Intelligence Student Association <'+OWNER+'>','To: '+to,'Reply-To: '+OWNER,'Subject: '+sub,'MIME-Version: 1.0','Content-Type: multipart/alternative; boundary="'+boundary+'"','','--'+boundary,'Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: base64','',wrap(text64(text)),'--'+boundary,'Content-Type: text/html; charset=UTF-8','Content-Transfer-Encoding: base64','',wrap(text64(html)),'--'+boundary+'--',''].join('\r\n')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
 }
 export function imageFormat(b,t){const sig=(a,o=0)=>a.every((v,i)=>b[i+o]===v);return t==='image/png'&&sig([137,80,78,71,13,10,26,10])?'png':t==='image/jpeg'&&sig([255,216,255])?'jpg':t==='image/webp'&&sig([82,73,70,70])&&sig([87,69,66,80],8)?'webp':''}
-const date=(v,k)=>typeof v==='number'&&['date','event_date','deadline','registration_deadline'].includes(k)?new Date(Math.round((v-25569)*86400000)).toISOString().slice(0,10):v;
+const date=(v,k)=>typeof v==='number'&&['date','event_date','deadline','registration_deadline','start_date','end_date','handover_date'].includes(k)?new Date(Math.round((v-25569)*86400000)).toISOString().slice(0,10):v;
 export function googleDirect(env,{fetcher=(url,init)=>globalThis.fetch(url,init),clock=()=>Date.now(),uuid=()=>crypto.randomUUID()}={}){
  if(!configuredGoogle(env))throw new GoogleError('configuration',503);
  const spreadsheet=env.GOOGLE_SPREADSHEET_ID,folder=env.GOOGLE_MEDIA_FOLDER_ID,root=S+enc(spreadsheet);let token='',expiry=0,flight;
