@@ -42,3 +42,6 @@ Deploy latest Code.gs first. The logical Members table accepts the existing Appl
 
 ### V13.1 — membership write repair
 Deploy latest Code.gs, then run repairAisaRegistration as owner to align spreadsheet validation without editing member values or sending mail. A four-field incomplete registration with identical normalized name and matric number and no access token may be completed in place on retry; complete or conflicting records remain protected from overwrite. Member fields are still validated server-side. Failure codes log only safe stage/cell metadata. The exact original production exception has not been observed. Workbook stays Restricted.
+
+### Extended QA
+Run npm test for the in-memory registration, member recovery, activity, organisation, notice, admin and email regressions. No real records or email deliveries are created. Production authentication, owner deployment, mail delivery and visual/browser testing must still be checked live.
