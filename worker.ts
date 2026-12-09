@@ -1,1 +1,3 @@
-import {handleClubApi} from './functions/api/_club';export default {async fetch(request:Request,env:any){if(new URL(request.url).pathname.startsWith('/api/'))return handleClubApi(request,env);return env.ASSETS?env.ASSETS.fetch(request):new Response('Not found',{status:404})}};
+import {onRequest} from './functions/api/club';
+interface Env {DB:any;ASSETS?:any;AISA_ADMIN_PASSWORD?:string;AISA_SESSION_SECRET?:string;RESEND_API_KEY?:string;GMAIL_RELAY_URL?:string}
+export default {async fetch(request:Request,env:Env){const path=new URL(request.url).pathname;if(path==='/api/club')return onRequest({request,env});if(path.startsWith('/api/'))return new Response('Not found',{status:404});return env.ASSETS?env.ASSETS.fetch(request):new Response('Not found',{status:404})}};

@@ -1,0 +1,17 @@
+# AISA club management — release guide
+## What is included
+- Recruitment-first public site with a single light theme, English interface, supplied logo, SVG icons, responsive layout, and reduced-motion support.
+- Home, About, Activities, News, Committee, Join, Application Tracking, Email Notices and Privacy views.
+- Server-confirmed registration, unique reference, duplicate prevention, initial application receipt, manual committee review and valid membership status transitions. The applicant can look up a new-format reference with the registered email.
+- Admin workspace: overview, applications, member directory, CSV export, communication centre, news/activities/committee/advisor CRUD, editable website content and recruitment deadline/status, notice subscribers and email logs.
+- Notice opt-in and unsubscribe confirmed through emailed one-time links. Admin can remove subscribers. Email recipients are selected explicitly; preview then send up to 20 existing recipients at a time. Provider acceptance is not proof of inbox delivery. Committee explicitly sends approval/status and notice emails. No scheduled broadcasts.
+- Signed HttpOnly admin sessions, same-origin mutation checks, server-side auth, D1 rate-limiting for public registration/lookup/notice requests and login. Legacy API endpoints are retired from this branch. No student data is cached by the PWA.
+## Preview/deployment checklist
+1. Use an isolated preview D1 database with the existing schema and apply migrations 0005_club_management.sql and 0006_recruitment_settings.sql (skip any already applied). Do not re-run old migrations on existing production data. Existing registrations and content are retained. Set DB binding. Review schema differences on a copy before production.
+2. Configure AISA_ADMIN_PASSWORD (16+ characters) and AISA_SESSION_SECRET (32+ random characters) as Cloudflare secrets. This is shared committee authentication, not individual accounts or role-based access. Add edge rate limiting and access controls for production, and rotate credentials on committee turnover.
+3. Configure GMAIL_RELAY_URL or RESEND_API_KEY as a secret for real email delivery. Verify the relay, authenticated sending domain, sender permissions, and test with authorised test recipients. The legacy mail transport is reused; real delivery has not been verified. Never commit secrets.
+4. npm ci; npm run build. Preview on desktop/mobile; verify all CRUD operations, registration success/failure/duplicates, tracking, notice confirmation/unsubscribe, email delivery, CSV, permission checks and PWA installation/offline behaviour using isolated dummy records. Browser installation support varies. Offline caching is for the static shell only; live content and submission need connectivity.
+5. Review website copy, logo, eligibility, privacy and recruitment timing with the committee. English UI is new; existing stored Malay content is unchanged and can be edited in admin. New-format status tracking does not support old short references.
+6. Merge only after preview verification. This branch does not deploy or modify production data. 
+## Scope
+Images are managed through HTTPS URLs, not file uploads. No separate student accounts, individual committee accounts, event attendance, finances, or certificate issuance. Older mini-game, teaser and twelve-theme email components are retired; prior history retains them. Logo PNG is a reduced web copy of the supplied artwork; simplified PWA SVG icon is separate.
