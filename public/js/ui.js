@@ -16,7 +16,7 @@ export const brand=()=>'<a class="brand" href="/"><img src="/aisa-logo.webp" alt
 export function message(text='',type='success'){const el=$('#message');el.innerHTML=text?'<div class="message '+esc(type)+'">'+esc(text)+'</div>':''}
 export function dialog(title,html){const d=$('#dialog');$('#dialog-title').textContent=title;$('#dialog-body').innerHTML=html;if(!d.open)d.showModal();d.querySelector('.close-dialog').focus();return d}
 export function closeDialog(){$('#dialog').close()}
-document.querySelector('.close-dialog')?.addEventListener('click',closeDialog);
+document.querySelector('.close-dialog').onclick=closeDialog;
 document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement&&e.target.hasAttribute('data-avatar')){e.target.parentElement.textContent=e.target.dataset.avatar}},true);
 export function table(rows,cols,actions){return rows.length?'<div class="table-wrap"><table><thead><tr>'+cols.map(c=>'<th scope="col">'+esc(c[1])+'</th>').join('')+(actions?'<th scope="col">Actions</th>':'')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+cols.map(c=>'<td>'+(c[2]?c[2](r[c[0]],r):esc(r[c[0]]??'—'))+'</td>').join('')+(actions?'<td><div class="row">'+actions(r)+'</div></td>':'')+'</tr>').join('')+'</tbody></table></div>':empty('No matching records.')}
 export function detail(row,kind){
