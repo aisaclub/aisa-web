@@ -30,3 +30,6 @@ Three steps, no OTP or approval. After submission the record awaits email activa
 
 ### V10.1 — flexible registered email
 Personal or institutional email is accepted. UiTM student addresses still must match the matric number. Email activation proves control of the registered inbox, not student identity; committee must resolve identity disputes. Recovery requires the registered email and student ID and sends only to the stored address. No schema or secret changes.
+
+### V11 — quiet public data loading
+Public navigation reuses a single in-memory snapshot and sessionStorage (five-minute maximum on reload), refreshes automatically every minute while visible, and deduplicates in-flight requests. Cloudflare caches only successful public directory responses for 30 seconds per edge location. Private APIs, membership tokens, errors and write operations are never cached. Cold load uses section-local skeletons, no global connecting banner. Backend continues to validate recruitment and registration. No Apps Script or workbook changes required for this release. Production latency/build not verified.
