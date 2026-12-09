@@ -1,0 +1,21 @@
+
+export const SYNC_INTERVAL=60_000;
+export async function api(action,method='GET',body){
+ const response=await fetch('/api/club?action='+encodeURIComponent(action),{method,credentials:'same-origin',cache:'no-store',headers:body===undefined?{}:{'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),signal:AbortSignal.timeout(25000)});
+ let data;try{data=await response.json()}catch{throw Error('Server returned an invalid response. Please retry.')}
+ if(!response.ok){const error=Error(data.error||'Request failed.');error.status=response.status;throw error}return data;
+}
+export function autoSync({read,apply,status,blocked=()=>false,interval=SYNC_INTERVAL,doc=document,clock=globalThis}){
+ let active=false,stopped=false,revision=0,pending=false;
+ async function refresh(force=false){
+  if(stopped)return;
+  if(active||blocked()||(!force&&doc.visibilityState==='hidden')){pending=true;return}
+  active=true;pending=false;const ticket=revision;status('syncing');
+  try{const data=await read();if(stopped)return;if(ticket!==revision||blocked()){pending=true;status('paused');return}apply(data);status('ok',new Date())}catch(error){if(!stopped)status('error',error)}finally{active=false}
+ }
+ const tick=()=>{void refresh()};
+ const visible=()=>{if(doc.visibilityState==='visible')tick()};
+ const timer=clock.setInterval(tick,interval);doc.addEventListener('visibilitychange',visible);
+ clock.addEventListener?.('online',tick);
+ return {refresh:()=>refresh(true),invalidate:()=>{revision++;pending=true},resume:()=>{if(pending&&!blocked())tick()},stop:()=>{stopped=true;clock.clearInterval(timer);doc.removeEventListener('visibilitychange',visible);clock.removeEventListener?.('online',tick)}};
+}

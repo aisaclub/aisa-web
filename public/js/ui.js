@@ -1,0 +1,27 @@
+
+export const $=s=>document.querySelector(s);
+export const all=s=>Array.from(document.querySelectorAll(s));
+export const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export const list=v=>Array.isArray(v)?v:[];
+export const truth=v=>v===true||String(v).toLowerCase()==='true';
+export const safe=v=>typeof v==='string'&&(/^https:\/\/[^\s]+$/i.test(v)||/^\/api\/club\?action=media&key=[a-f0-9-]{36}\.(png|jpg|webp)$/.test(v))?v:'';
+export const date=v=>{if(!v)return '—';const s=String(v);const d=new Date(/^\d{4}-\d{2}-\d{2}$/.test(s)?s+'T12:00:00+08:00':s);return isNaN(d.getTime())?s:new Intl.DateTimeFormat('en-MY',{dateStyle:'medium',timeZone:'Asia/Kuala_Lumpur'}).format(d)};
+export const options=(data,type)=>list(data.referenceData).filter(r=>r.type===type&&String(r.value??'').trim()).sort((a,b)=>Number(a.display_order||0)-Number(b.display_order||0)).filter((r,i,a)=>a.findIndex(x=>x.value===r.value)===i);
+export const selectOptions=(opts,v='')=>'<option value="">Select an option</option>'+opts.map(r=>'<option value="'+esc(r.value)+'" '+(String(v)===String(r.value)?'selected':'')+'>'+esc(r.label||r.value)+'</option>').join('');
+export const tag=v=>'<span class="tag '+(/^(Active|Registration open|Accepted by provider)$/i.test(String(v))?'good':/Awaiting|pending/i.test(String(v))?'warn':'')+'">'+esc(v||'—')+'</span>';
+export const empty=t=>'<div class="empty">'+esc(t)+'</div>';
+export const avatar=(name,url)=>'<div class="avatar">'+(safe(url)?'<img src="'+esc(safe(url))+'" alt="" data-avatar="'+esc(initials(name))+'">':esc(initials(name)))+'</div>';
+function initials(n){return String(n||'AISA').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase()}
+export const brand=()=>'<a class="brand" href="/"><img src="/aisa-logo.webp" alt="AISA"><span>AISA.<small>UiTM Jasin</small></span></a>';
+export function message(text='',type='success'){const el=$('#message');el.innerHTML=text?'<div class="message '+esc(type)+'">'+esc(text)+'</div>':''}
+export function dialog(title,html){const d=$('#dialog');$('#dialog-title').textContent=title;$('#dialog-body').innerHTML=html;if(!d.open)d.showModal();d.querySelector('.close-dialog').focus();return d}
+export function closeDialog(){$('#dialog').close()}
+document.querySelector('.close-dialog')?.addEventListener('click',closeDialog);
+document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement&&e.target.hasAttribute('data-avatar')){e.target.parentElement.textContent=e.target.dataset.avatar}},true);
+export function table(rows,cols,actions){return rows.length?'<div class="table-wrap"><table><thead><tr>'+cols.map(c=>'<th scope="col">'+esc(c[1])+'</th>').join('')+(actions?'<th scope="col">Actions</th>':'')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+cols.map(c=>'<td>'+(c[2]?c[2](r[c[0]],r):esc(r[c[0]]??'—'))+'</td>').join('')+(actions?'<td><div class="row">'+actions(r)+'</div></td>':'')+'</tr>').join('')+'</tbody></table></div>':empty('No matching records.')}
+export function detail(row,kind){
+ const person=['committee','advisors'].includes(kind),name=row.name||row.title||'Details';
+ const images=[...new Set([row.cover_image,row.banner_url,...list(row.gallery)].filter(safe))];
+ const pairs=person?[['Position',row.role||row.title],['Department / faculty',row.department||row.faculty],['Speciality',row.ai_specialty],['Programme',row.year_program],['Session',row.term_session]]:[['Date',date(row.event_date||row.date)],['Location',row.location],['Event status',row.event_status||row.status],['Organiser',row.organizer],['Speaker',row.speaker_or_trainer],['Registration count',row.registration_count],['Deadline',row.registration_deadline||row.deadline]];
+ dialog(person?(kind==='advisors'?'Academic advisor':'Committee profile'):name,(person?'<div class="profile-hero">'+avatar(name,row.photo_url)+'<div><h2>'+esc(name)+'</h2><p>'+esc(row.role||row.title||row.faculty)+'</p></div></div>':(images.length?'<a href="'+esc(safe(images[0]))+'" target="_blank" rel="noopener noreferrer"><img class="poster" src="'+esc(safe(images[0]))+'" alt="'+esc(name)+' — open full image"></a>':'')+(images.length>1?'<div class="gallery">'+images.slice(1).map(u=>'<a href="'+esc(safe(u))+'" target="_blank" rel="noopener noreferrer"><img src="'+esc(safe(u))+'" alt="Activity photo"></a>').join('')+'</div>':''))+(row.description||row.summary||row.bio||row.research_area?'<p class="detail-copy">'+esc(row.description||row.summary||row.bio||row.research_area)+'</p>':'')+'<div class="facts">'+pairs.filter(p=>p[1]!==undefined&&p[1]!==null&&p[1]!=='').map(([k,v])=>'<div><small>'+esc(k)+'</small><strong>'+esc(v)+'</strong></div>').join('')+'</div>'+(row.highlight_text?'<div><h3>Highlights</h3><p class="detail-copy">'+esc(row.highlight_text)+'</p></div>':'')+'<div class="row">'+[['Event website',row.external_link],['Registration website',row.registration_link],['LinkedIn',row.linkedin_url],['GitHub',row.github_url]].filter(p=>safe(p[1])).map(([k,v])=>'<a class="btn secondary" href="'+esc(safe(v))+'" target="_blank" rel="noopener noreferrer">'+esc(k)+' ↗</a>').join('')+(row.registration_link==='#join-us'?'<a class="btn" href="/join.html">Join AISA</a>':'')+(row.event_status==='Registration open'?'<a class="btn" href="/events.html?activity='+encodeURIComponent(row.id)+'">Register</a>':'')+'</div>');
+}

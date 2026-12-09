@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "build": "node scripts/build-static.mjs",
     "preview": "vite preview",
     "deploy": "wrangler deploy",
     "test": "node tests/club-rules.mjs",
-    "test:direct": "node migration/google-direct/core.test.mjs && node migration/google-direct/client.test.mjs"
+    "test:direct": "node migration/google-direct/core.test.mjs && node migration/google-direct/client.test.mjs",
+    "test:vanilla": "node --test tests/vanilla-sync.test.mjs"
   },
   "devDependencies": {
     "@types/canvas-confetti": "^1.9.0",
