@@ -65,3 +65,35 @@ body{background:#f5f8fc}h1,h2,h3{font-weight:750}a,button,input,select,textarea{
 
 /* Allow the complete official campus name to wrap in narrow headers. */
 .brand span{min-width:0}.brand small{white-space:normal;line-height:1.3;max-width:185px}.public .site-header .brand{flex-shrink:0}@media(max-width:760px){.brand small{max-width:170px}}
+
+/* V16.8 Kinetic Intelligence */
+.public .aisa-page-heading{position:relative;isolation:isolate;overflow:hidden;min-height:210px;background:radial-gradient(ellipse at 100% 0%,#254f8a,#102644 72%);color:#fff;border:1px solid #25456c;border-radius:18px;padding:clamp(25px,4vw,48px);margin:0 0 22px;gap:24px;box-shadow:none}
+.public .aisa-page-heading--visual{grid-template-columns:minmax(0,1fr) minmax(130px,.38fr)}
+.public .aisa-page-heading--home{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);min-height:390px;padding:clamp(28px,4vw,50px);gap:clamp(16px,3vw,38px)}
+.public .aisa-heading-copy{gap:14px;min-width:0;position:relative;z-index:1}
+.public .aisa-page-heading h1{color:#fff;font-size:clamp(32px,4.1vw,52px);line-height:1.08;overflow-wrap:anywhere}
+.public .aisa-page-heading--home h1{font-size:clamp(40px,5vw,68px);line-height:1.03}
+.public .aisa-page-heading .aisa-heading-label,.public .aisa-service-rail .aisa-heading-label{color:#aed8ff;font-size:12px;font-weight:750;letter-spacing:.09em}
+.public .aisa-page-heading .aisa-heading-description{color:#d5e6fa;font-size:clamp(15px,1.55vw,18px);line-height:1.65;max-width:670px}
+.public .aisa-page-heading .btn,.public .aisa-page-heading .btn.secondary{background:#f1f7ff;color:#102644;border:1px solid #f1f7ff;box-shadow:none}
+.public .aisa-page-heading .registration-state{color:#d5e6fa}.public .aisa-page-heading .registration-state i.is-open{background:#74dfaa}
+.public .aisa-heading-visual{padding:0;border:0;display:grid;align-items:center;justify-items:center;gap:8px;min-width:0}
+.public .aisa-heading-visual .ai-stage{width:100%;max-width:340px;aspect-ratio:1.08;min-height:0}
+.public .aisa-heading-visual .ai-orbit{width:100%;max-height:315px}
+.public .aisa-heading-visual .visual-caption{font-size:9px;color:#b7d8f5;bottom:2%;right:5%}
+.public .aisa-page-heading .motion-toggle{background:#18375c;color:#e7f1ff;border:1px solid #6b90bb;box-shadow:none;justify-self:center}
+.public .aisa-page-heading.motion-offscreen .ai-stage *, .public .aisa-page-heading.motion-paused .ai-stage *{animation-play-state:paused!important}
+.heading-symbol{position:relative;isolation:isolate;width:100%;max-width:180px;aspect-ratio:1;display:grid;place-items:center}
+.heading-symbol i{position:absolute;inset:8%;border:1px solid #84b7e466;border-radius:50%;transform:rotate(35deg) scaleY(.58)}
+.heading-symbol i:nth-child(2){transform:rotate(-35deg) scaleY(.58)}
+.heading-symbol span{display:grid;place-items:center;width:72px;height:72px;background:#2b527d;border:1px solid #76a4d3;border-radius:19px;color:#cce9ff}
+.heading-symbol span svg{width:35px;height:35px}
+.public .aisa-service-rail{display:grid;align-content:start;justify-items:start;gap:16px;padding:27px 24px;background:#102644;color:#fff;border:1px solid #25456c;border-radius:16px;min-height:230px}
+.public .aisa-service-rail h2{color:#fff}.public .aisa-service-rail p{color:#d5e6fa}
+.public .aisa-service-rail .aisa-service-note{border-color:#54739a;color:#c9dff7}
+.public .digital-member{background:#102644;border:1px solid #25456c;color:#fff;border-radius:16px}.public .digital-member small{color:#c9dff7}
+.public .editorial-metrics,.public .directory-stat{background:white;border:1px solid #d6e1ed;border-radius:12px;padding:18px 20px}
+.public .about-editorial{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}.public .about-editorial>*{min-width:0;overflow-wrap:anywhere}
+.public .advisor-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),360px))}
+.public .site-main,#view{min-width:0}.admin .admin-welcome{background:#102644!important;color:#fff;border-color:#25456c}.admin .admin-welcome h2{color:#fff}.admin .admin-welcome p,.admin .admin-welcome .eyebrow{color:#d5e6fa}
+@media(max-width:760px){.public .aisa-page-heading,.public .aisa-page-heading--home{grid-template-columns:minmax(0,1fr);min-height:0;padding:24px 20px;gap:15px;border-radius:14px}.public .aisa-page-heading--home h1{font-size:clamp(36px,9vw,50px)}.public .aisa-page-heading:not(.aisa-page-heading--home) .aisa-heading-visual{display:none}.public .aisa-heading-visual .ai-stage{max-width:230px}.public .aisa-heading-visual .ai-orbit{max-height:205px}.public .aisa-service-rail{min-height:0;padding:19px;gap:10px}.public .about-editorial{grid-template-columns:minmax(0,1fr)}.public .editorial-metrics,.public .directory-stat{padding:13px 9px}}
