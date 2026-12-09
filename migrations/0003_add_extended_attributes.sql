@@ -19,7 +19,7 @@ ALTER TABLE club_registrations ADD COLUMN membership_card_url TEXT;
 -- 2. Penambahan Atribut untuk announcements
 ALTER TABLE announcements ADD COLUMN speaker_name TEXT;
 ALTER TABLE announcements ADD COLUMN speaker_title TEXT;
-ALTER TABLE announcements ADD COLUMN organizer TEXT DEFAULT 'AISA UiTM Jasin';
+ALTER TABLE announcements ADD COLUMN organizer TEXT DEFAULT 'AISA UiTM Melaka Kampus Jasin';
 ALTER TABLE announcements ADD COLUMN entry_fee TEXT DEFAULT 'Percuma';
 ALTER TABLE announcements ADD COLUMN target_audience TEXT DEFAULT 'Semua Mahasiswa UiTM';
 ALTER TABLE announcements ADD COLUMN prerequisite TEXT;

@@ -52,7 +52,7 @@ CREATE TABLE IF NOT EXISTS announcements (
     location                TEXT,
     speaker_name            TEXT,
     speaker_title           TEXT,
-    organizer               TEXT DEFAULT 'AISA UiTM Jasin',
+    organizer               TEXT DEFAULT 'AISA UiTM Melaka Kampus Jasin',
     entry_fee               TEXT DEFAULT 'Percuma',
     target_audience         TEXT DEFAULT 'Semua Mahasiswa UiTM',
     prerequisite            TEXT,
