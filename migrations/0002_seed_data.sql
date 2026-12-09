@@ -4,7 +4,7 @@
 
 -- 1. Seed Pensyarah Penasihat
 INSERT OR IGNORE INTO advisors (id, name, title, faculty, room, email, photo_url, research_area, consultation_hours) VALUES
-('adv-1', 'Dr. Ahmad Faizal bin Zakaria', 'Ketua Penasihat Persatuan (Advisory Board Lead)', 'KPPIM UiTM Jasin', 'Bilik A3-14, Blok Pentadbiran KPPIM', 'faizal@uitm.edu.my', 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80', 'Computer Vision, Deep Learning & Medical Imaging AI', 'Selasa & Khamis (10:00 AM - 1:00 PM)'),
+('adv-1', 'Dr. Ahmad Faizal bin Zakaria', 'Ketua Penasihat Persatuan (Advisory Board Lead)', 'KPPIM UiTM Melaka Kampus Jasin', 'Bilik A3-14, Blok Pentadbiran KPPIM', 'faizal@uitm.edu.my', 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80', 'Computer Vision, Deep Learning & Medical Imaging AI', 'Selasa & Khamis (10:00 AM - 1:00 PM)'),
 ('adv-2', 'Ts. Dr. Noor Haslina binti Md Said', 'Penasihat Penyelidikan & Geran AI', 'KPPIM UiTM Melaka Kampus Jasin', 'Bilik B2-08, Bangunan Makmal Komputer', 'haslina@uitm.edu.my', 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80', 'Natural Language Processing (NLP) & GenAI Governance', 'Isnin & Rabu (2:00 PM - 4:30 PM)'),
 ('adv-3', 'Ts. Mohd Hafiz bin Mansor', 'Penasihat Inovasi & Hubungan Industri', 'KPPIM UiTM Melaka Kampus Jasin', 'Bilik C1-03, Pusat Robotik & AI', 'hafiz_m@uitm.edu.my', 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80', 'Edge AI, Autonomous Robotics & IoT Systems', 'Rabu & Jumaat (9:30 AM - 12:00 PM)');
 

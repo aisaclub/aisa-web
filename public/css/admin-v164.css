@@ -39,3 +39,5 @@
 /* Reduce redundant dashboard actions and support touch-size targets throughout admin. */
 .admin .admin-welcome>div:first-child{gap:7px}.admin .dash-metric .row>a{min-width:44px;min-height:44px}.admin .workspace>aside .sidebar-end{flex-shrink:0}.admin .record-actions button{min-width:44px}.admin .module-tabs a:focus-visible{outline-offset:-3px}.admin .sync-actions .sync-meter{flex-basis:140px}.admin .editor-actions{position:sticky;bottom:-20px;background:white;padding-bottom:6px;z-index:2}.admin #dialog .member-profile small{font-variant-numeric:tabular-nums}.admin #dialog .editor-actions button:disabled{opacity:.55}.admin .table-wrap tr:last-child{border-bottom:0}
 @media(max-width:760px){.admin .editor-actions{bottom:-16px}.admin .sync-actions .sync-meter{flex-basis:auto}.admin .module-tabs{scroll-padding-inline:8px}}
+
+.admin .workspace>aside .brand small{font-size:10px;max-width:130px;white-space:normal;line-height:1.3}

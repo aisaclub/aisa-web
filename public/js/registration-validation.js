@@ -19,3 +19,8 @@ export function validateStep(step,d,refs){
  return null;
 }
 export function registrationPayload(d){return {fullName:normalizeName(d.fullName),studentId:d.studentId,email:String(d.email||'').trim().toLowerCase(),phoneNumber:normalizePhone(d.phoneNumber),program:d.program==='Other'?String(d.other||'').trim().toUpperCase():d.program,semester:d.semester,aiInterest:d.aiInterest,consent:d.consent===true}}
+
+/* Live input constraints; keep final validation strict for direct submissions. */
+export const nameInput=v=>String(v??'').normalize('NFC').toUpperCase().replace(/[^\p{L}\p{M} ]/gu,'').replace(/ {2,}/g,' ').trimStart().slice(0,150);
+export const studentIdInput=v=>String(v??'').replace(/[^0-9]/g,'').slice(0,10);
+export const phoneInput=v=>{const raw=String(v??'').trimStart(),digits=raw.replace(/[^0-9]/g,'');const international=raw.startsWith('+');return (international?'+':'')+digits.slice(0,international||digits.startsWith('60')?12:11)};

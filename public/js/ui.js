@@ -13,7 +13,7 @@ export const tag=v=>'<span class="tag '+(/^(Active|Registration open|Accepted by
 export const empty=t=>'<div class="empty">'+esc(t)+'</div>';
 export const avatar=(name,url)=>'<div class="avatar">'+(safe(url)?'<img src="'+esc(safe(url))+'" alt="" data-avatar="'+esc(initials(name))+'">':esc(initials(name)))+'</div>';
 function initials(n){return String(n||'AISA').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase()}
-export const brand=()=>'<a class="brand" href="/"><img src="/aisa-logo.webp" alt="AISA"><span>AISA.<small>UiTM Jasin</small></span></a>';
+export const brand=()=>'<a class="brand" href="/"><img src="/aisa-logo.webp" alt="AISA"><span>AISA.<small>UiTM Melaka Kampus Jasin</small></span></a>';
 export function message(text='',type='success'){const el=$('#message');el.innerHTML=text?'<div class="message '+esc(type)+'"><span>'+esc(text)+'</span><button type="button" class="message-close secondary" aria-label="Dismiss message">×</button></div>':'';el.querySelector('button')?.addEventListener('click',()=>el.replaceChildren());if(text&&type==='error'){const target=$('#dialog[open] #editor-error');if(target)target.textContent=text}}
 export function dialog(title,html){const d=$('#dialog');$('#dialog-title').textContent=title;$('#dialog-body').innerHTML=html;if(!d.open)d.showModal();document.body.classList.add('dialog-open');d.querySelector('.close-dialog').focus({preventScroll:true});return d}
 export function closeDialog(){$('#dialog').close()}

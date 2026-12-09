@@ -13,7 +13,7 @@ function doPost(e){
     if(!secret||secret.length<32||!same_(data.secret,secret))return reply_(false,'UNAUTHORIZED');
     if(!data||typeof data.to!=='string'||data.to.length>254||!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(data.to)||typeof data.subject!=='string'||!data.subject.trim()||data.subject.length>180||/[\r\n]/.test(data.subject)||typeof data.html!=='string'||!data.html.trim()||data.html.length>80000)return reply_(false,'INVALID_MESSAGE');
     const text=typeof data.text==='string'&&data.text.length<=10000?data.text:'Please view this message in an HTML-capable email client.';
-    GmailApp.sendEmail(data.to,data.subject,text,{name:'AISA UiTM Melaka Jasin',htmlBody:data.html,replyTo:'aisaclub.uitmjasin@gmail.com'});
+    GmailApp.sendEmail(data.to,data.subject,text,{name:'AISA UiTM Melaka Kampus Jasin',htmlBody:data.html,replyTo:'aisaclub.uitmjasin@gmail.com'});
     return reply_(true,'ACCEPTED');
   }catch(e){return reply_(false,'SEND_FAILED')}
 }
