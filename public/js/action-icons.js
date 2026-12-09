@@ -26,19 +26,19 @@ export function actionGlyph(label,id=''){
  const s=String(label).toLowerCase();
  if(id==='menu'||id==='nav-toggle'||/toggle menu|navigation/.test(s))return 'menu';
  if(/submitting|saving|working|sending|loading|checking|signing in/.test(s))return 'busy';
- if(/cancel registration/.test(s))return 'trash';if(/dismiss|close dialog|cancel|discard|^×$|^✕$/.test(s))return 'x';
+ if(/keep registration|keep editing/.test(s))return 'back';if(/cancel registration/.test(s))return 'trash';if(/dismiss|close dialog|cancel|discard|^×$|^✕$/.test(s))return 'x';
  if(/end appointment|delete|remove|unsubscribe/.test(s))return 'trash';
  if(/hide password/.test(s))return 'eyeoff';if(/show password/.test(s))return 'eye';if(/sign out/.test(s))return 'logout';if(/sign in/.test(s))return 'arrow';
  if(/close registration/.test(s))return 'lock';if(/enable registration/.test(s))return 'unlock';
  if(/move earlier|^↑$/.test(s))return 'up';if(/move later|^↓$/.test(s))return 'down';
- if(/previous|^back$|^←$/.test(s))return 'back';if(/next|continue|^→$/.test(s))return 'arrow';
+ if(/previous|^back(?: to .+)?$|^←$/.test(s))return 'back';if(/next|continue|^→$/.test(s))return 'arrow';
  if(/pause animation|animation off/.test(s))return 'pause';if(/play animation/.test(s))return 'play';
  if(/official academic profile/.test(s))return 'north';if(/open spreadsheet/.test(s))return 'north';if(/refresh|check connection/.test(s))return 'refresh';if(/export|download/.test(s))return 'download';
- if(/upload/.test(s))return 'upload';if(/copy/.test(s))return 'copy';if(/enlarge/.test(s))return 'expand';
+ if(/publish record|upload/.test(s))return 'upload';if(/retry save/.test(s))return 'refresh';if(/copy/.test(s))return 'copy';if(/enlarge/.test(s))return 'expand';
  if(/manage (membership|status)|membership status/.test(s))return 'shield';if(/edit member profile/.test(s))return 'edit';if(/renew membership/.test(s))return 'refresh';if(/send|submit/.test(s))return 'send';if(/email/.test(s)&&!/confirm|subscribe/.test(s))return 'mail';
  if(/activate/.test(s))return 'usercheck';if(/confirm|update status/.test(s))return 'check';
  if(/edit|manage/.test(s))return 'edit';if(/preview|view|read|details/.test(s))return 'eye';
- if(/save/.test(s))return 'save';if(/join aisa|register for activity|add member/.test(s))return 'userplus';
+ if(/save/.test(s))return 'save';if(/join aisa|^register$|register for activity|add member/.test(s))return 'userplus';
  if(/assign committee/.test(s))return 'userplus';if(/add/.test(s))return 'plus';if(/membership/.test(s))return 'usercheck';
  if(/activities|registrations/.test(s))return 'calendar';if(/people/.test(s))return 'users';
  if(/search/.test(s))return 'search';if(/filter/.test(s))return 'filter';if(/sort/.test(s))return 'sort';
@@ -51,7 +51,7 @@ const selector='button,a.btn,a.event-arrow,a.nav-cta,a.editorial-link';
 export function actionMode(label,{id='',compact=false,confirmation=false,primary=false}={}){
  const s=String(label).toLowerCase();
  if(confirmation||primary)return 'label';
- if(compact||['menu','nav-toggle','refresh','csv','password-toggle','open-spreadsheet','copy-reference','zoom-image','prev-image','next-image'].includes(id)||/^(close dialog|dismiss|show password|hide password|refresh|export csv|copy reference|enlarge image|previous image|next image|move earlier|move later|pause animation|play animation)$/.test(s))return 'icon';
+ if(compact||['menu','nav-toggle','refresh','csv','password-toggle','open-spreadsheet','copy-reference','zoom-image','prev-image','next-image'].includes(id)||/^(close dialog|dismiss(?: message)?|show password|hide password|refresh|export csv|copy reference|enlarge image|previous image|next image|move earlier|move later|pause animation|play animation|animation off)$/.test(s))return 'icon';
  return 'label';
 }
 export function enhanceAction(el){
@@ -59,14 +59,14 @@ export function enhanceAction(el){
  const old=el.querySelector(':scope > .action-name');
  const raw=el.textContent.trim().replace(/^[↻+]\s*/,'').replace(/\s*[↗→]$/,'');
  const previous=el.dataset.actionLabel,explicit=el.getAttribute('aria-label');
- const name=old?old.textContent:(explicit&&explicit!==previous?explicit:raw||explicit||el.title);
+ const name=explicit&&explicit!==previous?explicit:(old?old.textContent:raw||explicit||el.title);
  if(!name)return;
  const busy=el.getAttribute('aria-busy')==='true'||actionGlyph(name,el.id)==='busy';
  const glyph=busy?'busy':actionGlyph(name,el.id);
  const mode=actionMode(name,{id:el.id,compact:!!el.closest('.table-actions,.record-actions,.media-preview')||el.matches('.close-dialog,.mobile-only,.nav-toggle,[data-icon-only]'),confirmation:!!el.closest('.confirm-actions'),primary:el.matches('.nav-cta,#wizard-next,#wizard-back')||!!el.closest('.login-card,.editor-actions')&&!el.matches('#password-toggle')});
  if(old&&el.dataset.actionGlyph===glyph&&previous===name&&el.dataset.actionMode===mode&&el.children.length===2)return;
  el.classList.toggle('icon-action',mode==='icon');el.classList.toggle('label-action',mode==='label');el.dataset.actionMode=mode;el.dataset.actionGlyph=glyph;el.dataset.actionLabel=name;
- el.setAttribute('aria-label',name);if(mode==='icon')el.title=name;else el.removeAttribute('title');
+ if(el.getAttribute('aria-label')!==name)el.setAttribute('aria-label',name);if(mode==='icon')el.title=name;else el.removeAttribute('title');
  const label=document.createElement('span');label.className='action-name';label.textContent=name;
  el.innerHTML=glyph==='busy'?'<span class="button-spinner" aria-hidden="true"></span>':svg(glyph);el.append(label);
 }
@@ -74,7 +74,7 @@ export function setupIconActions(){
  const scan=root=>{if(root.nodeType!==1)return;if(root.matches(selector))enhanceAction(root);root.querySelectorAll(selector).forEach(enhanceAction)};
  scan(document.body);
  const observer=new MutationObserver(records=>{const candidates=new Set();for(const r of records){const t=r.target.nodeType===1?r.target:r.target.parentElement;const button=t?.closest(selector);if(button)candidates.add(button);for(const node of r.addedNodes)if(node.nodeType===1){const own=node.closest(selector);if(own)candidates.add(own);else scan(node)}}candidates.forEach(enhanceAction)});
- observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-busy']});
+ observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-busy','aria-label']});
  let tip=null,target=null;
  function hide(){tip?.remove();tip=null;target=null}
  function show(el){if(!el?.classList.contains('icon-action')||!el.dataset.actionLabel)return;hide();target=el;tip=document.createElement('div');tip.className='action-tooltip';tip.setAttribute('role','tooltip');tip.textContent=el.dataset.actionLabel;const modal=el.closest('dialog[open]');(modal||document.body).append(tip);const r=el.getBoundingClientRect(),t=tip.getBoundingClientRect();tip.style.left=Math.max(6,Math.min(innerWidth-t.width-6,r.left+(r.width-t.width)/2))+'px';tip.style.top=(r.bottom+t.height+10<innerHeight?r.bottom+6:Math.max(6,r.top-t.height-6))+'px'}

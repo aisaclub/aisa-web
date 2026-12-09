@@ -1,0 +1,6 @@
+# Final QA coverage review — 10 December 2026
+Baseline ddc7a54: GitHub Actions passed 234 route/viewport checks (26 routes × 9 viewport sizes), source tests, build, annual business workflow tests and 4 autosave tests; 52 screenshots produced. Cloudflare preview deployed. The production public API returned migrated activity ID ACT000001 and academic session 2026/2027 in a read-only check. Production rendered organisation and sign-in inspection was blocked by browser-rendering rate limits. No production writes or actual emails performed.
+
+This change corrects dynamic mobile menu accessible labels and action glyphs for Back, Retry, Publish, Register and dismiss controls. Adds browser regression checks for mobile menu, settings autosave timing and success feedback, cancelled academic session confirmation, activity filters and advisor dialog.
+
+Remaining acceptance: click-through of every populated record action and all negative scenarios; authenticated production workflow using authorised isolated records; real Google Drive upload and Gmail delivery; real screen-reader/contrast/keyboard audit; admin authority decision. Existing browser QA does not certify all transactions or WCAG compliance.
