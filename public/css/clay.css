@@ -315,3 +315,50 @@ body .tag:not(.good):not(.warn){background:linear-gradient(180deg,#f6f4ff,#d9d3f
 .admin .workspace>aside{background:linear-gradient(180deg,#d9d6ff,#bfb9fb)}
 .admin .admin-welcome{background:linear-gradient(135deg,#7774f4,#4547c9)!important;border-color:#a9a6ff}
 .admin .admin-welcome h2,.admin .admin-welcome p,.admin .admin-welcome .eyebrow{color:#fff}
+/* ===== V17.4 Blue only — no purple; full club name in brand ===== */
+:root{--puff-lilac:#d3ecf8;--candy-indigo:#4d8df0;--candy-deep:#2559c7;
+ --tile:10px 14px 22px -4px rgb(30 70 160/.45),-6px -6px 14px rgb(255 255 255/.85),inset -6px -8px 12px rgb(20 50 130/.28),inset 6px 7px 12px rgb(255 255 255/.7)}
+body.public,body.admin{background:
+ radial-gradient(560px 460px at 4% 3%,#cfe6ffcc,transparent 70%),radial-gradient(640px 540px at 98% 18%,#a9d0ffcc,transparent 70%),
+ radial-gradient(700px 560px at 10% 64%,#bdecf0aa,transparent 70%),radial-gradient(680px 540px at 92% 96%,#b4d3ffcc,transparent 70%),linear-gradient(180deg,#e6f0ff,#d9e7fb)}
+.public .aisa-page-heading,.public .aisa-page-heading--home{background:radial-gradient(420px 280px at 90% 0,#7fc0ff,transparent 70%),radial-gradient(360px 260px at 0 100%,#3d86f0,transparent 70%),linear-gradient(150deg,#4f95f5 0%,#2f67d8 50%,#1f4cb4 100%);border-color:#a9cdff;box-shadow:18px 26px 44px -10px rgb(20 60 150/.6),-10px -10px 24px rgb(255 255 255/.9),inset -14px -16px 26px rgb(10 40 130/.45),inset 12px 12px 22px rgb(170 210 255/.6)}
+.public .aisa-page-heading h1{text-shadow:0 4px 0 #12338f88}
+.public .aisa-page-heading .aisa-heading-label{box-shadow:inset 0 2px 5px #ffffff55,inset 0 -3px 6px #10328a55}
+.public .aisa-page-heading .aisa-heading-subtitle{color:#d9ecff}
+.public .aisa-page-heading .btn,.public .aisa-page-heading .btn.secondary,.public .recruitment-cta .hero-primary{background:linear-gradient(180deg,#ffffff,#d6e7ff);color:#173c8e;border-color:#fff;box-shadow:10px 14px 22px -6px rgb(10 40 130/.55),-4px -4px 10px #ffffff55,inset -5px -7px 12px rgb(70 120 210/.4),inset 5px 6px 10px #fff}
+.public .aisa-heading-visual .ai-stage{background:radial-gradient(ellipse at 32% 25%,#fff,#d2e6ff 62%,#9cc4f8);border-color:#e1eeff;box-shadow:18px 24px 40px -10px rgb(10 40 130/.6),inset 14px 14px 26px #fff,inset -14px -16px 28px #5b8fd866}
+.public .heading-symbol span,.public .aisa-page-heading .motion-toggle{background:linear-gradient(160deg,#fff,#d0e3ff);color:#1f4aa8}
+.public .aisa-page-heading::after{background:radial-gradient(circle at 32% 28%,#fff,#a8d4ff 58%,#5fa4f0);box-shadow:inset -8px -10px 16px #2a62bc66,inset 7px 7px 12px #ffffffe6,8px 12px 20px -8px #1d4a9b77}
+/* Tiles: sky, teal, mint */
+.public .editorial-metrics .stat-cell:nth-child(2),.public .directory-stat>div:nth-child(1){background:linear-gradient(160deg,#d4e8ff,#8bbcfa);border-color:#eaf3ff}
+.public .editorial-metrics .stat-cell:nth-child(3),.public .directory-stat>div:nth-child(2){background:linear-gradient(160deg,#d3f4f6,#8fdbe6);border-color:#eefcfd}
+.public .editorial-metrics .stat-cell:nth-child(4),.public .directory-stat>div:nth-child(3){background:linear-gradient(160deg,#c9f5de,#7fdcaa);border-color:#e6fff2}
+.public .stat-cell strong,.public .directory-stat strong,.public .editorial-metrics .stat-cell span,.public .directory-stat span{color:#0f2f6b}
+.public .editorial-benefits>div>span{background:linear-gradient(160deg,#d4e8ff,#8bbcfa);color:#0f2f6b}
+.public .editorial-benefits>div:nth-child(2)>span{background:linear-gradient(160deg,#d3f4f6,#8fdbe6);color:#0f2f6b}
+.public .editorial-benefits>div:nth-child(3)>span{background:linear-gradient(160deg,#c9f5de,#7fdcaa);color:#0f2f6b}
+.public .event-tile:nth-child(3n+1) .cover-fallback{background:linear-gradient(145deg,#d4e8ff,#8bbcfa)}
+.public .event-tile:nth-child(3n+2) .cover-fallback{background:linear-gradient(145deg,#d3f4f6,#8fdbe6)}
+.public .event-tile:nth-child(3n) .cover-fallback{background:linear-gradient(145deg,#c9f5de,#7fdcaa)}
+.public .cover-fallback,.public .cover-fallback svg,.public .cover-fallback small{color:#0f2f6b}
+.public .editorial-feature>div:first-child{background:linear-gradient(145deg,#fff,#d4e8ff 55%,#a9cbfa)}
+.public .feature-placeholder{color:#0f2f6b}
+/* Buttons, tabs, chrome: cobalt blue */
+body button,body .btn,.public .site-header .nav-cta{background:linear-gradient(180deg,#5b9bf5,#2f67d8 55%,#2150b8);border-color:#1f4cb0;box-shadow:10px 14px 22px -6px rgb(20 60 160/.6),-4px -4px 10px #ffffffaa,inset -5px -7px 12px rgb(10 40 130/.5),inset 5px 6px 12px rgb(190 220 255/.7)}
+body button.secondary,body .btn.secondary,body .editorial-link,.public .event-arrow{background:linear-gradient(180deg,#fff,#e1edff)}
+body .filter-tab[aria-pressed=true],body .filter-tab.active{background:linear-gradient(180deg,#5b9bf5,#2150b8);border-color:#1f4cb0}
+body .filter-tab[aria-pressed=false]{background:linear-gradient(180deg,#fff,#e6f0ff)}
+body .tag:not(.good):not(.warn){background:linear-gradient(180deg,#f3f8ff,#d3e5ff)}
+.public .aisa-service-rail,.public .recruitment-cta{background:linear-gradient(135deg,#e4f0ff,#bdd8ff)}
+.public .digital-member{background:linear-gradient(145deg,#4f95f5,#1f4cb4);border-color:#a9cdff}
+.public .site-footer{background:linear-gradient(180deg,#fff,#e3eeff)}
+.admin .recruitment-kpi:nth-child(1){background:linear-gradient(160deg,#fff,#d0e3ff)}.admin .recruitment-kpi:nth-child(2){background:linear-gradient(160deg,#fff,#c9f5de)}.admin .recruitment-kpi:nth-child(3){background:linear-gradient(160deg,#fff,#d3f4f6)}.admin .recruitment-kpi:nth-child(4){background:linear-gradient(160deg,#fff,#dbe8ff)}
+.admin .recruitment-bar-track i{background:linear-gradient(0deg,#2559c7,#7db4fa);box-shadow:inset -3px -4px 7px #10348a55,inset 3px 3px 6px #fff9}
+.admin .workspace>aside{background:linear-gradient(180deg,#dcebff,#bcd5fa)}
+.admin .admin-welcome{background:linear-gradient(135deg,#4f95f5,#1f4cb4)!important;border-color:#a9cdff}
+.public .editorial-kicker,.public .eyebrow{color:#173c8e}
+/* Brand: full club name */
+.brand>span.brand-name{font-size:clamp(.92rem,1.5vw,1.12rem);line-height:1.15;font-weight:800;max-width:300px;color:var(--clay-ink)}
+.brand>span.brand-name small{display:block;margin-top:3px;font-size:.72rem;font-weight:600;line-height:1.2}
+.admin .workspace>aside .brand>span.brand-name{max-width:200px}
+@media(max-width:480px){.brand>span.brand-name{font-size:.82rem;max-width:190px}.brand>span.brand-name small{font-size:.66rem}}
