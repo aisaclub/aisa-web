@@ -621,3 +621,14 @@ body .activity-editorial-hero>*{position:relative;z-index:1}
 body .activity-hero-category{color:#e8f1ff}
 body .activity-hero-date{color:#eaf3ff}
 body .activity-editorial-hero h1{text-shadow:0 2px 0 #1a3f9a55}
+
+/* V17.17 compact privacy page */
+.privacy-hero{border-radius:30px;padding:26px 32px;margin:0 0 20px;color:#fff;background:radial-gradient(120% 160% at 10% 0%,#6fa3f5,#3f76dd 50%,#2d62cc);border:1px solid #1f46a6;box-shadow:var(--puff-blue)}
+.privacy-hero h1{margin:6px 0 4px;color:#fff;font-size:clamp(28px,4vw,40px);letter-spacing:-.03em}
+.privacy-hero p{margin:0;color:#e8f1ff}
+.privacy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:900px;margin:0 auto 30px}
+.privacy-card{background:linear-gradient(180deg,#fbfdff,#eaf2ff);border:1px solid #cfe0f6;border-radius:26px;padding:20px 22px;box-shadow:var(--clay-surface-shadow)}
+.privacy-card h2{margin:10px 0 6px;font-size:1.05rem;color:var(--clay-ink)}
+.privacy-card p{margin:0;color:var(--clay-muted);line-height:1.55;font-size:.95rem}
+.privacy-ico{display:grid;place-items:center;width:44px;height:44px;border-radius:16px;color:#fff;background:linear-gradient(180deg,#4d86ec,#2250b6);box-shadow:var(--puff-blue)}
+@media(max-width:640px){.privacy-grid{grid-template-columns:1fr}}
