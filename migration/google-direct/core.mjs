@@ -60,8 +60,31 @@ async function confirmNotice(ss,d){
  if(r.operation==='subscribe')save(ss,'Subscribers',{id:existing?.id||shortId(ss,'Subscribers'),email:r.email,preferred_topic:'All club notices',subscribed_at:existing?.subscribed_at||now(),is_active:true});else if(existing)save(ss,'Subscribers',{...existing,is_active:false});
  remove(ss,'Notice_Confirmations',key);return {success:true,operation:r.operation};
 }
+// Fixed 15-minute failure window. Both limits are enforced under the existing
+// spreadsheet write lock. A successful login resets only the requesting IP.
+async function loginAttempt(ss,clientHash,passwordValid){
+ if(!/^[a-f0-9]{64}$/.test(clientHash||'')||typeof passwordValid!=='boolean')fail(400,'Invalid login request.');
+ const at=clock(),windowMs=900000,limits=[10,100];
+ const keys=await Promise.all([hash('login-limit:'+clientHash),hash('login-limit:GLOBAL')]);
+ const records=rows(ss,'System_Limits');
+ const active=keys.map(key=>records.find(r=>r.key_hash===key&&Number(r.expires_at)>at));
+ const blocked=active.map((r,i)=>r&&Number(r.count)>=limits[i]?Number(r.expires_at):0);
+ function lock(until){const e=new Error('Too many unsuccessful sign-in attempts. Please try again after the cooldown.');e.status=429;e.retryAfter=Math.max(1,Math.ceil((until-clock())/1000));e.remainingAttempts=0;throw e}
+ if(Math.max(...blocked)>at)lock(Math.max(...blocked));
+ if(passwordValid){
+  if(records.some(r=>r.key_hash===keys[0])){remove(ss,'System_Limits',keys[0]);await ss.flush()}
+  return {success:true};
+ }
+ const updates=keys.map((key,i)=>({key_hash:key,count:(Number(active[i]?.count)||0)+1,expires_at:active[i]?Number(active[i].expires_at):at+windowMs}));
+ for(const record of records)if(Number(record.expires_at)<=at&&!keys.includes(record.key_hash))remove(ss,'System_Limits',record.key_hash);
+ for(const row of updates)save(ss,'System_Limits',row);
+ await ss.flush();
+ const nextBlocked=updates.map((r,i)=>r.count>=limits[i]?r.expires_at:0);
+ if(Math.max(...nextBlocked)>at)lock(Math.max(...nextBlocked));
+ const e=new Error('Invalid access password. Please try again.');e.status=401;e.remainingAttempts=Math.min(limits[0]-updates[0].count,limits[1]-updates[1].count);throw e;
+}
 async function rateCheck(ss,action,clientHash){
- const cfg={'media-upload':[60,3600,180],membership:[40,3600,1000],'membership-recover':[4,3600,80],'event-register':[15,3600,300],'event-cancel':[15,3600,300],'membership-renew':[10,3600,200],'membership-pre-renew':[10,3600,200],'profile-update':[8,3600,100],'profile-confirm':[20,3600,200],'event-records':[30,3600,500],'login-limit':[8,900,100],register:[12,3600,240],'notice-request':[6,3600,120],'notice-confirm':[20,3600,300]};
+ const cfg={'media-upload':[60,3600,180],membership:[40,3600,1000],'membership-recover':[4,3600,80],'event-register':[15,3600,300],'event-cancel':[15,3600,300],'membership-renew':[10,3600,200],'membership-pre-renew':[10,3600,200],'profile-update':[8,3600,100],'profile-confirm':[20,3600,200],'event-records':[30,3600,500],register:[12,3600,240],'notice-request':[6,3600,120],'notice-confirm':[20,3600,300]};
  const limits=cfg[action];if(!limits)return;if(!/^[a-f0-9]{64}$/.test(clientHash||''))fail(400,'Missing request identity.');
  const keys=await Promise.all([hash(action+':'+clientHash),hash(action+':GLOBAL')]),updates=[];
  for(let i=0;i<2;i++){const old=rows(ss,'System_Limits').find(r=>r.key_hash===keys[i]),count=old&&Number(old.expires_at)>clock()?Number(old.count)+1:1;if(count>limits[i===0?0:2])fail(429,'Too many requests. Please try again later.');updates.push({key_hash:keys[i],expires_at:count===1?clock()+limits[1]*1000:Number(old.expires_at),count})}
@@ -313,5 +336,5 @@ async function eventProcess(ss,a,m,d){
 
 
 
-return {process,rateCheck,renderAisaEmail};
+return {process,rateCheck,loginAttempt,renderAisaEmail};
 }

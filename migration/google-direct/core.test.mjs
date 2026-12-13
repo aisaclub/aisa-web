@@ -62,3 +62,23 @@ const beforeNotice=sent.length,notice=(await p('news','POST',{title:'QA AGM',cat
 assert.match(notice,/^NWS\d{6}$/);assert.equal(store.News[0].agenda,'Opening\nClosing');assert.equal((await p('public','GET')).news[0].agenda,'Opening\nClosing');
 await assert.rejects(()=>p('news','PATCH',{id:notice,event_date:'2027-02-30'}),{status:400});await p('news','PATCH',{id:notice,event_date:'2027-01-15',agenda:'Opening\nAnnual report\nClosing'});assert.equal(store.News[0].event_date,'2027-01-15');assert.equal(sent.length,beforeNotice);
 console.log('AISA annual business workflow tests passed');
+
+/* Login limits: isolated fake spreadsheet, no live password or data. */
+const loginIP='a'.repeat(64),otherIP='b'.repeat(64);
+const originalTime=time;
+const rejectLogin=async(ip,valid,status,remaining,retry)=>{await assert.rejects(()=>logic.loginAttempt(ss,ip,valid),err=>err.status===status&&(remaining===undefined||err.remainingAttempts===remaining)&&(retry===undefined||err.retryAfter===retry))};
+store.System_Limits=[];
+for(let i=1;i<=9;i++)await rejectLogin(loginIP,false,401,10-i);
+await rejectLogin(loginIP,false,429,0,900);
+await rejectLogin(loginIP,true,429,0,900);
+time+=60_000;await rejectLogin(loginIP,false,429,0,840);
+assert.equal((await logic.loginAttempt(ss,otherIP,true)).success,true);
+time+=840_000;assert.equal((await logic.loginAttempt(ss,loginIP,true)).success,true);
+await rejectLogin(loginIP,false,401,9);
+assert.equal((await logic.loginAttempt(ss,loginIP,true)).success,true);
+await rejectLogin(loginIP,false,401,9);
+store.System_Limits=[];time=originalTime;
+for(let i=0;i<100;i++){const ip=i.toString(16).padStart(64,'0');await rejectLogin(ip,false,i===99?429:401,i===99?0:Math.min(9,99-i))}
+await rejectLogin(otherIP,true,429,0,900);
+time+=900_000;assert.equal((await logic.loginAttempt(ss,otherIP,true)).success,true);
+console.log('Login regression passed: ten failures, cooldown, IP reset and global limit.');

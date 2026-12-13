@@ -81,3 +81,6 @@
  .admin .work-header .sync-actions{width:100%;max-width:100%;grid-template-columns:minmax(0,1fr) 44px;column-gap:10px}
  .admin .work-header .sync-actions .sync-meter{width:min(100%,220px);justify-self:end}
 }
+
+/* Server-backed login cooldown. */
+.admin .login-lock:not([hidden]){display:grid;gap:8px;padding:16px;background:#edf3fc;border:1px solid #c9d9ee;border-radius:12px;color:#102644}.admin .login-lock[hidden]{display:none}.admin .login-lock output{font-size:32px;font-weight:750;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:-.04em}.admin .login-lock small{color:#465d78;line-height:1.5}.admin .login-lock span{font-size:13px;color:#465d78}

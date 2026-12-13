@@ -29,9 +29,10 @@ export async function onRequest({request,env,waitUntil}){
    if(method==='DELETE')return json({authenticated:false},200,{'Set-Cookie':'aisa_session=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0'});
    if(method!=='POST')return json({error:'Method not allowed.'},405);
    if(!configured(env))return json({error:'Admin authentication is not configured. Check AISA_ADMIN_PASSWORD (minimum 8 characters) and AISA_SESSION_SECRET (minimum 32 characters) in production.'},503);if(!sheetsConfigured(env))return json({error:'Google Sheets backend is not configured. Check Google API authorization and AISA_DIRECT_ENABLED in production.'},503);
-   const limit=await loginLimit(request,env);if(!limit.ok)return limit;
    const raw=await request.text();if(raw.length>1024)return json({error:'Request too large.'},413);let d;try{d=JSON.parse(raw)}catch{return json({error:'Invalid request.'},400)}
-   if(!await validPassword(d?.password,env))return json({error:'Invalid access password.'},401);
+   const passwordValid=await validPassword(d?.password,env);
+   const limit=await loginLimit(request,env,passwordValid);if(!limit.ok)return limit;
+   if(!passwordValid)return json({error:'Invalid access password.'},401);
    return json({authenticated:true},200,{'Set-Cookie':await sessionCookie(env)});
   }
   if(action==='public'&&method==='GET')return await cachedPublic(request,env,waitUntil);

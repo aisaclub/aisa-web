@@ -5,7 +5,7 @@ export async function api(action,method='GET',body){
  requestStart();try{
  const response=await fetch('/api/club?action='+encodeURIComponent(action),{method,credentials:'same-origin',cache:'no-store',headers:body===undefined?{}:{'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),signal:AbortSignal.timeout(25000)});
  let data;try{data=await response.json()}catch{throw Error('Server returned an invalid response. Please retry.')}
- if(!response.ok){const error=Error(data.error||'Request failed.');error.status=response.status;throw error}return data;
+ if(!response.ok){const error=Error(data.error||'Request failed.');error.status=response.status;const retry=Number(data.retryAfter??response.headers.get('Retry-After'));if(Number.isInteger(retry)&&retry>0)error.retryAfter=retry;if(Number.isInteger(data.remainingAttempts)&&data.remainingAttempts>=0)error.remainingAttempts=data.remainingAttempts;throw error}return data;
  }finally{requestEnd()}
 }
 export function autoSync({read,apply,status,blocked=()=>false,interval=SYNC_INTERVAL,doc=document,clock=globalThis}){
