@@ -672,3 +672,27 @@ body dialog .notice-facts{grid-template-columns:repeat(3,minmax(0,1fr));margin:0
 @media(max-width:640px){body dialog:has(.notice-detail) .dialog-top{padding:16px 18px 0!important}body dialog:has(.notice-detail) h2{padding:4px 18px 0!important}body dialog:has(.notice-detail) #dialog-body{padding:0 18px 8px!important}body dialog .notice-facts{grid-template-columns:1fr}}
 /* V17.21 no duplicate Join button: page CTA section replaces the header one */
 @media(min-width:861px){body:has(.recruitment-cta) #main-nav .nav-cta{display:none}}
+
+/* V17.22 membership card */
+.public .member-card{position:relative;overflow:hidden;max-width:520px;aspect-ratio:1.586/1;min-height:250px;margin:0 0 20px;padding:22px 24px 16px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;border-radius:30px;border:1px solid #1f46a6;background:radial-gradient(130% 120% at 0% 0%,#7fb0ff 0%,#3f78e0 45%,#1f4cb4 100%);box-shadow:var(--puff-blue),0 22px 40px -20px #1b3f9a99}
+.public .member-card::before{content:"";position:absolute;right:-70px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff55,#ffffff10 62%,transparent 70%)}
+.public .member-card::after{content:"";position:absolute;left:-50px;bottom:-90px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle at 60% 40%,#ffffff2e,transparent 70%)}
+.public .member-card>*{position:relative;z-index:1}
+.mc-top,.mc-brand,.mc-main,.mc-foot{display:flex;align-items:center}
+.mc-top{justify-content:space-between}
+.mc-brand{gap:10px}
+.mc-brand strong{display:block;font-size:1.15rem;letter-spacing:.04em}
+.mc-brand small,.mc-info small{display:block;font-size:.62rem;font-weight:700;letter-spacing:.12em;color:#dbe9ff;opacity:.9}
+.mc-logo{display:grid;place-items:center;width:38px;height:38px;border-radius:13px;background:#fff;color:#2250b6;font-weight:900;box-shadow:inset 0 -3px 6px #2f67d833,0 4px 10px #12378366}
+.mc-main{gap:18px;align-items:center}
+.mc-photo{position:relative;flex:none;width:92px;height:116px;border-radius:22px;overflow:hidden;background:#e8f1ff;border:3px solid #fff;box-shadow:0 10px 20px -8px #0e2b7a99}
+.mc-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mc-initial{display:grid;place-items:center;height:100%;font-size:2.2rem;font-weight:800;color:#2f67d8}
+.mc-has-photo{display:none}
+.mc-info{min-width:0;flex:1}
+.mc-info h2{margin:2px 0 10px;font-size:clamp(1.05rem,2.4vw,1.35rem);line-height:1.2;color:#fff;text-transform:uppercase;overflow-wrap:anywhere}
+.mc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+.mc-grid strong{display:block;font-size:.92rem;color:#fff;overflow-wrap:anywhere}
+.mc-wide{grid-column:1/-1}
+.mc-foot{justify-content:space-between;gap:10px;font-size:.68rem;color:#dbe9ff;border-top:1px solid #ffffff3d;padding-top:10px}
+@media(max-width:480px){.public .member-card{aspect-ratio:auto;padding:18px}.mc-photo{width:76px;height:96px}.mc-main{gap:14px}.mc-foot{flex-direction:column;align-items:flex-start;gap:2px}}
