@@ -6,6 +6,11 @@ export function mediaURL(v){return typeof v==='string'&&v.startsWith('/api/club?
 function encode(bytes){let binary='';for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(binary)}
 export async function media(request,env,action){
  if(!sheetsConfigured(env))return json({error:'Google media connection is not configured.'},503);
+ if(action==='membership-photo'){
+  if(request.method!=='POST')return json({error:'Method not allowed.'},405);
+  const raw=await request.text();if(raw.length>2048)return json({error:'Request too large.'},413);let b;try{b=JSON.parse(raw)}catch{return json({error:'Invalid request.'},400)}
+  const r=await call(request,env,action,'POST',{token:String(b?.token||'')});if(!r.ok)return r;const d=await r.json();if(d.contentType!=='image/jpeg'||typeof d.base64!=='string'||d.base64.length>1398104)return json({error:'Invalid image.'},502);return new Response(Uint8Array.from(atob(d.base64),x=>x.charCodeAt(0)),{headers:{'Content-Type':'image/jpeg','Cache-Control':'private,no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'"}});
+ }
  if(['member-photo','committee-photo'].includes(action)){
   if(request.method!=='GET')return json({error:'Method not allowed.'},405);
   if(action==='member-photo'&&!await authenticated(request,env))return json({error:'Committee authentication required.'},401);

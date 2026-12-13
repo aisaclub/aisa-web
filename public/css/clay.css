@@ -608,3 +608,9 @@ body dialog.academic-dialog .dialog-top::after{display:none}
 .event-fields legend{font-weight:800;color:#10244a;padding:0 8px}
 .event-fields legend small{font-weight:600;color:#4a6694}
 .event-fields .form-grid{margin-top:6px}
+
+/* V17.15 member profile photo */
+.profile-photo-row{display:flex;gap:18px;align-items:center;margin:4px 0 14px}
+.profile-photo{width:96px;height:96px;border-radius:50%;object-fit:cover;flex:none;border:4px solid #fff;box-shadow:0 10px 22px rgba(47,103,216,.25),inset 0 2px 4px rgba(255,255,255,.8)}
+.photo-pick{cursor:pointer}
+@media(max-width:560px){.profile-photo-row{flex-direction:column;align-items:flex-start}}
