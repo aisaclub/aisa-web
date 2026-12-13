@@ -696,3 +696,7 @@ body dialog .notice-facts{grid-template-columns:repeat(3,minmax(0,1fr));margin:0
 .mc-wide{grid-column:1/-1}
 .mc-foot{justify-content:space-between;gap:10px;font-size:.68rem;color:#dbe9ff;border-top:1px solid #ffffff3d;padding-top:10px}
 @media(max-width:480px){.public .member-card{aspect-ratio:auto;padding:18px}.mc-photo{width:76px;height:96px}.mc-main{gap:14px}.mc-foot{flex-direction:column;align-items:flex-start;gap:2px}}
+
+/* V17.23 card logo */
+.public .mc-logo{width:52px;height:52px;padding:0;border-radius:50%;object-fit:cover;background:#fff;border:3px solid #fff;box-shadow:0 6px 14px -4px #0e2b7aaa}
+.mc-brand strong{font-size:1rem;letter-spacing:.08em}
