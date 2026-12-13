@@ -250,3 +250,29 @@ body dialog .gallery img{border:2px solid var(--ink);border-radius:4px;box-shado
 .public .join-rail h1,.public .join-rail h2{color:var(--ink)}
 .public .join-rail hr,.public .join-rail [class*=divider]{border-color:var(--line)}
 .public .join-rail .eyebrow{color:var(--ink)}
+/* ===== review fixes: no dark slabs, readable buttons, admin welcome ===== */
+.notice-editorial,.notice-editorial.card{background:#fffefa!important;color:var(--ink)!important;border:2.5px solid var(--ink)!important;border-radius:8px!important;box-shadow:var(--pop)!important}
+.notice-editorial *{color:var(--ink)}.notice-editorial p,.notice-editorial small,.notice-published{color:var(--ink-2)!important}
+.notice-editorial-head{background:repeating-linear-gradient(#fffefa 0 31px,#b8cdee 31px 32px)!important;border-color:var(--line)!important}
+.notice-editorial .tag,.notice-emblem{background:var(--yellow)!important;color:var(--ink)!important;border:2px solid var(--ink)!important}
+.notice-editorial .btn,.notice-editorial button{background:#fff!important;color:var(--ink)!important}
+.admin .admin-welcome{background:repeating-linear-gradient(135deg,#fff7d6 0 14px,#fffdf3 14px 28px)!important;border:3px solid var(--ink);border-radius:16px;box-shadow:var(--pop-lg);color:var(--ink)!important}
+.admin .admin-welcome h2{color:var(--ink)!important}.admin .admin-welcome p,.admin .admin-welcome .eyebrow{color:var(--ink-2)!important}
+.admin .admin-welcome .hero-primary{background:var(--blue)!important;color:#fff!important;border:2.5px solid var(--ink)!important}
+.admin .admin-welcome .hero-secondary{background:#fff!important;color:var(--ink)!important;border:2.5px solid var(--ink)!important}
+.admin .admin-welcome-art{background:var(--sky);border:5px solid #fff;box-shadow:var(--sticker),0 0 0 2.5px var(--ink)}.admin .admin-welcome-art svg{color:var(--ink)}
+/* every primary/CTA button: solid blue, white text */
+.public .join-banner .hero-primary,.public .recruitment-cta a.btn,.public .aisa-service-rail a.btn,.public .join-banner a.btn,.public a.btn:not(.secondary),.public .nav-cta{background:var(--blue)!important;color:#fff!important;border:2.5px solid var(--ink)!important;box-shadow:var(--pop)}
+.public .join-banner,.public .join-banner *{color:var(--ink)}.public .join-banner a.btn{color:#fff}
+.public .join-banner{background:repeating-linear-gradient(135deg,#fff7d6 0 14px,#fffdf3 14px 28px);border:2.5px dashed var(--ink);border-radius:16px}
+.public .join-rail .eyebrow,.public .join-rail p,.public .join-rail li{color:var(--ink-2)!important;opacity:1!important}
+.public .join-rail h1{color:var(--ink)!important}
+.public .site-header nav a.nav-cta[aria-current]{background:var(--blue)!important;color:#fff!important}
+.public .site-header nav a.nav-cta[aria-current]::after{display:none}
+.public .eyebrow,.public .aisa-heading-label{opacity:1!important}
+.public .site-main .btn,.public .site-main button{font-size:.95rem}
+.public .recruitment-cta a.btn,.public .recruitment-cta a.btn *,.public .aisa-service-rail a.btn,.public .aisa-service-rail a.btn *,.public .join-banner a.btn,.public .join-banner a.btn *{color:#fff!important;opacity:1!important}
+.public .aisa-page-heading h1{color:var(--ink)!important;opacity:1!important}
+.public .notice-layout aside,.public .notice-layout>*{position:static!important;align-self:start}
+.notice-published,.notice-editorial-head small{color:var(--ink-2)!important;opacity:1!important}
+.public .notice-subscription .eyebrow,.public .notice-subscription svg{color:var(--ink)}
