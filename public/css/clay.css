@@ -94,3 +94,224 @@ body dialog::backdrop{background:#183b6866;backdrop-filter:blur(5px)}
 @media(max-width:760px){.public .aisa-page-heading,.public .aisa-page-heading--home{border-radius:24px}.public .aisa-service-rail,.public .recruitment-cta{border-radius:20px}.public .editorial-metrics,.public .directory-stat{border-radius:19px}.admin .management-panel,.admin .card{border-radius:19px}.admin .workspace>aside.open{box-shadow:10px 0 36px #254b8f45}}
 @media(prefers-reduced-motion:reduce){body button,body .btn{transition:none!important}body button:hover,body .btn:hover,body button:active,body .btn:active{transform:none!important}}
 @media(forced-colors:active){body button,body .btn,body .card,body dialog{box-shadow:none!important;border:1px solid ButtonText}.admin .workspace>aside nav a[aria-current]{outline:2px solid Highlight}}
+/* ===== V17.1 Puffy Clay — inflated surfaces, pastel accents, spring motion ===== */
+:root{
+ --puff-sky:#cfe4ff;--puff-lilac:#e0d6ff;--puff-mint:#d2f3e3;--puff-peach:#ffe1d2;--puff-butter:#fff1c2;
+ --puff:0 22px 34px -18px rgb(52 86 150/.45),0 5px 9px -3px rgb(52 86 150/.14),inset 0 -10px 16px -4px rgb(116 150 214/.34),inset 0 10px 14px -2px rgb(255 255 255/.96);
+ --puff-lg:0 34px 54px -24px rgb(44 78 150/.5),0 8px 14px -6px rgb(44 78 150/.16),inset 0 -16px 26px -8px rgb(112 146 212/.38),inset 0 14px 20px -4px rgb(255 255 255/.98);
+ --puff-blue:0 16px 24px -10px rgb(28 66 160/.62),0 3px 6px rgb(28 66 160/.25),inset 0 -8px 12px -2px rgb(10 36 110/.5),inset 0 8px 12px -2px rgb(150 190 255/.7);
+ --press:inset 6px 7px 14px rgb(96 128 190/.3),inset -5px -6px 12px rgb(255 255 255/.95);
+ --spring:cubic-bezier(.34,1.56,.64,1);
+ --clay-surface-shadow:var(--puff);--clay-blue-shadow:var(--puff-blue);--radius:26px;
+}
+html{background:#e3edfb}
+body.public,body.admin{background:
+ radial-gradient(520px 420px at 6% 4%,#ffe6da99,transparent 70%),
+ radial-gradient(620px 520px at 96% 14%,#dccfff88,transparent 70%),
+ radial-gradient(640px 520px at 50% 108%,#c8f1e08c,transparent 70%),
+ linear-gradient(180deg,#e9f1fd,#dfeafa)}
+/* Floating header pill */
+body.public .site-header{position:sticky;top:12px;margin:12px clamp(10px,2.4vw,28px) 0;padding:10px 14px 10px 18px;border:1px solid #fff;border-radius:999px;background:linear-gradient(180deg,#fbfdff,#eaf2ff);box-shadow:var(--puff);backdrop-filter:none}
+body.public .site-header nav a{border-radius:999px;transition:background-color .2s,transform .25s var(--spring)}
+.public .site-header nav a[aria-current],.public .site-header nav a:hover:not(.nav-cta){background:linear-gradient(180deg,#e6f0ff,#cfe1ff);box-shadow:inset 0 3px 6px rgb(255 255 255/.9),inset 0 -3px 6px rgb(110 145 210/.3)}
+.public .site-header .nav-cta{border-radius:999px}
+@media(max-width:860px){body.public .site-header{border-radius:30px;top:8px;margin-top:8px}}
+/* Hero: inflated slab + floating clay bubbles */
+.public .aisa-page-heading,.public .aisa-page-heading--home{position:relative;border:1px solid #fff;border-radius:clamp(30px,4vw,52px);background:radial-gradient(520px 320px at 88% 10%,#f0e8ff,transparent 70%),radial-gradient(420px 300px at 0% 100%,#d8f4e8bb,transparent 70%),linear-gradient(145deg,#f7fbff 0%,#d5e6ff 55%,#bdd2ff 100%);box-shadow:var(--puff-lg)}
+.public .aisa-page-heading::before,.public .aisa-page-heading::after{content:"";position:absolute;pointer-events:none;border-radius:50%;z-index:0}
+.public .aisa-page-heading::before{width:110px;height:110px;right:-30px;bottom:-46px;background:radial-gradient(circle at 32% 28%,#fff,#ffd9c8 60%,#f3b9a0);box-shadow:inset -8px -10px 16px #d9886a55,inset 6px 6px 12px #ffffffcc,0 16px 24px -12px #b3694a66;animation:clay-float 7s ease-in-out infinite}
+.public .aisa-page-heading::after{width:64px;height:64px;right:34%;top:-18px;background:radial-gradient(circle at 32% 28%,#fff,#d8ccff 62%,#b6a2f2);box-shadow:inset -5px -6px 10px #7a62c455,inset 4px 4px 9px #ffffffcc,0 12px 18px -10px #5b45a566;animation:clay-float 6s ease-in-out -2s infinite}
+.public .aisa-page-heading>*{position:relative;z-index:1}
+.public .aisa-page-heading h1{text-shadow:0 2px 0 #ffffffb0}
+.public .aisa-heading-visual .ai-stage{border:1px solid #fff;box-shadow:var(--puff-lg);animation:clay-float 8s ease-in-out infinite}
+.public .heading-symbol span{border:1px solid #fff;border-radius:28px;background:linear-gradient(160deg,#f3f8ff,#bcd6ff);box-shadow:var(--puff)}
+/* Chunky pill buttons with spring press */
+body button,body .btn,body .editorial-link,body a.icon-action{border-radius:999px;border:1px solid #1f46a6;background:linear-gradient(180deg,#4d86ec 0%,#2d62cc 52%,#2250b6 100%);box-shadow:var(--puff-blue);text-shadow:0 1px 0 #10337c66;transition:transform .28s var(--spring),box-shadow .2s ease,filter .2s}
+body button.secondary,body .btn.secondary,body .editorial-link{border:1px solid #fff;background:linear-gradient(180deg,#ffffff,#e6efff);color:#1f4488;text-shadow:none;box-shadow:var(--puff)}
+body button.danger,body .btn.danger{background:linear-gradient(180deg,#fff7f8,#ffe0e5);border:1px solid #fff;box-shadow:0 14px 20px -12px #a2253270,inset 0 -7px 12px -3px #e9889660,inset 0 7px 10px -2px #fff;text-shadow:none}
+body button:not(:disabled):active,body .btn:active{transform:translateY(1px) scale(.96);box-shadow:inset 5px 6px 12px #0c2a7a77,inset -4px -4px 9px #8db4ff66}
+body button.secondary:not(:disabled):active,body .btn.secondary:active,body .editorial-link:active{box-shadow:var(--press)}
+body .icon-action,body .motion-toggle,body .nav-toggle{border-radius:50%!important}
+body .filter-tab{border-radius:999px}
+body .filter-tab[aria-pressed=true],body .filter-tab.active{background:linear-gradient(180deg,#4d86ec,#2354bd);box-shadow:var(--puff-blue);border-color:#1f46a6}
+body .filter-tab[aria-pressed=false]{border:1px solid #fff;background:linear-gradient(180deg,#fff,#e8f0ff);box-shadow:var(--puff)}
+/* Debossed inputs: clay pressed into the surface */
+body input:not([type=checkbox]):not([type=radio]):not([type=range]),body select,body textarea{border:1px solid #c3d4ec;border-radius:20px;background:linear-gradient(180deg,#e9f1fd,#f6faff);box-shadow:var(--press);transition:box-shadow .2s,border-color .2s}
+body input:not([type=checkbox]):not([type=radio]):focus,body select:focus,body textarea:focus{border-color:#2559c7;box-shadow:var(--press),0 0 0 4px #2559c726}
+/* Cards, tiles, metrics */
+.public .card,.public .event-grid .event-tile,.public .team-tile,.public .purpose-card,.public .editorial-feature,.public .directory-filters,.admin .card,.admin .management-panel{border:1px solid #fff;border-radius:32px;background:linear-gradient(180deg,#fdfeff,#eef4ff);box-shadow:var(--puff)}
+.public .editorial-feature{border-radius:40px;box-shadow:var(--puff-lg)}
+.public .editorial-feature .event-cover{margin:14px;border-radius:30px;overflow:hidden}.public .editorial-feature .cover-fallback{background:linear-gradient(145deg,#d9e8ff,#e7dcff 60%,#ffe6da)}
+.public .event-tile .event-cover,.public .event-cover{border-radius:24px;margin:10px;overflow:hidden;box-shadow:inset 4px 4px 10px #7f9fd433,inset -4px -4px 10px #ffffffb0}
+.public .cover-fallback{background:linear-gradient(145deg,#d9e8ff,#e7dcff 60%,#ffe6da)}
+.public .event-category{border:1px solid #fff;border-radius:999px;background:linear-gradient(180deg,#fff,#e3ecff);box-shadow:0 6px 10px -4px #35599a55,inset 0 -3px 6px #9db6e344;color:#1f4488}
+.public .editorial-metrics,.public .directory-stat{border:1px solid #fff;border-radius:38px;background:linear-gradient(180deg,#fdfeff,#edf3ff);box-shadow:var(--puff-lg);gap:12px;padding:14px}
+.public .editorial-metrics>div,.public .directory-stat>div{border:0!important}
+.public .editorial-metrics .stat-cell,.public .directory-stat>div{border-radius:28px;padding:14px 18px;box-shadow:var(--puff)}
+.public .editorial-metrics .stat-cell:nth-child(2){background:linear-gradient(160deg,#f6faff,var(--puff-sky))}
+.public .editorial-metrics .stat-cell:nth-child(3){background:linear-gradient(160deg,#fbf8ff,var(--puff-lilac))}
+.public .editorial-metrics .stat-cell:nth-child(4){background:linear-gradient(160deg,#f5fffa,var(--puff-mint))}
+.public .directory-stat>div:nth-child(1){background:linear-gradient(160deg,#f6faff,var(--puff-sky))}
+.public .directory-stat>div:nth-child(2){background:linear-gradient(160deg,#fbf8ff,var(--puff-lilac))}
+.public .directory-stat>div:nth-child(3){background:linear-gradient(160deg,#f5fffa,var(--puff-mint))}
+.public .stat-cell strong,.public .directory-stat strong{color:#1c47a0;text-shadow:0 2px 0 #ffffffcc}
+/* Placeholders & arrows */
+.public .feature-placeholder{margin:14px;border-radius:30px;background:linear-gradient(145deg,#d9e8ff,#e7dcff 60%,#ffe6da);box-shadow:inset 5px 5px 12px #7f9fd433,inset -5px -5px 12px #ffffffb0;color:#2a4a82}
+.public .event-arrow{border-radius:999px!important;border:1px solid #fff;background:linear-gradient(180deg,#fff,#dfe9ff)!important;box-shadow:var(--puff);transition:transform .3s var(--spring)}
+.public .event-arrow:hover{transform:scale(1.06)}
+/* Numbered benefits become inflated balls */
+.public .editorial-benefits>div{display:flex;gap:16px;align-items:center;border:0;padding:12px 16px;border-radius:30px;background:linear-gradient(180deg,#fdfeff,#eef4ff);box-shadow:var(--puff);margin-bottom:14px}
+.public .editorial-benefits>div>span{display:grid;place-items:center;width:54px;height:54px;flex:none;border-radius:50%;font-weight:800;color:#1c3f86;background:radial-gradient(circle at 32% 26%,#fff,var(--puff-sky) 62%,#a9c8fa);box-shadow:inset -5px -6px 10px #5f86cf4d,inset 4px 4px 8px #fff,0 8px 12px -6px #35599a66}
+.public .editorial-benefits>div:nth-child(2)>span{background:radial-gradient(circle at 32% 26%,#fff,var(--puff-lilac) 62%,#c5b5f5);box-shadow:inset -5px -6px 10px #7a62c44d,inset 4px 4px 8px #fff,0 8px 12px -6px #5b45a566}
+.public .editorial-benefits>div:nth-child(3)>span{background:radial-gradient(circle at 32% 26%,#fff,var(--puff-mint) 62%,#9fddbf);box-shadow:inset -5px -6px 10px #3f9a6d4d,inset 4px 4px 8px #fff,0 8px 12px -6px #2d7a5266}
+.public .editorial-about{border:0}
+.public .editorial-section-head h2,.public .editorial-about h2{text-shadow:0 2px 0 #ffffffc0}
+.public .editorial-kicker,.public .eyebrow{display:inline-block;width:fit-content;padding:4px 12px;border-radius:999px;background:linear-gradient(180deg,#fff,#e1ebff);box-shadow:0 5px 9px -5px #35599a55,inset 0 -2px 5px #9db6e340;color:#1f4488}
+/* Tags & status chips as little clay pills */
+body .tag{border:1px solid #fff;border-radius:999px;padding-inline:12px;box-shadow:0 5px 9px -5px #35599a50,inset 0 -3px 6px #9db6e338,inset 0 3px 5px #fff}
+body .tag.good{background:linear-gradient(180deg,#f2fff8,#cdf0de)}
+body .tag.warn{background:linear-gradient(180deg,#fffaf0,#ffe9bd)}
+body .tag:not(.good):not(.warn){background:linear-gradient(180deg,#f4f8ff,#d3e3ff)}
+/* CTA bands, member card, avatars */
+.public .aisa-service-rail,.public .recruitment-cta{border:1px solid #fff;border-radius:38px;background:radial-gradient(380px 220px at 100% 0,#e8deff,transparent 70%),linear-gradient(135deg,#e7f1ff,#c7dbff);box-shadow:var(--puff-lg)}
+.public .digital-member{border:1px solid #6e96e8;border-radius:34px;background:radial-gradient(300px 200px at 90% 0,#7ea6f5,transparent 70%),linear-gradient(145deg,#3f78d8,#1f469c);box-shadow:var(--puff-blue)}
+.public .avatar,.public .profile-upload-preview{border-radius:50%;background:radial-gradient(circle at 32% 26%,#fff,#cfe2ff 66%,#a9c6f6);box-shadow:inset -4px -5px 9px #5f86cf4d,inset 3px 3px 7px #fff,0 8px 12px -6px #35599a66}
+/* Dialogs & messages */
+body dialog,body.admin #dialog{border:1px solid #fff;border-radius:38px;background:linear-gradient(180deg,#fdfeff,#eaf2ff);box-shadow:0 40px 80px -20px #173c8e66,inset 0 -14px 24px -8px #7092d24d,inset 0 12px 18px -4px #fff}
+body .message{border-radius:24px;box-shadow:var(--puff);border:1px solid #fff}
+/* Footer */
+.public .site-footer{margin-top:28px;border:1px solid #fff;border-bottom:0;border-radius:44px 44px 0 0;background:linear-gradient(180deg,#fdfeff,#e6efff);box-shadow:0 -18px 34px -22px #35599a66,inset 0 10px 16px -4px #fff}
+/* Admin: puffy nav + table shell */
+.admin .workspace>aside{background:linear-gradient(180deg,#e2edff,#cfe0fb);border-radius:0 38px 38px 0;border-right:1px solid #fff;box-shadow:12px 0 28px -16px #35599a66,inset -8px 0 14px #ffffff80}
+.admin .workspace>aside nav a{border-radius:999px;transition:transform .25s var(--spring),background-color .2s}
+.admin .workspace>aside nav a:hover{transform:translateX(3px)}
+.admin .workspace>aside nav a[aria-current]{border:1px solid #fff;background:linear-gradient(180deg,#fff,#d9e8ff);box-shadow:var(--puff)}
+.admin .table-wrap{border-radius:28px;background:linear-gradient(180deg,#fdfeff,#f0f5ff);box-shadow:var(--puff);overflow:hidden}
+.admin th{background:linear-gradient(180deg,#f1f6ff,#dfe9fb)}
+.admin .admin-welcome{border-radius:38px!important;border:1px solid #fff;box-shadow:var(--puff-lg);background:radial-gradient(360px 220px at 100% 0,#e8deff,transparent 70%),linear-gradient(135deg,#dcebff,#b9d0fb)!important}
+.admin .recruitment-kpi{border-radius:28px;border:1px solid #fff;box-shadow:var(--puff)}
+.admin .recruitment-kpi:nth-child(3){background:linear-gradient(160deg,#fbf8ff,var(--puff-lilac))}
+.admin .recruitment-kpi:nth-child(4){background:linear-gradient(160deg,#f5fffa,var(--puff-mint))}
+.admin .login-card{border:1px solid #fff;border-radius:44px;box-shadow:var(--puff-lg)}
+/* Spring hover lift */
+@media(hover:hover) and (pointer:fine){
+ .public .event-tile,.public .team-tile,.public .card{transition:transform .35s var(--spring),box-shadow .25s}
+ .public .event-tile:hover,.public .team-tile:hover,.public .card:hover{transform:translateY(-6px) scale(1.012);box-shadow:var(--puff-lg)}
+ body button:not(:disabled):hover,body .btn:hover{transform:translateY(-2px) scale(1.03)}
+ body button:not(:disabled):active:hover,body .btn:active:hover{transform:translateY(1px) scale(.96)}
+ .public .editorial-benefits>div{transition:transform .3s var(--spring)}.public .editorial-benefits>div:hover{transform:translateX(6px)}
+}
+@keyframes clay-float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(2deg)}}
+@media(max-width:760px){
+ .public .aisa-page-heading,.public .aisa-page-heading--home{border-radius:32px}
+ .public .aisa-page-heading::before{width:78px;height:78px;right:-24px;bottom:-32px}
+ .public .editorial-metrics,.public .directory-stat{border-radius:30px}
+ .public .card,.public .event-grid .event-tile,.public .team-tile,.public .editorial-feature{border-radius:28px}
+ .public .site-footer{border-radius:32px 32px 0 0}
+ .admin .workspace>aside{border-radius:0 30px 30px 0}
+}
+@media(prefers-reduced-motion:reduce){
+ .public .aisa-page-heading::before,.public .aisa-page-heading::after,.public .aisa-heading-visual .ai-stage{animation:none!important}
+ .public .event-tile,.public .team-tile,.public .card,.public .editorial-benefits>div,.admin .workspace>aside nav a{transition:none!important;transform:none!important}
+}
+@media(forced-colors:active){
+ .public .aisa-page-heading::before,.public .aisa-page-heading::after{display:none}
+ .public .site-header,.public .site-footer,.public .editorial-metrics,.admin .table-wrap{box-shadow:none!important;border:1px solid CanvasText}
+}
+/* ===== V17.2 Bold Clay — deeper relief, saturated pastels, chunkier layout ===== */
+:root{
+ --puff:10px 14px 26px -6px rgb(70 96 170/.42),-8px -8px 18px rgb(255 255 255/.95),inset -7px -9px 14px rgb(96 124 200/.32),inset 7px 8px 14px rgb(255 255 255/1);
+ --puff-lg:16px 22px 40px -8px rgb(62 88 168/.5),-12px -12px 26px rgb(255 255 255/.95),inset -12px -14px 24px rgb(96 124 200/.34),inset 12px 12px 22px rgb(255 255 255/1);
+ --puff-blue:8px 12px 22px -4px rgb(26 58 150/.6),-5px -5px 12px rgb(255 255 255/.8),inset -5px -7px 12px rgb(8 30 100/.55),inset 5px 6px 12px rgb(170 205 255/.75);
+ --press:inset 8px 9px 16px rgb(90 118 190/.38),inset -7px -7px 14px rgb(255 255 255/1);
+}
+html,body.public,body.admin{background-color:#dde6ff}
+body.public,body.admin{background:
+ radial-gradient(560px 460px at 4% 3%,#ffd9c7bb,transparent 70%),
+ radial-gradient(640px 540px at 98% 18%,#d3c4ffcc,transparent 70%),
+ radial-gradient(700px 560px at 12% 62%,#bfeedd99,transparent 70%),
+ radial-gradient(680px 540px at 90% 96%,#bcd8ffcc,transparent 70%),
+ linear-gradient(180deg,#e4ebff,#dbe5fb)}
+/* Surfaces: light top, tinted underside so they read as inflated */
+.public .card,.public .event-grid .event-tile,.public .team-tile,.public .purpose-card,.public .editorial-feature,.public .directory-filters,.admin .card,.admin .management-panel,.public .editorial-benefits>div{background:linear-gradient(160deg,#ffffff 0%,#f1f5ff 60%,#e4ebff 100%);border:2px solid #fff}
+.public .aisa-page-heading,.public .aisa-page-heading--home{border:3px solid #fff;background:radial-gradient(480px 300px at 92% 6%,#e6d9ff,transparent 70%),radial-gradient(420px 300px at 0 100%,#ffe3d4cc,transparent 70%),linear-gradient(150deg,#f4f9ff 0%,#cfe2ff 50%,#b3c8ff 100%)}
+body.public .site-header{border:3px solid #fff}
+/* Hero bubbles bigger and glossier */
+.public .aisa-page-heading::before{width:150px;height:150px;right:-40px;bottom:-60px;box-shadow:inset -12px -14px 22px #d9886a66,inset 9px 9px 16px #ffffffe6,10px 16px 26px -8px #b3694a77}
+.public .aisa-page-heading::after{width:92px;height:92px;top:-30px;box-shadow:inset -8px -10px 16px #7a62c466,inset 7px 7px 12px #ffffffe6,8px 12px 20px -8px #5b45a577}
+/* Layout: stat tiles as chunky separate blobs */
+.public .editorial-metrics,.public .directory-stat{background:transparent;border:0;box-shadow:none;padding:0;gap:20px}
+.public .editorial-metrics>div:first-child{padding:6px 8px}
+.public .editorial-metrics .stat-cell,.public .directory-stat>div{border:3px solid #fff;border-radius:36px;padding:22px 26px;box-shadow:var(--puff-lg)}
+.public .stat-cell strong,.public .directory-stat strong{font-size:clamp(2.4rem,5vw,3.4rem);line-height:1}
+.public .editorial-metrics .stat-cell:nth-child(2),.public .directory-stat>div:nth-child(1){background:linear-gradient(160deg,#fff,#cfe2ff 55%,#a9c8fb)}
+.public .editorial-metrics .stat-cell:nth-child(3),.public .directory-stat>div:nth-child(2){background:linear-gradient(160deg,#fff,#e2d8ff 55%,#c7b7fa)}
+.public .editorial-metrics .stat-cell:nth-child(4),.public .directory-stat>div:nth-child(3){background:linear-gradient(160deg,#fff,#d3f5e4 55%,#a8e4c6)}
+/* Activities: 2-column grid of tall inflated cards */
+@media(min-width:900px){
+ .public .event-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+ .public .event-grid .event-tile{display:flex;flex-direction:column}
+}
+.public .event-tile .event-cover{margin:14px 14px 0;border-radius:28px;min-height:170px}
+.public .event-tile:nth-child(3n+1) .cover-fallback{background:linear-gradient(145deg,#fff,#cfe2ff 60%,#a9c8fb)}
+.public .event-tile:nth-child(3n+2) .cover-fallback{background:linear-gradient(145deg,#fff,#e2d8ff 60%,#c7b7fa)}
+.public .event-tile:nth-child(3n) .cover-fallback{background:linear-gradient(145deg,#fff,#ffe6d9 60%,#ffc5a8)}
+.public .event-tile-body{padding:18px 22px 22px}
+/* Section headings sit on a clay slab */
+.public .editorial-section-head{padding:14px 18px;border-radius:34px;border:3px solid #fff;background:linear-gradient(160deg,#fff,#e9efff);box-shadow:var(--puff)}
+.public .editorial-benefits>div>span{width:62px;height:62px;font-size:1.1rem}
+/* Buttons: taller, rounder, more tactile */
+body button,body .btn{border:2px solid #2a5bc4;min-height:46px}
+body button.secondary,body .btn.secondary,body .editorial-link,.public .event-arrow{border:2px solid #fff}
+body input:not([type=checkbox]):not([type=radio]):not([type=range]),body select,body textarea{border:2px solid #fff;border-radius:22px;min-height:48px}
+.public .site-footer{border:3px solid #fff;border-bottom:0}
+.public .aisa-service-rail,.public .recruitment-cta,.public .digital-member{border-width:3px}
+@media(forced-colors:active){.public .editorial-metrics .stat-cell{box-shadow:none!important}}
+.public .event-grid .event-cover{height:190px;min-height:0}
+.public .editorial-feature>div:first-child{background:linear-gradient(145deg,#fff,#d6e6ff 55%,#c9bcfa);margin:14px;border-radius:32px;box-shadow:inset 8px 8px 16px #fff,inset -9px -10px 18px #7f9fd455;overflow:hidden}
+.public .feature-placeholder{margin:0;background:none;box-shadow:none}
+@media(max-width:760px){.public .editorial-metrics,.public .directory-stat{gap:10px}.public .editorial-metrics .stat-cell,.public .directory-stat>div{padding:14px 12px;border-radius:28px;min-width:0}.public .editorial-metrics .stat-cell strong{font-size:2rem}}
+/* ===== V17.3 Candy Clay — saturated indigo hero, coloured chunky tiles (per reference UI) ===== */
+:root{--candy-indigo:#6a68ee;--candy-deep:#4a4fd0;--candy-pink:#ff9db5;--candy-green:#7fdcaa;--candy-teal:#8fe0ea;--candy-violet:#b6a4f7;--candy-peach:#ffc9a6;
+ --tile:10px 14px 22px -4px rgb(60 56 150/.45),-6px -6px 14px rgb(255 255 255/.85),inset -6px -8px 12px rgb(40 36 130/.28),inset 6px 7px 12px rgb(255 255 255/.7)}
+body.public,body.admin{background:
+ radial-gradient(560px 460px at 4% 3%,#ffd0dcaa,transparent 70%),radial-gradient(640px 540px at 98% 18%,#bdb2ffcc,transparent 70%),
+ radial-gradient(700px 560px at 10% 64%,#b9ecdc88,transparent 70%),radial-gradient(680px 540px at 92% 96%,#c3c0ffcc,transparent 70%),linear-gradient(180deg,#e8e8ff,#dcdcf8)}
+/* Hero: solid indigo slab with white curved base */
+.public .aisa-page-heading,.public .aisa-page-heading--home{background:radial-gradient(420px 280px at 90% 0,#9a8cff,transparent 70%),radial-gradient(360px 260px at 0 100%,#5a8cf0,transparent 70%),linear-gradient(150deg,#7774f4 0%,#5c5ce6 50%,#4547c9 100%);border:3px solid #a9a6ff;box-shadow:18px 26px 44px -10px rgb(52 48 150/.6),-10px -10px 24px rgb(255 255 255/.9),inset -14px -16px 26px rgb(30 28 120/.45),inset 12px 12px 22px rgb(190 186 255/.6)}
+.public .aisa-page-heading h1,.public .aisa-page-heading .aisa-heading-subtitle,.public .aisa-page-heading .aisa-heading-label,.public .aisa-page-heading .aisa-heading-description,.public .aisa-page-heading .registration-state,.public .aisa-page-heading .aisa-heading-visual .visual-caption{color:#fff}
+.public .aisa-page-heading h1{text-shadow:0 4px 0 #2d2f9a88}
+.public .aisa-page-heading .aisa-heading-label{background:#ffffff26;border-radius:999px;padding:4px 14px;width:fit-content;box-shadow:inset 0 2px 5px #ffffff55,inset 0 -3px 6px #2a2c9055}
+.public .aisa-page-heading .aisa-heading-subtitle{color:#ffe3ec}
+.public .aisa-page-heading .btn,.public .aisa-page-heading .btn.secondary,.public .recruitment-cta .hero-primary{background:linear-gradient(180deg,#ffb3c6,#ff86a4);color:#4a0f26;border:2px solid #ffd3de;text-shadow:none;box-shadow:10px 14px 22px -6px rgb(120 20 60/.55),-4px -4px 10px #ffffff55,inset -5px -7px 12px rgb(200 50 100/.45),inset 5px 6px 10px #fff9}
+.public .aisa-page-heading .registration-state i.is-open{background:#7fffc0;box-shadow:0 0 0 4px #7fffc044}
+.public .aisa-heading-visual .ai-stage{background:radial-gradient(ellipse at 32% 25%,#fff,#d9d6ff 62%,#a9a3f6);border-color:#e4e1ff;box-shadow:18px 24px 40px -10px rgb(30 28 120/.6),inset 14px 14px 26px #fff,inset -14px -16px 28px #6f69d066}
+.public .heading-symbol span{background:linear-gradient(160deg,#fff,#d6d3ff);color:#3f40b8}
+.public .aisa-page-heading .motion-toggle{background:linear-gradient(180deg,#fff,#dcd9ff);color:#3f40b8}
+.public .aisa-page-heading::before{background:radial-gradient(circle at 32% 28%,#fff,#ffc9a6 58%,#ff9f78)}
+.public .aisa-page-heading::after{background:radial-gradient(circle at 32% 28%,#fff,#9ff0d0 58%,#5fd0a0)}
+/* Stat tiles & benefit balls: candy colours like the reference icon tiles */
+.public .editorial-metrics .stat-cell:nth-child(2),.public .directory-stat>div:nth-child(1){background:linear-gradient(160deg,#c9f5de,#7fdcaa);box-shadow:var(--tile);border-color:#e6fff2}
+.public .editorial-metrics .stat-cell:nth-child(3),.public .directory-stat>div:nth-child(2){background:linear-gradient(160deg,#ffd4e0,#ff9db5);box-shadow:var(--tile);border-color:#fff0f4}
+.public .editorial-metrics .stat-cell:nth-child(4),.public .directory-stat>div:nth-child(3){background:linear-gradient(160deg,#d2c9ff,#a898f4);box-shadow:var(--tile);border-color:#efeaff}
+.public .stat-cell strong,.public .directory-stat strong{color:#1d1a5c;text-shadow:0 2px 0 #ffffff88}
+.public .editorial-metrics .stat-cell span,.public .directory-stat span{color:#1d1a5c}
+.public .editorial-benefits>div>span{border-radius:22px;width:58px;height:58px;color:#17304a;background:linear-gradient(160deg,#c9f5de,#7fdcaa);box-shadow:var(--tile)}
+.public .editorial-benefits>div:nth-child(2)>span{background:linear-gradient(160deg,#ffd4e0,#ff9db5);color:#4a0f26}
+.public .editorial-benefits>div:nth-child(3)>span{background:linear-gradient(160deg,#d2c9ff,#a898f4);color:#1d1a5c}
+.public .event-tile:nth-child(3n+1) .cover-fallback{background:linear-gradient(145deg,#d2c9ff,#a898f4)}
+.public .event-tile:nth-child(3n+2) .cover-fallback{background:linear-gradient(145deg,#ffd4e0,#ff9db5)}
+.public .event-tile:nth-child(3n) .cover-fallback{background:linear-gradient(145deg,#c9f5de,#7fdcaa)}
+.public .cover-fallback,.public .cover-fallback svg,.public .cover-fallback small{color:#1d1a5c}
+/* Primary buttons & active tabs: indigo */
+body button,body .btn,.public .site-header .nav-cta{background:linear-gradient(180deg,#8683f7,#5c5ce6 55%,#4a4fd0);border-color:#4547c9;box-shadow:10px 14px 22px -6px rgb(50 46 150/.6),-4px -4px 10px #ffffffaa,inset -5px -7px 12px rgb(30 28 120/.5),inset 5px 6px 12px rgb(200 196 255/.7)}
+body .filter-tab[aria-pressed=true],body .filter-tab.active{background:linear-gradient(180deg,#8683f7,#4a4fd0);border-color:#4547c9}
+body .tag:not(.good):not(.warn){background:linear-gradient(180deg,#f6f4ff,#d9d3ff)}
+.public .aisa-service-rail,.public .recruitment-cta{background:linear-gradient(135deg,#e4e0ff,#c5bdfb)}
+.public .digital-member{background:linear-gradient(145deg,#7774f4,#4547c9);border-color:#a9a6ff}
+.public .site-footer{background:linear-gradient(180deg,#fff,#e6e4ff)}
+.admin .recruitment-kpi:nth-child(1){background:linear-gradient(160deg,#fff,#d9d3ff)}.admin .recruitment-kpi:nth-child(2){background:linear-gradient(160deg,#fff,#c9f5de)}.admin .recruitment-kpi:nth-child(3){background:linear-gradient(160deg,#fff,#ffd4e0)}.admin .recruitment-kpi:nth-child(4){background:linear-gradient(160deg,#fff,#d2f1f6)}
+.admin .recruitment-bar-track i{background:linear-gradient(0deg,#ff86a4,#ffc3d2);border-radius:999px;box-shadow:inset -3px -4px 7px #c8326455,inset 3px 3px 6px #fff9}
+.admin .workspace>aside{background:linear-gradient(180deg,#d9d6ff,#bfb9fb)}
+.admin .admin-welcome{background:linear-gradient(135deg,#7774f4,#4547c9)!important;border-color:#a9a6ff}
+.admin .admin-welcome h2,.admin .admin-welcome p,.admin .admin-welcome .eyebrow{color:#fff}
