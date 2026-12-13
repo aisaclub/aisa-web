@@ -737,3 +737,7 @@ body.public .site-header .nav-toggle,body .site-header .nav-toggle.icon-action{d
 }
 .public .site-header nav a.nav-cta,.public .site-header nav a.nav-cta[aria-current],.public .site-header nav a.nav-cta:hover{background:linear-gradient(180deg,#5b9bf5,#2f67d8 55%,#2150b8)!important;color:#fff!important;border:1px solid #1f4cb0;outline:0!important;box-shadow:10px 14px 22px -6px rgb(20 60 160/.6),-4px -4px 10px #ffffffaa,inset -5px -7px 12px rgb(10 40 130/.5),inset 5px 6px 12px rgb(190 220 255/.7)}
 .public .site-header nav a.nav-cta svg{color:#fff}
+
+/* V17.28 — service + join pages use the same blue hero as Notices/Activities; single full-width panel */
+.public .service-layout.service-single,.public .join-layout.join-single{display:block;max-width:100%;margin:22px 0 0}
+.public .service-single .service-panel,.public .join-single .join-wizard{max-width:980px;margin:0 auto;width:100%}
