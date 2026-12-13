@@ -655,3 +655,6 @@ body dialog .notice-agenda li{background:#eef4ff;border:0;border-radius:18px}
 body dialog .notice-step{background:linear-gradient(180deg,#4d86ec,#2250b6);color:#fff;border-radius:12px;box-shadow:var(--puff-blue)}
 body dialog .notice-signature{background:#e3eeff;border-radius:20px}
 body dialog.notice-dialog h2,body dialog h2{padding-left:30px;padding-right:30px}
+/* V17.19 no underline on brand, nav, buttons, cards */
+body a:hover,body a:focus-visible,body .brand:hover,body .brand:hover *,body nav a:hover,body .btn:hover,body .editorial-link:hover,body .site-header a:hover{text-decoration:none}
+body .privacy-card a{text-decoration:underline;text-underline-offset:3px}
