@@ -513,3 +513,21 @@ body dialog #dialog-body{max-height:calc(100dvh - 330px)}
 @media(max-width:640px){body dialog #dialog-body{max-height:calc(100dvh - 270px)}}
 body dialog .editor-actions{padding:18px 28px 26px!important;margin:6px -28px 0!important;bottom:0!important}
 @media(max-width:640px){body dialog .editor-actions{padding:14px 18px 22px!important;margin:6px -18px 0!important}}
+
+/* ===== V17.8 one consistent profile dialog (advisor, committee, notice) ===== */
+body dialog.academic-dialog,body dialog.notice-dialog,body dialog{background:linear-gradient(180deg,#fbfdff,#eaf2ff)!important;color:#1b3a6b!important}
+body dialog .dialog-top{background:transparent!important;color:#1b3a6b!important;box-shadow:none!important;border:0!important}
+body dialog #dialog-title,body dialog.academic-dialog #dialog-title,body dialog.notice-dialog #dialog-title{display:block;margin:0;padding:4px 28px 0;background:none!important;color:#16315f!important;text-shadow:none!important;font-size:clamp(1.3rem,3vw,1.8rem);line-height:1.2;overflow-wrap:anywhere}
+body dialog .dialog-top .eyebrow{color:#2f67d8!important;background:#e6f0ff!important;border-radius:999px;padding:4px 12px;box-shadow:inset 2px 2px 4px #fff,inset -2px -2px 5px #9fbbea66}
+body dialog .profile-hero,body dialog .academic-detail-person{display:grid;grid-template-columns:132px minmax(0,1fr);gap:22px;align-items:center;padding:18px;border:0;border-radius:28px;background:#f3f8ff;box-shadow:inset 3px 3px 8px #fff,inset -4px -4px 10px #9fbbea40,0 10px 18px -12px #2f67d866}
+body dialog .profile-hero .avatar,body dialog .academic-detail-person .avatar{width:132px;height:132px;border-radius:50%;overflow:hidden;border:5px solid #fff;background:radial-gradient(circle at 32% 26%,#fff,#cfe2ff 66%,#a9c6f6);color:#224f9d;font-size:2.6rem;font-weight:800;box-shadow:0 12px 20px -8px #35599a88}
+body dialog .profile-hero .avatar img,body dialog .academic-detail-person .avatar img{width:100%;height:100%;object-fit:cover}
+body dialog .profile-hero h2{color:#16315f}
+body dialog .academic-detail-role{color:#2f67d8}
+body dialog .facts>div,body dialog .academic-research,body dialog .academic-official{border:0;border-radius:22px;background:#f3f8ff;box-shadow:inset 3px 3px 7px #fff,inset -3px -3px 8px #9fbbea40}
+body dialog .academic-detail-foot,body dialog .detail-copy,body dialog .academic-detail-faculty{color:#4a6894}
+@media(max-width:560px){body dialog .profile-hero,body dialog .academic-detail-person{grid-template-columns:92px minmax(0,1fr);gap:14px}body dialog .profile-hero .avatar,body dialog .academic-detail-person .avatar{width:92px;height:92px;font-size:1.8rem}body dialog #dialog-title{padding:4px 18px 0}}
+.public .academic-portrait .avatar,.public .team-portrait .avatar,.public .person-card .avatar{width:112px;height:112px;overflow:hidden}
+.public .academic-portrait .avatar img,.public .team-portrait .avatar img,.public .person-card .avatar img{width:100%;height:100%;object-fit:cover}
+body dialog .profile-hero>div{display:grid;gap:4px;justify-items:start;text-align:left;min-width:0}
+body dialog .profile-hero h2,body dialog .profile-hero p{margin:0!important;padding:0!important;text-align:left}
