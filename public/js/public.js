@@ -1,6 +1,5 @@
 
 import {api,autoSync} from './api.js';
-import {bindAutosave} from './autosave.js';
 import {updateSyncMeter,busyButton} from './interaction.js';
 import {$,esc,list,date,options,selectOptions,tag,empty,avatar,brand,message,detail,safe} from './ui.js';
 import {icon,aiVisual,enhance} from './visuals.js';
@@ -51,7 +50,11 @@ function recover(){const f=form('My membership','Recover your private membership
 function profileFields(profile){
  const text=(key,label,type='text')=>'<label>'+label+'<input required name="'+key+'" type="'+type+'" value="'+esc(profile[key]||'')+'"></label>';
  const choices=(key,label,ref)=>{const opts=options(data,ref);if(profile[key]&&!opts.some(x=>x.value===profile[key]))opts.push({value:profile[key],label:profile[key]+' (existing)'});return '<label>'+label+'<select name="'+key+'" required>'+selectOptions(opts,profile[key])+'</select></label>'};
- return '<div class="form-grid">'+text('email','Email address','email')+text('phone_number','Phone / WhatsApp','tel')+text('program','Academic programme / code')+choices('semester','Current semester','semester')+choices('ai_interest','Area of interest','ai_interest')+'</div><p class="muted">A new email must be verified before it replaces your original address.</p>';
+ return '<div class="form-grid"><label>Email address<input name="email" type="email" value="'+esc(profile.email||'')+'" readonly aria-readonly="true" class="locked-field"></label>'+text('phone_number','Phone / WhatsApp','tel')+text('program','Academic programme / code')+choices('semester','Current semester','semester')+choices('ai_interest','Area of interest','ai_interest')+'</div><p class="muted">Name, student ID and email are fixed. Contact the committee if one of them is wrong.</p>';
+}
+function profileSummary(profile){
+ const row=(l,v)=>'<div><dt>'+l+'</dt><dd>'+esc(v||'—')+'</dd></div>';
+ return '<dl class="profile-summary">'+row('Email address',profile.email)+row('Phone / WhatsApp',profile.phone_number)+row('Academic programme / code',profile.program)+row('Current semester',profile.semester)+row('Area of interest',profile.ai_interest)+'</dl>';
 }
 function profileVerification(){
  const f=form('Verify your email','Confirm the requested email change. This link expires after one hour.','<button>Confirm email change</button><a href="/track.html">Return to membership access</a>');
@@ -61,7 +64,7 @@ async function membership(activate=false){
  if(busy)return;if(location.hash.startsWith('#profile/')){profileVerification();return}if(!/^[a-f0-9]{64}$/.test(token())){recover();return}
  busy=true;try{
  const r=await api('membership','POST',{token:token(),activate});
- const profile=r.active&&r.profile?'<section class="card stack"><h2>Update my information</h2><form id="profile-form" class="stack">'+profileFields(r.profile)+'<p id="profile-result" data-autosave-status role="status" data-state="idle">All changes saved · auto-save after 3 seconds</p><button type="button" class="secondary" data-autosave-retry hidden>Retry save</button><button type="button" id="verify-new-email" hidden>Verify new email</button></form></section>':'';
+ const profile=r.active&&r.profile?'<section class="card stack" id="profile-card"><div class="row between"><h2>My information</h2><button type="button" class="secondary" id="edit-profile">Edit</button></div><div id="profile-view">'+profileSummary(r.profile)+'</div><form id="profile-form" class="stack" hidden>'+profileFields(r.profile)+'<div class="row"><button id="save-profile">Save changes</button><button type="button" class="secondary" id="cancel-profile">Cancel</button></div><p id="profile-result" role="status"></p></form></section>':'';
  const next=r.active&&r.nextSession?'<section class="card stack"><h2>Next academic session</h2><p>'+esc(r.nextSession.academicSession)+' · '+(r.nextSession.confirmed?'Advance renewal confirmed. It takes effect only after handover.':'Confirm continued enrolment before the committee handover.')+'</p>'+(r.nextSession.confirmed?'':'<form id="pre-renew-form" class="stack"><label class="check"><input name="enrolled" type="checkbox" required>I confirm I will remain enrolled for this academic session.</label><button>Confirm advance renewal</button><p id="pre-renew-result" role="status"></p></form>')+'</section>':'';
  const renew=r.renewalRequired?'<section class="card stack"><h2>Renew membership</h2><p>Your membership must be renewed for '+esc(r.academicSession)+'. Your membership ID remains the same.</p><form id="renew-form" class="stack"><label class="check"><input name="enrolled" type="checkbox" required>I confirm that I am currently enrolled at UiTM Melaka Kampus Jasin.</label><button>Renew membership</button><p id="renew-result" role="status"></p></form></section>':'';
  view.innerHTML=pages.serviceShell('My membership','Your private AISA membership record.','<div class="digital-member"><div class="row between"><strong>AISA.</strong>'+tag(r.active?(r.status||'Active'):'Awaiting activation')+'</div><div><small>MEMBER NAME</small><h2>'+esc(r.name)+'</h2></div><div><small>MEMBERSHIP REFERENCE</small><strong>'+esc(r.reference)+'</strong></div><div><small>PROGRAMME</small><strong>'+esc(r.programme)+'</strong></div><div><small>MEMBERSHIP SESSION</small><strong>'+esc(r.memberSession||'—')+'</strong></div></div>'+renew+next+(r.active?communityCard(data.settings):'')+(r.active?'<a class="btn" href="/events.html#'+encodeURIComponent(token())+'">My activities '+icon('arrow')+'</a>':'<button id="activate">Activate / confirm membership '+icon('arrow')+'</button>')+profile,'users');
@@ -69,12 +72,12 @@ async function membership(activate=false){
  const pre=$('#pre-renew-form');if(pre)pre.onsubmit=async e=>{e.preventDefault();if(busy)return;busy=true;const restore=busyButton(e.submitter,'Confirming…');let ok=false;try{await api('membership-pre-renew','POST',{token:token(),sessionId:r.nextSession.id,academicSession:r.nextSession.academicSession,enrolled:pre.elements.enrolled.checked});ok=true;dirty=false;message('Advance renewal confirmed successfully.')}catch(e){$('#pre-renew-result').textContent=e.message}finally{busy=false;restore();if(ok)await membership()}};
  const rf=$('#renew-form');if(rf)rf.onsubmit=async e=>{e.preventDefault();if(busy)return;busy=true;const restore=busyButton(e.submitter,'Saving…');let ok=false;try{await api('membership-renew','POST',{token:token(),enrolled:rf.elements.enrolled.checked,academicSession:r.academicSession});ok=true;dirty=false}catch(e){$('#renew-result').textContent=e.message}finally{busy=false;restore();if(ok)await membership()}};
  const pf=$('#profile-form');if(pf){
-  let originalEmail=r.profile.email,allowEmail=false,verifiedRequest='';
-  const snapshot=()=>Object.fromEntries(new FormData(pf)),emailChanged=()=>snapshot().email.trim().toLowerCase()!==String(originalEmail).toLowerCase();
-  const button=$('#verify-new-email');const updateEmail=()=>{button.hidden=!emailChanged()||JSON.stringify(snapshot())===verifiedRequest};
-  const ctrl=bindAutosave(pf,{snapshot,blocked:()=>busy||!!document.querySelector('.aisa-confirm[open]'),dirty:v=>{dirty=v},valid:()=>{if(emailChanged()&&!allowEmail){updateEmail();return 'Confirm the new email before saving this change.'}return pf.checkValidity()},write:async p=>{busy=true;try{const v=await api('profile-update','POST',{token:token(),...p});if(v.pending){verifiedRequest=JSON.stringify(p);updateEmail();return 'Check your new email to confirm the change. Original email remains unchanged.'}originalEmail=p.email;updateEmail();return 'Changes saved successfully.'}finally{busy=false}},onSaved:label=>message(label),onError:label=>message(label,'error')});
-  pf.addEventListener('input',updateEmail);pf.addEventListener('change',updateEmail);
-  button.onclick=async()=>{if(busy||!pf.reportValidity())return;const p=snapshot();if(!await confirmation({title:'Verify new email?',description:'A confirmation link will be sent to the new address. Your current access remains unchanged until verified.',accept:'Send verification link'}))return;if(JSON.stringify(p)!==JSON.stringify(snapshot()))return;allowEmail=true;try{await ctrl.flush()}finally{allowEmail=false}};
+  const viewBox=$('#profile-view'),editBtn=$('#edit-profile'),result=$('#profile-result');
+  const close=()=>{pf.hidden=true;viewBox.hidden=false;editBtn.hidden=false;dirty=false;result.textContent=''};
+  editBtn.onclick=()=>{pf.hidden=false;viewBox.hidden=true;editBtn.hidden=true;pf.elements.phone_number.focus()};
+  $('#cancel-profile').onclick=()=>{if(busy)return;pf.reset();close()};
+  pf.addEventListener('input',()=>{dirty=true});
+  pf.onsubmit=async e=>{e.preventDefault();if(busy||!pf.reportValidity())return;busy=true;const restore=busyButton(e.submitter||$('#save-profile'),'Saving…');let ok=false;try{const p=Object.fromEntries(new FormData(pf));await api('profile-update','POST',{token:token(),...p,email:r.profile.email});ok=true;dirty=false;message('Your information has been saved.')}catch(err){result.textContent=err.message}finally{busy=false;restore();if(ok)await membership()}};
  }
 
  }catch(e){view.innerHTML=empty(e.message)+'<a href="/track.html">Recover membership access</a>'}finally{busy=false}

@@ -44,7 +44,8 @@ await assert.rejects(()=>p('event-cancel','POST',{token,id:'REG999999'}),{status
 time=Date.parse('2026-12-11T12:00:00Z');await assert.rejects(()=>p('event-cancel','POST',{token,id:registration}),{status:409});
 const profile={email:'new@example.com',phone_number:'0131234567',program:'CS230',semester:'Semester 2',ai_interest:'AI'};
 await assert.rejects(()=>p('member-correction','PATCH',{id:store.Members[0].id,...profile,reason:'test correction'}),{status:400});
-assert.equal((await p('profile-update','POST',{token,...profile})).pending,true);
+assert.notEqual((await p('profile-update','POST',{token,...profile})).pending,true);assert.equal(store.Members[0].email,reg.email);
+assert.equal((await p('member-correction','PATCH',{id:store.Members[0].id,...profile,reason:'test correction',identityVerified:true})).pending,true);
 assert.equal(store.Members[0].email,reg.email);const verify=sent.at(-1).text.match(/#profile\/([a-f0-9]{64})/)[1];
 assert.ok(sent.at(-1).html.includes('Verify new email'));assert.ok(!JSON.stringify(store.Email_Queue).includes(verify));
 assert.equal((await p('profile-confirm','POST',{token:verify})).emailSent,true);assert.equal(store.Members[0].email,profile.email);
