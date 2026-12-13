@@ -556,3 +556,14 @@ body dialog .profile-hero h2,body dialog .profile-hero p{margin:0!important;padd
 .public .team-group>h3{display:flex;align-items:center;gap:10px;color:#16315f;margin:26px 0 14px}
 .public .team-group>h3 small{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 8px;border-radius:999px;background:#fff;color:#2f67d8;font-weight:800;box-shadow:inset 2px 2px 4px #fff,0 5px 10px -5px #2f67d888}
 .public .academic-profile{grid-template-rows:auto 1fr auto;align-items:start}.public .academic-profile-copy{align-self:start}
+/* V17.10 dialog scroll: soft edge instead of hard crop, same hero in all profile dialogs */
+body dialog #dialog-body{padding-top:14px!important}
+body dialog .dialog-top{position:relative}
+body dialog .dialog-top::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:14px;background:linear-gradient(#f4f8ffee,#f4f8ff00);pointer-events:none}
+body dialog .academic-detail-person p{margin:0}
+body dialog .academic-detail-person>div{display:grid;gap:6px;justify-items:start;min-width:0}
+body dialog .facts:empty{display:none}
+body dialog,body dialog.academic-dialog,body dialog.notice-dialog{width:min(720px,calc(100vw - 24px))!important}
+body dialog .academic-detail{padding:0!important;margin:0!important;display:grid;gap:18px}
+body dialog .academic-detail-person,body dialog .profile-hero{margin:0!important}
+body dialog .profile-hero .avatar,body dialog .academic-detail-person .avatar{display:grid!important;place-items:center;text-align:center;line-height:1}
