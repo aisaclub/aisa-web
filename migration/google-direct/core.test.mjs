@@ -83,3 +83,6 @@ for(let i=0;i<100;i++){const ip=i.toString(16).padStart(64,'0');await rejectLogi
 await rejectLogin(otherIP,true,429,0,900);
 time+=900_000;assert.equal((await logic.loginAttempt(ss,otherIP,true)).success,true);
 console.log('Login regression passed: ten failures, cooldown, IP reset and global limit.');
+
+// Shared network retains global and student-specific abuse limits.
+store.System_Limits=[];const sharedIP='c'.repeat(64);for(let i=0;i<30;i++)await logic.rateCheck(ss,'register',sharedIP,{studentId:String(2026000000+i)});await logic.rateCheck(ss,'register',sharedIP,{studentId:'2026000000'});await logic.rateCheck(ss,'register',sharedIP,{studentId:'2026000000'});await assert.rejects(()=>logic.rateCheck(ss,'register',sharedIP,{studentId:'2026000000'}),e=>e.status===429&&e.retryAfter===3600);console.log('Shared network and individual student throttle passed.');

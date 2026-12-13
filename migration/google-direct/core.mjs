@@ -33,11 +33,13 @@ const shortId=(ss,t)=>{
 async function mail(ss,to,name,subject,message,kind){
  subject=campusWording(subject);message=campusWording(message);
  if(!emailOK(to)||!subject||subject.length>180||/[\r\n]/.test(subject)||typeof message!=='string'||message.length>6000)return false;
+ const recent=rows(ss,'Email_Queue').filter(r=>Date.parse(String(r.created_at))>clock()-86400000&&['Processing','Accepted','Failed'].includes(r.status));const bulk=['notice','meeting','invitation','committee_message'].includes(kind),limit=bulk?300:400;
  const id=shortId(ss,'Email_Queue'),privateKind=['subscribe_confirm','unsubscribe_confirm','membership_welcome','membership_access','profile_confirm'].includes(kind);
+ if(recent.reduce((n,r)=>n+Math.max(1,Number(r.attempts)||1),0)>=limit){save(ss,'Email_Queue',{queue_id:id,recipient:to,subject,body:privateKind?'[Private confirmation content removed]':message,status:'Deferred',created_at:now(),attempts:0,last_error:'AISA_DAILY_EMAIL_BUDGET'});save(ss,'Email_Logs',{id:shortId(ss,'Email_Logs'),recipient_email:to,recipient_name:name||'',template_type:kind,subject,sent_by:'AISA',status:'Deferred',sent_at:now()});await ss.flush();return false}
  save(ss,'Email_Queue',{queue_id:id,recipient:to,subject,body:privateKind?'[Private confirmation content removed]':message,status:'Processing',created_at:now(),attempts:1,last_error:''});
  await ss.flush();
- let ok=false;try{await send({to,subject,text:message,html:renderAisaEmail(subject,message,kind)});ok=true}catch{}
- save(ss,'Email_Queue',{queue_id:id,status:ok?'Accepted':'Failed',last_error:ok?'':'GMAIL_SEND_UNCONFIRMED'});
+ let ok=false,reason='GMAIL_SEND_UNCONFIRMED';try{await send({to,subject,text:message,html:renderAisaEmail(subject,message,kind)});ok=true}catch(e){if(e.status===429)reason='GMAIL_RATE_LIMIT';else if(e.status===401||e.status===403)reason='GMAIL_AUTH_OR_QUOTA';else if(e.status===400)reason='GMAIL_MESSAGE_REJECTED'}
+ save(ss,'Email_Queue',{queue_id:id,status:ok?'Accepted':'Failed',last_error:ok?'':reason});
  save(ss,'Email_Logs',{id:shortId(ss,'Email_Logs'),recipient_email:to,recipient_name:name||'',template_type:kind,subject,sent_by:'AISA',status:ok?'Accepted':'Failed',sent_at:now()});
  return ok;
 }
@@ -83,11 +85,11 @@ async function loginAttempt(ss,clientHash,passwordValid){
  if(Math.max(...nextBlocked)>at)lock(Math.max(...nextBlocked));
  const e=new Error('Invalid access password. Please try again.');e.status=401;e.remainingAttempts=Math.min(limits[0]-updates[0].count,limits[1]-updates[1].count);throw e;
 }
-async function rateCheck(ss,action,clientHash){
- const cfg={'media-upload':[60,3600,180],membership:[40,3600,1000],'membership-recover':[4,3600,80],'event-register':[15,3600,300],'event-cancel':[15,3600,300],'membership-renew':[10,3600,200],'membership-pre-renew':[10,3600,200],'profile-update':[8,3600,100],'profile-confirm':[20,3600,200],'event-records':[30,3600,500],register:[12,3600,240],'notice-request':[6,3600,120],'notice-confirm':[20,3600,300]};
+async function rateCheck(ss,action,clientHash,body={},identityHash=hash){
+ const cfg={'media-upload':[60,3600,180],membership:[40,3600,1000],'membership-recover':[30,3600,80],'event-register':[15,3600,300],'event-cancel':[15,3600,300],'membership-renew':[10,3600,200],'membership-pre-renew':[10,3600,200],'profile-update':[8,3600,100],'profile-confirm':[20,3600,200],'event-records':[30,3600,500],register:[60,3600,240],'notice-request':[6,3600,120],'notice-confirm':[20,3600,300]};
  const limits=cfg[action];if(!limits)return;if(!/^[a-f0-9]{64}$/.test(clientHash||''))fail(400,'Missing request identity.');
- const keys=await Promise.all([hash(action+':'+clientHash),hash(action+':GLOBAL')]),updates=[];
- for(let i=0;i<2;i++){const old=rows(ss,'System_Limits').find(r=>r.key_hash===keys[i]),count=old&&Number(old.expires_at)>clock()?Number(old.count)+1:1;if(count>limits[i===0?0:2])fail(429,'Too many requests. Please try again later.');updates.push({key_hash:keys[i],expires_at:count===1?clock()+limits[1]*1000:Number(old.expires_at),count})}
+ const specs=[[await hash(action+':'+clientHash),limits[0]],[await hash(action+':GLOBAL'),limits[2]]];if(['register','membership-recover'].includes(action)&&/^\d{10}$/.test(String(body.studentId||'')))specs.push([await identityHash(action+':student:'+body.studentId),action==='register'?3:4]);const keys=specs.map(x=>x[0]),updates=[];
+ for(let i=0;i<keys.length;i++){const old=rows(ss,'System_Limits').find(r=>r.key_hash===keys[i]),count=old&&Number(old.expires_at)>clock()?Number(old.count)+1:1;if(count>specs[i][1]){const e=Error(i===2?'Too many requests for this student ID. Please wait before trying again.':i===0?'Too many requests from this network. Please wait before trying again.':'AISA is receiving many requests. Please wait before trying again.');e.status=429;e.retryAfter=Math.max(1,Math.ceil((Number(old.expires_at)-clock())/1000));throw e}updates.push({key_hash:keys[i],expires_at:count===1?clock()+limits[1]*1000:Number(old.expires_at),count})}
  for(const r of rows(ss,'System_Limits'))if(Number(r.expires_at)<=clock()&&!keys.includes(r.key_hash))remove(ss,'System_Limits',r.key_hash);
  for(const r of updates)save(ss,'System_Limits',r);await ss.flush();
 }

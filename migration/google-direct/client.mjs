@@ -14,7 +14,7 @@ export function mimeMessage({to,subject,text,html},uuid){
 }
 export function imageFormat(b,t){const sig=(a,o=0)=>a.every((v,i)=>b[i+o]===v);return t==='image/png'&&sig([137,80,78,71,13,10,26,10])?'png':t==='image/jpeg'&&sig([255,216,255])?'jpg':t==='image/webp'&&sig([82,73,70,70])&&sig([87,69,66,80],8)?'webp':''}
 const date=(v,k)=>typeof v==='number'&&['date','event_date','deadline','registration_deadline','start_date','end_date','handover_date'].includes(k)?new Date(Math.round((v-25569)*86400000)).toISOString().slice(0,10):v;
-export function googleDirect(env,{fetcher=(url,init)=>globalThis.fetch(url,init),clock=()=>Date.now(),uuid=()=>crypto.randomUUID()}={}){
+export function googleDirect(env,{fetcher=(url,init)=>globalThis.fetch(url,init),clock=()=>Date.now(),uuid=()=>crypto.randomUUID(),sleep=ms=>new Promise(r=>setTimeout(r,ms)),jitter=()=>Math.random()}={}){
  if(!configuredGoogle(env))throw new GoogleError('configuration',503);
  const spreadsheet=env.GOOGLE_SPREADSHEET_ID,folder=env.GOOGLE_MEDIA_FOLDER_ID,root=S+enc(spreadsheet);let token='',expiry=0,flight;
  async function fetchGoogle(url,stage,init={}){
@@ -45,7 +45,7 @@ export function googleDirect(env,{fetcher=(url,init)=>globalThis.fetch(url,init)
   await restricted(spreadsheet);const metadata=await meta(),props=Object.fromEntries(metadata.sheets.map(x=>[x.properties.title,x.properties]));
   const invalid=names.find(t=>!props[t]||props[t].gridProperties.columnCount<TABLES[t].length);if(invalid)throw new GoogleError('schema-'+invalid,503);
   let held=false,poison=false;const dirty=new Map();
-  if(writable){try{await batch([{addNamedRange:{namedRange:{namedRangeId:LOCK,name:'AISA_LOCK_'+uuid().replace(/-/g,''),range:{sheetId:props.System_Limits.sheetId,startRowIndex:0,endRowIndex:1,startColumnIndex:0,endColumnIndex:1}}}}],'write-lock');held=true}catch(e){if(e.status===400||e.status===409)throw new GoogleError('records-busy',503);throw e}}
+  if(writable){const lockName='AISA_LOCK_'+uuid().replace(/-/g,'');for(let attempt=0;;attempt++){try{await batch([{addNamedRange:{namedRange:{namedRangeId:LOCK,name:lockName,range:{sheetId:props.System_Limits.sheetId,startRowIndex:0,endRowIndex:1,startColumnIndex:0,endColumnIndex:1}}}}],'write-lock');held=true;break}catch(e){if(e.status!==400&&e.status!==409)throw e;if(attempt>=3){const busy=new GoogleError('records-busy',503);busy.retryAfter=3;throw busy}await sleep(250*2**attempt+Math.floor(jitter()*200))}}}
   async function close(){if(held&&!poison){held=false;await batch([{deleteNamedRange:{namedRangeId:LOCK}}],'unlock')}}
   let store;try{store=await read(names)}catch(e){await close();throw e}
   const ensure=t=>{if(!Object.hasOwn(store,t))throw new GoogleError('table-not-loaded',503);return store[t]},rows=t=>ensure(t).map(x=>({...x}));
@@ -54,7 +54,7 @@ export function googleDirect(env,{fetcher=(url,init)=>globalThis.fetch(url,init)
   function remove(t,id){const a=ensure(t),i=a.findIndex(r=>String(r[TABLES[t][0]])===String(id));if(i<0)return false;mark(t,a[i]._row,TABLES[t].map(()=>''));a.splice(i,1);return true}
   async function flush(){if(poison)throw new GoogleError('unconfirmed-write',503);if(!dirty.size)return;const requests=[],entries=[...dirty.values()],needed={};for(const e of entries)needed[e.t]=Math.max(needed[e.t]||0,e.row);for(const [t,last] of Object.entries(needed)){const p=props[t];if(last>p.gridProperties.rowCount){const add=Math.max(200,last-p.gridProperties.rowCount);requests.push({appendDimension:{sheetId:p.sheetId,dimension:'ROWS',length:add}});p.gridProperties.rowCount+=add}}
    for(const e of entries){const values=e.values.map(v=>v===''?{}:{userEnteredValue:typeof v==='boolean'?{boolValue:v}:typeof v==='number'&&Number.isFinite(v)?{numberValue:v}:{stringValue:String(v)}});requests.push({updateCells:{start:{sheetId:props[e.t].sheetId,rowIndex:e.row-1,columnIndex:0},rows:[{values}],fields:'userEnteredValue'}})}
-   try{await batch(requests,'write');dirty.clear()}catch(e){poison=true;throw e}
+   try{await batch(requests,'write');dirty.clear()}catch(e){poison=![400,401,403,404,429].includes(e.status);throw e}
   }return {rows,save,remove,flush,close}
  }
  async function setup(){await restricted(spreadsheet);await restricted(folder);const m=await meta();if(!m.sheets.some(s=>s.properties.title==='Notice_Confirmations')){let id=15015;const used=new Set(m.sheets.map(s=>s.properties.sheetId));while(used.has(id))id++;await batch([{addSheet:{properties:{sheetId:id,title:'Notice_Confirmations',hidden:true,gridProperties:{rowCount:1000,columnCount:4,frozenRowCount:1}}}},{updateCells:{start:{sheetId:id,rowIndex:0,columnIndex:0},rows:[{values:TABLES.Notice_Confirmations.map(s=>({userEnteredValue:{stringValue:s},userEnteredFormat:{textFormat:{bold:true}}}))}],fields:'userEnteredValue,userEnteredFormat'}}],'setup')}const s=await open(Object.keys(TABLES));await s.close();return {schemaReady:true,tables:Object.keys(TABLES).length,mediaReady:true}}
