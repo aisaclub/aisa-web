@@ -375,3 +375,5 @@ body .tag:not(.good):not(.warn){background:linear-gradient(180deg,#f3f8ff,#d3e5f
  .public .editorial-news button{max-width:100%;width:100%;justify-content:center}
 }
 .public .editorial-news button{border-radius:999px!important}
+/* Logo: transparent seal with a soft clay drop-shadow */
+.brand img{padding:0!important;width:46px;height:46px;background:transparent!important;border:0!important;border-radius:50%;box-shadow:none!important;filter:drop-shadow(4px 6px 6px rgb(30 70 160/.35))}
