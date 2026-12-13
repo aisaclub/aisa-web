@@ -1,7 +1,7 @@
 name: AISA isolated browser QA
 on:
   push:
-    branches: [v16-vanilla-rebuild]
+    branches: [v16-vanilla-rebuild, v17-claymorphism]
   workflow_dispatch:
 permissions:
   contents: read

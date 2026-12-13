@@ -1,0 +1,96 @@
+/* AISA V17 — Blue Clay. Loaded after the original layout CSS. */
+:root{
+ --clay-canvas:#e5effb;--clay-white:#f8fbff;--clay-ice:#dcecff;--clay-sky:#93c5fa;
+ --clay-periwinkle:#a8bbff;--clay-cobalt:#2559c7;--clay-deep:#173c8e;--clay-ink:#142e54;
+ --clay-muted:#475f7d;--clay-border:#b8cce4;
+ --clay-surface-shadow:0 12px 24px -12px #456fa55c,inset -5px -5px 12px #a3bfdf36,inset 5px 5px 12px #ffffffdc;
+ --clay-blue-shadow:0 12px 22px -10px #204eae85,inset -4px -5px 10px #12378375,inset 4px 4px 10px #a1c6ff55;
+ --navy:var(--clay-ink);--blue:#2455b5;--muted:var(--clay-muted);--line:var(--clay-border);--radius:20px;
+ background:var(--clay-canvas);color:var(--clay-ink);color-scheme:light;
+}
+body.public,body.admin,html.clay-offline body{background:var(--clay-canvas);color:var(--clay-ink)}
+body.public{--public-ink:var(--clay-ink);--public-muted:var(--clay-muted);--public-border:var(--clay-border);--public-radius:24px}
+body.public .site-header{background:#f6faff;border-bottom:1px solid #c4d7ec;box-shadow:0 5px 18px #426ba416;backdrop-filter:none}
+.public .site-header nav a[aria-current],.public .site-header nav a:hover:not(.nav-cta){background:#d9e8fc;color:#173c8e;border-radius:14px}
+.public .site-header .brand small{color:#475f7d}
+.public .site-main{padding-top:clamp(18px,3vw,32px)}
+/* Hero: three shadows, pastel blue depth, readable dark typography. */
+.public .aisa-page-heading,.public .aisa-page-heading--home{background:linear-gradient(135deg,#f3f8ff 0%,#d7e8ff 55%,#bbd3ff 100%);color:var(--clay-ink);border:1px solid #c3d6f2;border-radius:clamp(24px,3vw,38px);box-shadow:0 20px 38px -20px #305d9d78,inset -9px -9px 22px #759bdc45,inset 8px 8px 18px #ffffffd6;overflow:hidden}
+.public .aisa-page-heading h1{color:var(--clay-ink)}
+.public .aisa-page-heading .aisa-heading-label,.public .aisa-service-rail .aisa-heading-label{color:#204b97}
+.public .aisa-page-heading .aisa-heading-subtitle{color:#204b97}
+.public .aisa-page-heading .aisa-heading-description,.public .aisa-page-heading .registration-state{color:#365779}
+.public .aisa-page-heading .registration-state i.is-open{background:#16834b}
+.public .aisa-page-heading .btn,.public .recruitment-cta .hero-primary,.public .aisa-page-heading .btn.secondary{background:linear-gradient(135deg,#2e65c8,#254fb8);color:white;border:1px solid #2853b6;box-shadow:var(--clay-blue-shadow);border-radius:16px}
+.public .aisa-heading-visual .ai-stage{border-radius:40%;background:radial-gradient(ellipse at 32% 25%,#f7fbff,#c4dcff 68%,#9cbcf0);box-shadow:0 18px 32px -16px #355fa86e,inset 12px 12px 24px #ffffffbd,inset -12px -12px 24px #7195cc63;isolation:isolate}
+.public .aisa-heading-visual .ai-halo{opacity:.4}
+.public .aisa-heading-visual .visual-caption{color:#234b86}
+.public .heading-symbol span{color:#1e4c9c;background:#c5ddff;border:1px solid #a4c3f3;border-radius:23px;box-shadow:var(--clay-surface-shadow)}
+.public .heading-symbol i{border-color:#567dc477}
+.public .aisa-page-heading .motion-toggle{background:#eff6ff;color:#21478b;border-color:#a7bee0;box-shadow:var(--clay-surface-shadow)}
+.public .aisa-page-heading .icon-action:focus-visible,.public .aisa-page-heading a:focus-visible{outline-color:#173c8e}
+.public .aisa-service-rail,.public .recruitment-cta{background:linear-gradient(135deg,#d9eaff,#c0d7ff);color:var(--clay-ink);border:1px solid #adc7ef;border-radius:28px;box-shadow:var(--clay-surface-shadow)}
+.public .aisa-service-rail h2,.public .recruitment-cta h2{color:var(--clay-ink)}
+.public .aisa-service-rail p,.public .recruitment-cta p,.public .recruitment-cta small,.public .aisa-service-rail .aisa-service-note{color:#365779}
+.public .recruitment-cta .eyebrow{color:#204b97}
+.public .digital-member{background:linear-gradient(135deg,#386ec9,#214997);color:white;border:1px solid #2b54a1;border-radius:26px;box-shadow:var(--clay-blue-shadow)}
+.public .digital-member small{color:#eff6ff}
+.public .editorial-metrics,.public .directory-stat{background:#f5faff;border:1px solid #c1d5ee;border-radius:24px;box-shadow:var(--clay-surface-shadow)}
+.public .stat-cell strong,.public .directory-stat strong{color:#214fa9}
+.public .card,.public .event-grid .event-tile,.public .team-tile,.public .purpose-card,.public .editorial-feature,.public .directory-filters{background:var(--clay-white);border:1px solid #c2d5e9;border-radius:24px;box-shadow:var(--clay-surface-shadow)}
+.public .editorial-feature,.public .event-tile{overflow:hidden}
+.public .event-cover,.public .poster{background:#deebfb}
+.public .avatar,.public .profile-upload-preview{background:#d1e5ff;color:#224f9d;border-radius:18px;box-shadow:inset 3px 3px 8px #ffffffa6,inset -3px -3px 9px #88addb45}
+.public .profile-upload{background:#e7f0fc;border-color:#b8cce4;border-radius:20px}
+/* Tactile controls; keep borders and existing target sizes. */
+body button,body .btn{border-radius:15px;background:linear-gradient(140deg,#2e65c8,#2554bc);border-color:#2c56b7;color:#fff;box-shadow:var(--clay-blue-shadow);transition:transform .16s ease,box-shadow .16s ease,background-color .16s ease}
+body button.secondary,body .btn.secondary,body .editorial-link{background:#f3f8ff;color:#23477d;border:1px solid #b6cbe5;box-shadow:var(--clay-surface-shadow)}
+body button.danger,body .btn.danger{background:#fff1f3;color:#a22532;border-color:#e5bec8;box-shadow:0 6px 12px -8px #a2253250,inset 2px 2px 7px #fff}
+body button:disabled{opacity:.55;box-shadow:none;cursor:not-allowed}
+body button:not(:disabled):active,body .btn:active{transform:scale(.97);box-shadow:inset 3px 3px 8px #163b7b44,inset -2px -2px 6px #ffffff55}
+body button:focus-visible,body .btn:focus-visible,body a:focus-visible,body input:focus-visible,body select:focus-visible,body textarea:focus-visible{outline:3px solid #2053b0;outline-offset:3px}
+body input:not([type=checkbox]):not([type=radio]):not([type=range]),body select,body textarea{background:#f9fbff;color:var(--clay-ink);border:1px solid #91adcf;border-radius:13px;box-shadow:inset 2px 2px 6px #9eb6d323}
+body input::placeholder,body textarea::placeholder{color:#5c708b}
+body input[aria-invalid=true],body select[aria-invalid=true],body textarea[aria-invalid=true]{border-color:#a22532}
+body input[type=checkbox],body input[type=radio],body input[type=range]{accent-color:#2455b5}
+body .icon-action{border-radius:14px}
+body .filter-tab[aria-pressed=true],body .filter-tab.active{background:#2559c7;color:white}
+body .filter-tab[aria-pressed=false]{background:#f6faff;color:#244b87;border-color:#abc3e1}
+body .tag{background:#d9e7ff;color:#214a91}
+body .tag.good{background:#e1f4e9;color:#15603c}
+body .tag.warn{background:#fff1d7;color:#805008}
+body .message{border:1px solid #aed7bf;border-radius:16px;box-shadow:none}
+body .message.error{border-color:#e5bec8}
+body .message.info{border-color:#adc5e8}
+body dialog,body.admin #dialog{background:#f8fbff;color:var(--clay-ink);border:1px solid #aec4e3;border-radius:26px;box-shadow:0 25px 75px #173c8e42,inset -5px -5px 14px #b2c8e52e,inset 5px 5px 12px #ffffffd9}
+body dialog .dialog-top,body.admin #dialog .dialog-top{background:#f8fbff}
+body dialog::backdrop{background:#183b6866;backdrop-filter:blur(5px)}
+/* Admin: light blue navigation; flat, crisp data rows. */
+.admin .workspace>aside{background:#d8e7fb;color:#173c68;border-right:1px solid #b8cce4;box-shadow:inset -5px 0 12px #9fbbe244;scrollbar-color:#7897be transparent}
+.admin .workspace>aside .brand,.admin .workspace>aside .brand small,.admin .workspace-label{color:#24466f}
+.admin .workspace>aside nav a,.admin .workspace>aside .sidebar-end a{color:#24466f;border-radius:15px}
+.admin .workspace>aside nav a[aria-current]{background:linear-gradient(135deg,#f5f9ff,#c5dcfc);color:#173c8e;box-shadow:var(--clay-surface-shadow);border:1px solid #a9c1e4}
+.admin .workspace>aside nav a:hover{background:#eaf3ff}
+.admin .workspace>aside .sidebar-end{border-color:#a8c0df}
+.admin .workspace>aside .sidebar-end #signout{background:#f4f8ff!important;color:#24466f;box-shadow:var(--clay-surface-shadow)}
+.admin .sidebar-brand{border-color:#a8c0df}
+.admin .work-header{border-color:#b8cce4}
+.admin .module-tabs{border-color:#b8cce4}
+.admin .module-tabs a{border-radius:13px 13px 0 0;color:#385779}
+.admin .module-tabs a[aria-current]{background:#f5f9ff;color:#204b97;border-bottom-color:#2559c7}
+.admin .card,.admin .management-panel{background:var(--clay-white);border:1px solid #c2d5e9;border-radius:23px;box-shadow:var(--clay-surface-shadow)}
+.admin .admin-welcome{background:linear-gradient(135deg,#d4e7ff,#b4cdfa)!important;color:var(--clay-ink);border-color:#a9c1e4}
+.admin .admin-welcome h2{color:var(--clay-ink)}
+.admin .admin-welcome p,.admin .admin-welcome .eyebrow{color:#365779}
+.admin .recruitment-kpi:nth-child(1){background:#f8fbff}.admin .recruitment-kpi:nth-child(2){background:#d7e9ff}.admin .recruitment-kpi:nth-child(3){background:#e0e7ff}.admin .recruitment-kpi:nth-child(4){background:#cfe5f7}
+.admin .recruitment-bar-track i{background:linear-gradient(0deg,#2559c7,#79b2f8);box-shadow:inset -2px 0 4px #153b8f36;border-radius:6px 6px 0 0}
+.admin .table-wrap{background:#f8fbff;box-shadow:none}.admin th{background:#eaf2ff;color:#375575}.admin td,.admin th{border-bottom-color:#d5e2f2}.admin .record-row:hover{background:#eaf3ff}
+.admin .record-row .avatar,.admin .record-cover,.admin .member-cell .avatar{background:#d7e7ff;color:#214f9e;box-shadow:inset 2px 2px 5px #fff,inset -2px -2px 5px #91b0da40}
+.admin .login-card{border-radius:32px;padding:clamp(20px,4vw,34px);background:#f8fbff;box-shadow:0 24px 48px -22px #335b967d,inset -8px -8px 16px #b5cdea45,inset 8px 8px 16px #fff}
+.admin .login-card .login-submit{border-radius:18px}
+.admin .sync-meter progress,.admin progress{accent-color:#2559c7}
+.admin .appointment-match:not([hidden]),.admin .login-lock:not([hidden]){background:#e4efff;border-color:#aac3e5;border-radius:17px}
+@media(hover:hover) and (pointer:fine){body button:not(:disabled):hover,body .btn:hover{transform:translateY(-1px);filter:none}.public .event-tile:hover,.public .team-tile:hover{box-shadow:0 16px 28px -14px #3b69ab65,inset -5px -5px 12px #a3bfdf36,inset 5px 5px 12px #ffffffdc}}
+@media(max-width:760px){.public .aisa-page-heading,.public .aisa-page-heading--home{border-radius:24px}.public .aisa-service-rail,.public .recruitment-cta{border-radius:20px}.public .editorial-metrics,.public .directory-stat{border-radius:19px}.admin .management-panel,.admin .card{border-radius:19px}.admin .workspace>aside.open{box-shadow:10px 0 36px #254b8f45}}
+@media(prefers-reduced-motion:reduce){body button,body .btn{transition:none!important}body button:hover,body .btn:hover,body button:active,body .btn:active{transform:none!important}}
+@media(forced-colors:active){body button,body .btn,body .card,body dialog{box-shadow:none!important;border:1px solid ButtonText}.admin .workspace>aside nav a[aria-current]{outline:2px solid Highlight}}

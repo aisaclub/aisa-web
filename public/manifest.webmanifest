@@ -6,8 +6,8 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#f4f7fb",
-  "theme_color": "#102644",
+  "background_color": "#e5effb",
+  "theme_color": "#e5effb",
   "icons": [
     {
       "src": "/aisa-app-icon.svg",
