@@ -30,6 +30,7 @@ export function table(rows,cols,actions){return rows.length?'<div class="table-w
 export function detail(row,kind){
  if(kind==='news')return dialog(row.title||'Official notice',noticeBody(row,{esc,icon,date,safe,tag}),'notice');
  if(kind==='advisors')return dialog(row.name||'Academic advisor',advisorDetail(row,{esc,avatar,icon,safe}),'advisor');
+ if(kind==='committee')return dialog(row.name||'Committee member',committeeDetail(row),'advisor');
  const person=['committee','advisors'].includes(kind),name=row.name||row.title||'Details';
  const images=[...new Set([row.cover_image,row.banner_url,...list(row.gallery)].filter(safe))];
  const pairs=person?[['Speciality',row.ai_specialty],['Programme',row.year_program],['Session',row.term_session]]:[['Date',date(row.event_date||row.date)],['Location',row.location],['Event status',row.event_status||row.status],['Organiser',row.organizer],['Speaker',row.speaker_or_trainer],['Registration count',row.registration_count],['Deadline',row.registration_deadline||row.deadline]];
@@ -39,3 +40,9 @@ export function detail(row,kind){
 setupFeedback();
 
 if(typeof document!=='undefined')setupIconActions();
+
+function committeeDetail(r){
+ const chip=(ic,l,v)=>v?'<div class="cm-chip"><span>'+icon(ic)+'</span><div><small>'+esc(l)+'</small><strong>'+esc(v)+'</strong></div></div>':'';
+ const links=[['LinkedIn',r.linkedin_url,'network'],['GitHub',r.github_url,'code']].filter(x=>safe(x[1])).map(([k,v,ic])=>'<a class="btn secondary cm-link" href="'+esc(safe(v))+'" target="_blank" rel="noopener noreferrer">'+icon(ic)+k+'</a>').join('');
+ return '<div class="cm-detail"><div class="cm-top"><div class="cm-photo">'+avatar(r.name||'',advisorPhoto(r))+'</div><div class="cm-id"><span class="cm-role">'+esc(r.role||r.title||'Committee member')+'</span>'+(r.level?'<span class="cm-level">'+esc(r.level)+'</span>':'')+'</div></div>'+(r.bio?'<p class="cm-bio">'+esc(r.bio)+'</p>':'')+'<div class="cm-chips">'+chip('graduation','Programme',r.year_program)+chip('spark','Area of interest',r.ai_specialty)+chip('calendar','Session',r.term_session)+chip('users','Reports to',r.reports_to)+'</div>'+(links?'<div class="row cm-links">'+links+'</div>':'')+'</div>';
+}
