@@ -377,3 +377,14 @@ body .tag:not(.good):not(.warn){background:linear-gradient(180deg,#f3f8ff,#d3e5f
 .public .editorial-news button{border-radius:999px!important}
 /* Logo: transparent seal with a soft clay drop-shadow */
 .brand img{padding:0!important;width:46px;height:46px;background:transparent!important;border:0!important;border-radius:50%;box-shadow:none!important;filter:drop-shadow(4px 6px 6px rgb(30 70 160/.35))}
+/* ===== WhatsApp community card ===== */
+.community-card{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start;margin:22px 0;padding:24px;border:3px solid #fff;border-radius:38px;background:linear-gradient(160deg,#fff,#dcfbe9 60%,#b7efd0);box-shadow:var(--puff-lg);text-align:left}
+.community-mark{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;color:#fff;background:radial-gradient(circle at 32% 26%,#7cf0ae,#22c066 70%);box-shadow:inset -6px -8px 12px #0b7a3d66,inset 5px 5px 10px #ffffffaa,8px 12px 18px -6px #0b7a3d88}
+.community-copy{display:grid;gap:10px;min-width:0}
+.community-copy h2{margin:0;color:#0f2f6b}.community-copy p,.community-copy small{margin:0;color:#24466f}
+.community-steps{display:grid;gap:10px;margin:0;padding:0;list-style:none;counter-reset:c}
+.community-steps li{counter-increment:c;display:grid;gap:2px;padding:12px 16px 12px 54px;position:relative;border-radius:24px;background:linear-gradient(160deg,#fff,#eef9f3);box-shadow:var(--puff);color:#24466f}
+.community-steps li::before{content:counter(c);position:absolute;left:12px;top:12px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font-weight:800;color:#0f2f6b;background:linear-gradient(160deg,#d4e8ff,#8bbcfa);box-shadow:inset 2px 2px 4px #fff,inset -2px -3px 5px #4a78c066}
+.community-steps b{color:#0f2f6b}
+.community-btn{justify-self:start;background:linear-gradient(180deg,#43d98a,#1fae5f 55%,#158a49)!important;border-color:#117a40!important;color:#fff;box-shadow:10px 14px 22px -6px rgb(10 100 50/.55),-4px -4px 10px #ffffffaa,inset -5px -7px 12px rgb(5 70 35/.45),inset 5px 6px 12px rgb(190 255 215/.7)!important}
+@media(max-width:560px){.community-card{grid-template-columns:1fr;padding:18px;border-radius:30px}}
