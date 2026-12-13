@@ -567,3 +567,19 @@ body dialog,body dialog.academic-dialog,body dialog.notice-dialog{width:min(720p
 body dialog .academic-detail{padding:0!important;margin:0!important;display:grid;gap:18px}
 body dialog .academic-detail-person,body dialog .profile-hero{margin:0!important}
 body dialog .profile-hero .avatar,body dialog .academic-detail-person .avatar{display:grid!important;place-items:center;text-align:center;line-height:1}
+/* V17.11 profile popups: everything fits, no scrolling; department/faculty removed */
+body dialog.academic-dialog{max-height:none!important;overflow:visible!important;width:min(640px,calc(100vw - 24px))!important}
+body dialog.academic-dialog #dialog-body{max-height:none!important;overflow:visible!important;padding:6px 28px 24px!important;gap:14px}
+body dialog.academic-dialog .dialog-top{padding:18px 28px 0!important}
+body dialog.academic-dialog #dialog-title{padding:2px 28px 0;font-size:clamp(1.15rem,2.6vw,1.5rem)}
+body dialog.academic-dialog .profile-hero,body dialog.academic-dialog .academic-detail-person{grid-template-columns:104px minmax(0,1fr);gap:18px;padding:14px 18px}
+body dialog.academic-dialog .profile-hero .avatar,body dialog.academic-dialog .academic-detail-person .avatar{width:104px;height:104px;font-size:2.1rem}
+body dialog.academic-dialog .academic-research,body dialog.academic-dialog .academic-official{padding:12px 16px}
+body dialog.academic-dialog .academic-official{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+body dialog.academic-dialog .academic-official p{display:none}
+body dialog.academic-dialog .academic-detail-foot{display:none}
+body dialog.academic-dialog .facts{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+body dialog.academic-dialog .detail-copy{margin:0}
+body dialog.academic-dialog .dialog-top::after{display:none}
+@media(max-width:560px){body dialog.academic-dialog #dialog-body{padding:4px 16px 18px!important}body dialog.academic-dialog .dialog-top{padding:14px 16px 0!important}body dialog.academic-dialog #dialog-title{padding:2px 16px 0}body dialog.academic-dialog .profile-hero,body dialog.academic-dialog .academic-detail-person{grid-template-columns:80px minmax(0,1fr);gap:12px;padding:12px}body dialog.academic-dialog .profile-hero .avatar,body dialog.academic-dialog .academic-detail-person .avatar{width:80px;height:80px;font-size:1.6rem}}
+.public .directory-filters.one-filter{grid-template-columns:1fr}
