@@ -658,3 +658,15 @@ body dialog.notice-dialog h2,body dialog h2{padding-left:30px;padding-right:30px
 /* V17.19 no underline on brand, nav, buttons, cards */
 body a:hover,body a:focus-visible,body .brand:hover,body .brand:hover *,body nav a:hover,body .btn:hover,body .editorial-link:hover,body .site-header a:hover{text-decoration:none}
 body .privacy-card a{text-decoration:underline;text-underline-offset:3px}
+/* V17.20 notice popup: one aligned column, compact */
+body dialog:has(.notice-detail) .dialog-top{padding:22px 36px 0!important}
+body dialog:has(.notice-detail) .dialog-top::after{display:none}
+body dialog:has(.notice-detail) h2{padding:4px 36px 0!important;margin:0 0 14px;font-size:clamp(1.35rem,2.4vw,1.8rem);line-height:1.22}
+body dialog:has(.notice-detail) #dialog-body{padding:0 36px 8px!important;max-height:calc(100dvh - 230px)}
+body dialog .notice-detail{padding:0 0 26px!important;gap:16px}
+body dialog .notice-metadata{display:flex;flex-wrap:wrap;gap:10px}
+body dialog .notice-metadata>div{flex:0 1 auto;min-width:130px;padding:9px 16px;border-radius:999px;display:flex;flex-direction:column;gap:1px}
+body dialog .notice-metadata>div:last-child{flex:1 1 220px;border-radius:22px}
+body dialog .notice-labels{margin:0}
+body dialog .notice-facts{grid-template-columns:repeat(3,minmax(0,1fr));margin:0}
+@media(max-width:640px){body dialog:has(.notice-detail) .dialog-top{padding:16px 18px 0!important}body dialog:has(.notice-detail) h2{padding:4px 18px 0!important}body dialog:has(.notice-detail) #dialog-body{padding:0 18px 8px!important}body dialog .notice-facts{grid-template-columns:1fr}}
