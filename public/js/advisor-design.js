@@ -1,4 +1,4 @@
-const uitmPhotoUrl=r=>{const m=/^https:\/\/expert\.uitm\.edu\.my\/expert\/([A-Za-z0-9][A-Za-z0-9_-]{0,59})\/?(?:[?#].*)?$/i.exec(String(r&&r.profile_url||''));return m?'/api/club?action=uitm-photo&slug='+m[1]:''};
+const uitmPhotoUrl=r=>{const m=/^https?:\/\/(?:www\.)?expert\.uitm\.edu\.my\/expert\/([A-Za-z0-9][A-Za-z0-9_-]{0,59})\/?(?:[?#].*)?$/i.exec(String(r&&r.profile_url||''));return m?'/api/club?action=uitm-photo&slug='+m[1]:''};
 // The academic panel is independent of the annual student committee.
 export function advisorPanel(rows,{esc,avatar,icon}){
  const faculty=rows[0]?.faculty;

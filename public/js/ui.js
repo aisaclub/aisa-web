@@ -16,7 +16,7 @@ export const options=(data,type)=>list(data.referenceData).filter(r=>r.type===ty
 export const selectOptions=(opts,v='')=>'<option value="">Select an option</option>'+opts.map(r=>'<option value="'+esc(r.value)+'" '+(String(v)===String(r.value)?'selected':'')+'>'+esc(r.label||r.value)+'</option>').join('');
 export const tag=v=>'<span class="tag '+(/^(Active|Registration open|Accepted by provider)$/i.test(String(v))?'good':/Awaiting|pending|Renewal required/i.test(String(v))?'warn':'')+'">'+esc(v||'—')+'</span>';
 export const empty=t=>'<div class="empty">'+esc(t)+'</div>';
-export const advisorPhoto=r=>{if(!r)return '';if(r.photo_url)return r.photo_url;const m=/^https:\/\/expert\.uitm\.edu\.my\/expert\/([A-Za-z0-9][A-Za-z0-9_-]{0,59})\/?(?:[?#].*)?$/i.exec(String(r.profile_url||''));return m?'/api/club?action=uitm-photo&slug='+m[1]:''};
+export const advisorPhoto=r=>{if(!r)return '';if(r.photo_url)return r.photo_url;const m=/^https?:\/\/(?:www\.)?expert\.uitm\.edu\.my\/expert\/([A-Za-z0-9][A-Za-z0-9_-]{0,59})\/?(?:[?#].*)?$/i.exec(String(r.profile_url||''));return m?'/api/club?action=uitm-photo&slug='+m[1]:''};
 export const avatar=(name,url)=>'<div class="avatar">'+(safe(url)?'<img src="'+esc(safe(url))+'" alt="" data-avatar="'+esc(initials(name))+'">':esc(initials(name)))+'</div>';
 function initials(n){return String(n||'AISA').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase()}
 export const brand=()=>'<a class="brand" href="/"><img src="/aisa-logo.webp" alt="AISA"><span class="brand-name">Artificial Intelligence Student Association<small>AISA · UiTM Melaka Kampus Jasin</small></span></a>';

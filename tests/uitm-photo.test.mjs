@@ -14,5 +14,5 @@ test('uitm photo proxy: reads og:image and only allows prime.uitm.edu.my',async(
 test('uitmSlug accepts only expert profile links',()=>{
  assert.equal(uitmSlug('https://expert.uitm.edu.my/expert/shimateo'),'shimateo');
  assert.equal(uitmSlug('https://evil.example/expert/shimateo'),'');
- assert.equal(uitmSlug('http://expert.uitm.edu.my/expert/a'),'');
+ assert.equal(uitmSlug('http://www.expert.uitm.edu.my/expert/a'),'a');assert.equal(uitmSlug('https://expert.uitm.edu.my.evil.com/expert/a'),'');
 });
