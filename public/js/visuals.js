@@ -38,7 +38,7 @@ const paths={
  activity:'<path d="M3 12h4l3-8 4 16 3-8h4"/>'
 };
 export function icon(name,cls=''){return '<svg class="line-icon '+cls+'" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]||paths.spark)+'</svg>'}
-export const adminIcons={dashboard:'layout',members:'users',activities:'calendar',participants:'list',committee:'network',advisors:'graduation',notices:'list',communication:'mail',subscribers:'users','email-logs':'mail',settings:'settings',audit:'shield'};
+export const adminIcons={dashboard:'layout',members:'users',recruitment:'layout',activities:'calendar',participants:'list',committee:'network',advisors:'graduation',notices:'list',communication:'mail',subscribers:'users','email-logs':'mail',settings:'settings',audit:'shield'};
 export function aiVisual(){
  const rings=[{r:124,ry:40,angle:-33},{r:124,ry:40,angle:33},{r:124,ry:40,angle:90}];
  const orbit=rings.map(({r,ry,angle},i)=>'<g transform="rotate('+angle+' 220 204)"><ellipse cx="220" cy="204" rx="'+r+'" ry="'+ry+'" fill="none" stroke="#7bc8ff" stroke-opacity=".45" stroke-width="1.2"/><circle class="orb-dot orb-dot-'+i+'" cx="'+(220+r)+'" cy="204" r="4.5" fill="#d4f8ff"/></g>').join('');
