@@ -728,3 +728,12 @@ body dialog.academic-dialog .cm-detail{display:grid;gap:14px;padding:0 0 18px}
 .cm-chip small{display:block;font-size:.66rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#4a6694}
 .cm-chip strong{font-size:.9rem;color:var(--clay-ink);overflow-wrap:anywhere}
 @media(max-width:560px){.cm-chips{grid-template-columns:1fr}.cm-photo{width:88px;height:88px}}
+
+/* V17.27 — one consistent header: 761-900px shows full nav (no hamburger); <=760px hamburger opens all 6; Join AISA always solid blue */
+@media(max-width:900px) and (min-width:761px){
+body.public .site-header .nav-toggle,body .site-header .nav-toggle.icon-action{display:none!important}
+.public .site-header{flex-wrap:wrap}
+.public .site-header nav{display:flex!important;width:100%;flex-direction:row;flex-wrap:wrap;gap:4px;padding-top:8px}
+}
+.public .site-header nav a.nav-cta,.public .site-header nav a.nav-cta[aria-current],.public .site-header nav a.nav-cta:hover{background:linear-gradient(180deg,#5b9bf5,#2f67d8 55%,#2150b8)!important;color:#fff!important;border:1px solid #1f4cb0;outline:0!important;box-shadow:10px 14px 22px -6px rgb(20 60 160/.6),-4px -4px 10px #ffffffaa,inset -5px -7px 12px rgb(10 40 130/.5),inset 5px 6px 12px rgb(190 220 255/.7)}
+.public .site-header nav a.nav-cta svg{color:#fff}
