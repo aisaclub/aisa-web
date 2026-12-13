@@ -19,11 +19,11 @@ export async function cachedPublic(request,env,waitUntil){
 export async function onRequest({request,env,waitUntil}){
  const action=new URL(request.url).searchParams.get('action')||'public',method=request.method;
  if(!['GET','POST','PATCH','DELETE'].includes(method))return json({error:'Method not allowed.'},405);
- if(action!=='media-upload'&&method!=='GET'&&Number(request.headers.get('Content-Length')||0)>32000)return json({error:'Request too large.'},413);
+ if(!['media-upload','register'].includes(action)&&method!=='GET'&&Number(request.headers.get('Content-Length')||0)>32000)return json({error:'Request too large.'},413);
  if(method!=='GET'&&!sameOrigin(request))return json({error:'Forbidden.'},403);
  try{
   if(action==='health'&&method==='GET')return json({service:'AISA',release:'16.8-preview-direct',directEnabled:directEnabled(env),configuration:configStatus(env),sheetsConfigured:sheetsConfigured(env),adminConfigured:configured(env),mediaProvider:'Google Drive',mailProvider:'Official AISA Gmail API',backend:'Direct Google APIs'});
-  if(action==='media'||action==='media-upload'||action==='media-status')return await media(request,env,action);
+  if(['media','media-upload','media-status','member-photo','committee-photo'].includes(action))return await media(request,env,action);
   if(action==='session'){
    if(method==='GET')return json({authenticated:await authenticated(request,env),configured:configured(env)&&sheetsConfigured(env)});
    if(method==='DELETE')return json({authenticated:false},200,{'Set-Cookie':'aisa_session=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0'});

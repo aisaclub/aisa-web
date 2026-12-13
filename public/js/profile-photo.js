@@ -1,0 +1,6 @@
+export async function prepareProfilePhoto(file){
+ if(!file||!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size<12||file.size>5242880)throw Error('Choose JPG, PNG or WebP up to 5 MB.');
+ let bitmap;try{bitmap=await createImageBitmap(file)}catch{throw Error('This image cannot be opened. Choose another photo.')}
+ try{if(bitmap.width<120||bitmap.height<120||bitmap.width*bitmap.height>40000000)throw Error('Choose a clear photo at least 120 × 120 pixels, up to 40 megapixels.');
+ const canvas=document.createElement('canvas'),scale=Math.min(1,768/Math.max(bitmap.width,bitmap.height));canvas.width=Math.round(bitmap.width*scale);canvas.height=Math.round(bitmap.height*scale);const ctx=canvas.getContext('2d');if(!ctx)throw Error('Image processing unavailable.');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);let data=canvas.toDataURL('image/jpeg',.86);if(data.length>1398100)data=canvas.toDataURL('image/jpeg',.65);if(data.length>1398100||!data.startsWith('data:image/jpeg;base64,'))throw Error('Choose a smaller photo.');return {contentType:'image/jpeg',base64:data.split(',')[1]};}finally{bitmap.close()}
+}

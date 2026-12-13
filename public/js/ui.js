@@ -10,7 +10,7 @@ export const all=s=>Array.from(document.querySelectorAll(s));
 export const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const list=v=>Array.isArray(v)?v:[];
 export const truth=v=>v===true||String(v).toLowerCase()==='true';
-export const safe=v=>typeof v==='string'&&(/^https:\/\/[^\s]+$/i.test(v)||/^\/api\/club\?action=media&key=[a-f0-9-]{36}\.(png|jpg|webp)$/.test(v))?v:'';
+export const safe=v=>typeof v==='string'&&(/^https:\/\/[^\s]+$/i.test(v)||/^\/api\/club\?action=media&key=[a-f0-9-]{36}\.(png|jpg|webp)$/.test(v)||/^\/api\/club\?action=(?:member-photo|committee-photo)&id=[A-Za-z0-9-]{1,40}$/.test(v))?v:'';
 export const date=v=>{if(!v)return '—';const s=String(v);const d=new Date(/^\d{4}-\d{2}-\d{2}$/.test(s)?s+'T12:00:00+08:00':s);return isNaN(d.getTime())?s:new Intl.DateTimeFormat('en-MY',{dateStyle:'medium',timeZone:'Asia/Kuala_Lumpur'}).format(d)};
 export const options=(data,type)=>list(data.referenceData).filter(r=>r.type===type&&String(r.value??'').trim()).sort((a,b)=>Number(a.display_order||0)-Number(b.display_order||0)).filter((r,i,a)=>a.findIndex(x=>x.value===r.value)===i);
 export const selectOptions=(opts,v='')=>'<option value="">Select an option</option>'+opts.map(r=>'<option value="'+esc(r.value)+'" '+(String(v)===String(r.value)?'selected':'')+'>'+esc(r.label||r.value)+'</option>').join('');

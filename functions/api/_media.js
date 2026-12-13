@@ -6,6 +6,12 @@ export function mediaURL(v){return typeof v==='string'&&v.startsWith('/api/club?
 function encode(bytes){let binary='';for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(binary)}
 export async function media(request,env,action){
  if(!sheetsConfigured(env))return json({error:'Google media connection is not configured.'},503);
+ if(['member-photo','committee-photo'].includes(action)){
+  if(request.method!=='GET')return json({error:'Method not allowed.'},405);
+  if(action==='member-photo'&&!await authenticated(request,env))return json({error:'Committee authentication required.'},401);
+  const id=new URL(request.url).searchParams.get('id')||'';if(!/^[A-Za-z0-9-]{1,40}$/.test(id))return json({error:'Invalid record.'},400);
+  const r=await call(request,env,action,'GET',{id});if(!r.ok)return r;const d=await r.json();if(d.contentType!=='image/jpeg'||typeof d.base64!=='string'||d.base64.length>1398104)return json({error:'Invalid image.'},502);return new Response(Uint8Array.from(atob(d.base64),x=>x.charCodeAt(0)),{headers:{'Content-Type':'image/jpeg','Cache-Control':'private,no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'"}});
+ }
  if(action==='media'&&request.method==='GET'){
   const key=new URL(request.url).searchParams.get('key')||'';if(!keyPattern.test(key))return json({error:'Invalid media key.'},400);
   const cache=caches.default,cacheKey=new Request(new URL('/api/club?action=media&key='+key+'&version=15',request.url).toString());

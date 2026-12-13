@@ -8,6 +8,7 @@ export function validateStep(step,d,refs){
   if(!/^\d{10}$/.test(d.studentId||''))return ['studentId','Enter your 10-digit student ID.'];
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>254||email.endsWith('@student.uitm.edu.my')&&email!==d.studentId+'@student.uitm.edu.my')return ['email','Enter a valid email. Your UiTM student email must match your student ID.'];
   if(!/^\+60(?:11\d{8}|15\d{7,8}|1[02346789]\d{7})$/.test(normalizePhone(d.phoneNumber)))return ['phoneNumber','Enter a valid Malaysian mobile number.'];
+  if(!validPhotoPayload(d.profilePhoto))return ['profilePhoto','Upload a valid profile picture.'];
  }
  if(step===1){
   if(!refs.programme.includes(d.program))return ['program','Select your academic programme.'];
@@ -18,9 +19,10 @@ export function validateStep(step,d,refs){
  if(step===2&&!d.consent)return ['consent','Please agree to the membership privacy notice.'];
  return null;
 }
-export function registrationPayload(d){return {fullName:normalizeName(d.fullName),studentId:d.studentId,email:String(d.email||'').trim().toLowerCase(),phoneNumber:normalizePhone(d.phoneNumber),program:d.program==='Other'?String(d.other||'').trim().toUpperCase():d.program,semester:d.semester,aiInterest:d.aiInterest,consent:d.consent===true}}
+export function registrationPayload(d){return {fullName:normalizeName(d.fullName),studentId:d.studentId,email:String(d.email||'').trim().toLowerCase(),phoneNumber:normalizePhone(d.phoneNumber),program:d.program==='Other'?String(d.other||'').trim().toUpperCase():d.program,semester:d.semester,aiInterest:d.aiInterest,consent:d.consent===true,profilePhoto:d.profilePhoto,publicPhotoConsent:d.publicPhotoConsent===true}}
 
 /* Live input constraints; keep final validation strict for direct submissions. */
 export const nameInput=v=>String(v??'').normalize('NFC').toUpperCase().replace(/[^\p{L}\p{M} ]/gu,'').replace(/ {2,}/g,' ').trimStart().slice(0,150);
 export const studentIdInput=v=>String(v??'').replace(/[^0-9]/g,'').slice(0,10);
-export const phoneInput=v=>{const raw=String(v??'').trimStart(),digits=raw.replace(/[^0-9]/g,'');const international=raw.startsWith('+');return (international?'+':'')+digits.slice(0,international||digits.startsWith('60')?12:11)};
+export function phoneInput(v){let d=String(v??'').replace(/[^0-9]/g,'');if(d.startsWith('60'))d='0'+d.slice(2);d=d.slice(0,d.startsWith('011')||d.startsWith('015')?11:10);return d.length>3?d.slice(0,3)+'-'+d.slice(3):d}
+export const validPhotoPayload=p=>!!p&&p.contentType==='image/jpeg'&&typeof p.base64==='string'&&p.base64.length>=16&&p.base64.length<=1398104&&/^[A-Za-z0-9+/]+={0,2}$/.test(p.base64);
