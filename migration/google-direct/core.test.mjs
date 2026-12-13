@@ -37,6 +37,13 @@ await p('committee-transition','POST',{...transition,operation:'activate',draftI
 assert.equal((await p('membership','POST',{token})).renewalRequired,false);assert.equal(store.Committee[0].status,'Inactive');assert.equal((await p('public','GET')).committee[0].id,second);assert.equal(store.Committee_Sessions[0].status,'Completed');
 assert.equal(store.Committee.length,2);
 const preview=await p('mail-preview','POST',{audience:'members'});assert.equal((await p('send-mail','POST',{audience:'members',recipientIds:[preview.recipients[0].id],subject:'QA',body:'Hello',confirm:true})).sent,1);
+{const base={audience:'members',recipientIds:[preview.recipients[0].id],subject:'Mesyuarat AJK',body:'Sila hadir.',confirm:true};
+ await assert.rejects(()=>p('send-mail','POST',{...base,details:{link:'http://evil.example/x'}}),{status:400});
+ await assert.rejects(()=>p('send-mail','POST',{...base,details:{date:'2026-02-31'}}),{status:400});
+ await assert.rejects(()=>p('send-mail','POST',{...base,details:{start:'20:00',end:'19:00'}}),{status:400});
+ const r=await p('send-mail','POST',{...base,details:{date:'2026-12-20',start:'20:00',end:'22:00',venue:'Bilik Seminar',link:'https://meet.google.com/abc-defg-hij',rsvp:'https://forms.gle/x'}});assert.equal(r.sent,1);
+ const m=sent.at(-1);assert.ok(m.text.includes('Date: Sunday, 20 December 2026')&&m.text.includes('Time: 8:00 PM – 10:00 PM')&&m.text.includes('Venue: Bilik Seminar')&&m.text.includes('Meeting link: https://meet.google.com/abc-defg-hij'));
+ assert.ok(m.html.includes('Join Google Meet')&&m.html.includes('Sunday, 20 December 2026')&&m.html.includes('VENUE'));}
 await p('notice-request','POST',{email:'sub@example.com',operation:'subscribe',consent:true});const t=sent.at(-1).text.match(/#notice-confirm\/([a-f0-9]{64})/)[1];await p('notice-confirm','POST',{token:t});assert.equal(store.Subscribers[0].is_active,true);await assert.rejects(()=>p('notice-confirm','POST',{token:t}),{status:400});
 await assert.rejects(()=>p('committee','PATCH',{id:appointment,role:'Secretary'}),{status:409});
 await assert.rejects(()=>p('settings','PATCH',{academicSession:'2026/2027',confirmSession:true}),{status:409});

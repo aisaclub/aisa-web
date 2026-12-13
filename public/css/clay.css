@@ -603,3 +603,8 @@ body dialog.academic-dialog .dialog-top::after{display:none}
 .locked-field{background:#e6eefb!important;color:#4a6694!important;cursor:not-allowed}
 #profile-card .row.between{align-items:center}
 @media(max-width:640px){.profile-summary{grid-template-columns:1fr}}
+
+/* V17.14 Compose email: meeting/event details */
+.event-fields legend{font-weight:800;color:#10244a;padding:0 8px}
+.event-fields legend small{font-weight:600;color:#4a6694}
+.event-fields .form-grid{margin-top:6px}
