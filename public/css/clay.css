@@ -671,7 +671,7 @@ body dialog .notice-labels{margin:0}
 body dialog .notice-facts{grid-template-columns:repeat(3,minmax(0,1fr));margin:0}
 @media(max-width:640px){body dialog:has(.notice-detail) .dialog-top{padding:16px 18px 0!important}body dialog:has(.notice-detail) h2{padding:4px 18px 0!important}body dialog:has(.notice-detail) #dialog-body{padding:0 18px 8px!important}body dialog .notice-facts{grid-template-columns:1fr}}
 /* V17.21 no duplicate Join button: page CTA section replaces the header one */
-@media(min-width:861px){body:has(.recruitment-cta) #main-nav .nav-cta{display:none}}
+/* header keeps all 6 nav buttons on every page */
 
 /* V17.22 membership card */
 .public .member-card{position:relative;overflow:hidden;max-width:520px;aspect-ratio:1.586/1;min-height:250px;margin:0 0 20px;padding:22px 24px 16px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;border-radius:30px;border:1px solid #1f46a6;background:radial-gradient(130% 120% at 0% 0%,#7fb0ff 0%,#3f78e0 45%,#1f4cb4 100%);box-shadow:var(--puff-blue),0 22px 40px -20px #1b3f9a99}
