@@ -705,3 +705,9 @@ body dialog .notice-facts{grid-template-columns:repeat(3,minmax(0,1fr));margin:0
 .mc-photo{width:124px;height:160px;border-radius:26px}
 .mc-info h2{font-size:clamp(1.2rem,2.6vw,1.7rem)}
 @media(max-width:480px){.mc-photo{width:84px;height:108px}}
+/* V17.25 show the uploaded photo whole, not cropped */
+.mc-photo{width:auto;height:auto;max-width:160px;display:flex;align-items:center;justify-content:center;background:#fff}
+.mc-photo img{position:static;display:block;width:auto;height:auto;max-width:100%;max-height:200px;object-fit:contain}
+.mc-initial{width:124px;height:160px}
+.profile-photo{object-fit:contain;background:#fff}
+@media(max-width:480px){.mc-photo{max-width:104px}.mc-photo img{max-height:140px}.mc-initial{width:84px;height:108px}}
