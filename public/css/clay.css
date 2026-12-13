@@ -670,3 +670,5 @@ body dialog .notice-metadata>div:last-child{flex:1 1 220px;border-radius:22px}
 body dialog .notice-labels{margin:0}
 body dialog .notice-facts{grid-template-columns:repeat(3,minmax(0,1fr));margin:0}
 @media(max-width:640px){body dialog:has(.notice-detail) .dialog-top{padding:16px 18px 0!important}body dialog:has(.notice-detail) h2{padding:4px 18px 0!important}body dialog:has(.notice-detail) #dialog-body{padding:0 18px 8px!important}body dialog .notice-facts{grid-template-columns:1fr}}
+/* V17.21 no duplicate Join button: page CTA section replaces the header one */
+@media(min-width:861px){body:has(.recruitment-cta) #main-nav .nav-cta{display:none}}
