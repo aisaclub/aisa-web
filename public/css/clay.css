@@ -700,3 +700,8 @@ body dialog .notice-facts{grid-template-columns:repeat(3,minmax(0,1fr));margin:0
 /* V17.23 card logo */
 .public .mc-logo{width:52px;height:52px;padding:0;border-radius:50%;object-fit:cover;background:#fff;border:3px solid #fff;box-shadow:0 6px 14px -4px #0e2b7aaa}
 .mc-brand strong{font-size:1rem;letter-spacing:.08em}
+/* V17.24 card fills the column, larger photo */
+.public .member-card{max-width:none;width:100%;aspect-ratio:auto;min-height:290px;gap:18px}
+.mc-photo{width:124px;height:160px;border-radius:26px}
+.mc-info h2{font-size:clamp(1.2rem,2.6vw,1.7rem)}
+@media(max-width:480px){.mc-photo{width:84px;height:108px}}
