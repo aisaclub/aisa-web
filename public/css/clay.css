@@ -781,3 +781,20 @@ body.public .site-header .nav-toggle,body .site-header .nav-toggle.icon-action{d
 /* V17.30 — upload thumbnails: small round remove button (beats global button styles) */
 .up-thumbs div>button{position:absolute!important;top:6px!important;right:6px!important;width:28px!important;height:28px!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border-radius:50%!important;border:2px solid #fff!important;background:#173c8e!important;color:#fff!important;font-size:17px!important;line-height:1!important;box-shadow:0 4px 8px -2px #0c2a6a99!important;display:grid;place-items:center}
 .up-thumbs div>button:active{transform:scale(.92)}
+
+/* V17.31 — activity media: framed clay stage, round zoom/nav buttons, thumbnail strip */
+.public .activity-media{padding:clamp(16px,3vw,24px);gap:14px}
+.public .activity-media>h2{margin:0 0 4px}
+.public .activity-media .gallery-main{position:relative;display:grid;place-items:center;min-height:220px;padding:14px;overflow:hidden;border-radius:30px;background:linear-gradient(160deg,#eaf2ff,#cfe1ff);border:2px solid #fff;border-bottom:8px solid #b4c9ee;box-shadow:inset 0 4px 14px #a9c3ef,0 16px 26px -18px #2f67d8aa}
+.public .activity-media .gallery-main img{display:block;width:auto;max-width:100%;max-height:min(68vh,460px);object-fit:contain;border-radius:20px;box-shadow:0 18px 28px -16px #173c8ebb}
+.public .activity-media .gallery-zoom{position:absolute;top:12px;right:12px;left:auto;transform:none;display:grid;place-items:center;width:44px;height:44px;min-width:0;min-height:0;padding:0;border-radius:50%;background:#ffffffe6;color:#2559c7;border:2px solid #fff;border-bottom:4px solid #b4c9ee;box-shadow:0 8px 14px -8px #2f67d8aa;z-index:2}
+.public .activity-media .gallery-zoom svg{width:20px;height:20px}
+.public .activity-media .gallery-navigation{display:flex;align-items:center;justify-content:center;gap:14px;margin:4px 0}
+.public .activity-media .gallery-navigation button{display:grid;place-items:center;width:48px;height:48px;min-width:0;min-height:0;padding:0;border-radius:50%;font-size:1.2rem;font-weight:800;color:#fff;background:linear-gradient(180deg,#6aa1f5,#2f67d8);border:2px solid #7aa9f2;border-bottom:5px solid #1f4cb4;box-shadow:0 8px 12px -8px #1f4cb4}
+.public .activity-media .gallery-navigation button:active{transform:translateY(2px);border-bottom-width:3px}
+.public .activity-media #image-count{min-width:76px;padding:8px 16px;text-align:center;font-weight:800;color:#2559c7;border-radius:999px;background:#eef4ff;border:2px solid #fff;border-bottom:4px solid #cfdef7}
+.public .activity-media .event-thumbs{display:flex;gap:10px;overflow-x:auto;padding:6px 4px 12px;scroll-snap-type:x proximity}
+.public .activity-media .event-thumbs button{flex:none;scroll-snap-align:start;width:76px;height:76px;padding:0;border-radius:18px;overflow:hidden;border:3px solid #fff;box-shadow:0 8px 12px -8px #2f67d8aa;opacity:.72;transition:transform .15s,opacity .15s}
+.public .activity-media .event-thumbs button[aria-pressed=true]{opacity:1;transform:translateY(-3px);border-color:#2f67d8;box-shadow:0 0 0 3px #bcd3fb,0 12px 16px -8px #2f67d8}
+.public .activity-media .event-thumbs img{width:100%;height:100%;object-fit:cover;border-radius:0}
+@media(max-width:560px){.public .activity-media .gallery-main{padding:10px;border-radius:24px;min-height:180px}.public .activity-media .event-thumbs button{width:64px;height:64px;border-radius:15px}}
