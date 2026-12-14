@@ -812,3 +812,6 @@ body.public .site-header .nav-toggle,body .site-header .nav-toggle.icon-action{d
 .att-list{display:grid;gap:8px;max-height:44vh;overflow:auto}
 .att-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 12px;border-radius:18px;background:#f3f8ff;border:2px solid #fff;border-bottom:4px solid #cfdef7}.att-row.on{background:#e9fbf2;border-bottom-color:#b7e6cd}
 .att-row small{display:block;color:#4a6694}
+.att-pick{display:grid;gap:10px;max-height:60vh;overflow:auto}
+.att-pick-row{display:grid;gap:2px;text-align:left;justify-items:start;padding:12px 16px;border-radius:20px}
+.att-pick-row small{color:#4a6694;font-weight:600}
