@@ -1,0 +1,7 @@
+# Activity media and community photo submissions
+
+Implemented on the Blue Clay branch without CSS changes. Activity records and IDs are preserved. Existing Activity_Gallery rows remain ordinary gallery images. New resource and moderation metadata is stored in the existing caption field; upload configuration uses a private Settings key per event. No additional sheets or header changes are needed.
+
+Admin: Activities → Manage media. Enable uploads, set an expiry date, copy or regenerate the event link. Review or unpublish community photos, choose a cover, add up to five posters, five slides (PDF/PPTX), five PDF documents and five HTTPS links. The ordinary activity editor retains a single cover and gallery upload; published photos are capped at 30 including approved community photos. Public upload accepts ten images per selection, five MiB each, rate-limited with a 300-image lifetime event cap and exact byte digest duplicate detection. Anonymous uploads are not public until approved. Protected archive media bypasses edge cache. Rejected and removed assets remain in private Drive storage; deletion/retention management is not automated. Browser PDF preview depends on native support; PPTX downloads. The event link uses a secret in the URL fragment, and is checked on every upload.
+
+Not included: QR generation, bulk ZIP download, image compression, or server-side antivirus scanning. Use only files authorised for public distribution. Run npm run test:all and isolated browser QA before production deployment.

@@ -6,7 +6,7 @@
   "scripts": {
     "build": "node scripts/build-static.mjs",
     "dev": "npm run build && npx wrangler pages dev dist",
-    "test": "node --test tests/uitm-photo.test.mjs && npm run test:direct && npm run test:vanilla && npm run test:registration && npm run test:hci && npm run test:icons && npm run test:autosave && npm run test:notices && npm run test:advisors && npm run test:activities-design && npm run test:committee-picker && npm run test:recruitment",
+    "test": "node --test tests/activity-media.test.mjs && node --test tests/uitm-photo.test.mjs && npm run test:direct && npm run test:vanilla && npm run test:registration && npm run test:hci && npm run test:icons && npm run test:autosave && npm run test:notices && npm run test:advisors && npm run test:activities-design && npm run test:committee-picker && npm run test:recruitment",
     "test:direct": "node migration/google-direct/core.test.mjs && node migration/google-direct/client.test.mjs",
     "test:vanilla": "node --test tests/vanilla-sync.test.mjs",
     "test:all": "npm test && npm run build",
