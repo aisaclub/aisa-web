@@ -15,11 +15,13 @@ export function validateStep(step,d,refs){
   if(d.program==='Other'&&!/^[A-Z]{2,4}[0-9]{3}(?:\s+[-–]?\s*.+)?$/.test(String(d.other||'').trim().toUpperCase()))return ['other','Enter a valid programme code and name.'];
   if(!refs.semester.includes(d.semester))return ['semester','Select your current semester.'];
   if(!refs.ai_interest.includes(d.aiInterest))return ['aiInterest','Select your area of interest.'];
+  if(String(d.expectation||'').trim().length<10)return ['expectation','Tell us what you expect from AISA (at least 10 characters).'];
+  if(String(d.contribution||'').trim().length<10)return ['contribution','Tell us what you can contribute (at least 10 characters).'];
  }
  if(step===2&&!d.consent)return ['consent','Please agree to the membership privacy notice.'];
  return null;
 }
-export function registrationPayload(d){return {fullName:normalizeName(d.fullName),studentId:d.studentId,email:String(d.email||'').trim().toLowerCase(),phoneNumber:normalizePhone(d.phoneNumber),program:d.program==='Other'?String(d.other||'').trim().toUpperCase():d.program,semester:d.semester,aiInterest:d.aiInterest,consent:d.consent===true,profilePhoto:d.profilePhoto,publicPhotoConsent:d.publicPhotoConsent===true}}
+export function registrationPayload(d){return {fullName:normalizeName(d.fullName),studentId:d.studentId,email:String(d.email||'').trim().toLowerCase(),phoneNumber:normalizePhone(d.phoneNumber),program:d.program==='Other'?String(d.other||'').trim().toUpperCase():d.program,semester:d.semester,aiInterest:d.aiInterest,expectation:String(d.expectation||'').trim(),contribution:String(d.contribution||'').trim(),consent:d.consent===true,profilePhoto:d.profilePhoto,publicPhotoConsent:d.publicPhotoConsent===true}}
 
 /* Live input constraints; keep final validation strict for direct submissions. */
 export const nameInput=v=>String(v??'').normalize('NFC').toUpperCase().replace(/[^\p{L}\p{M} ]/gu,'').replace(/ {2,}/g,' ').trimStart().slice(0,150);
