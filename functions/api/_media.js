@@ -1,7 +1,7 @@
 import {authenticated,json} from './_auth.js';
 import {call,sheetsConfigured} from './_sheets.js';
 
-const keyPattern=/^[a-f0-9-]{36}\.(png|jpg|webp)$/;
+const keyPattern=/^(?:[a-f0-9-]{36}|[a-z0-9]+(?:-[a-z0-9]+)*-[a-f0-9]{8})\.(png|jpg|webp)$/;
 export function mediaURL(v){return typeof v==='string'&&v.startsWith('/api/club?action=media&key=')&&keyPattern.test(v.slice('/api/club?action=media&key='.length))}
 function encode(bytes){let binary='';for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(binary)}
 export async function media(request,env,action){
@@ -37,5 +37,6 @@ export async function media(request,env,action){
  const reader=request.body.getReader(),chunks=[];let size=0;
  while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>max){await reader.cancel();return json({error:'Image exceeds 5 MB.'},413)}chunks.push(value)}
  const bytes=new Uint8Array(size);let at=0;for(const chunk of chunks){bytes.set(chunk,at);at+=chunk.length}
- return call(request,env,'media-upload','POST',{contentType:type,base64:encode(bytes)});
+ const label=String(request.headers.get('X-Media-Label')||'').slice(0,120);
+ return call(request,env,'media-upload','POST',{contentType:type,base64:encode(bytes),label});
 }

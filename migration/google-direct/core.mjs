@@ -118,7 +118,7 @@ const validEmail=(v)=>v.length<=254&&/^[A-Z0-9.!#$%&'*+/=?^_\x60{|}~-]+@[A-Z0-9]
 const validStudentEmail=(email,id)=>validEmail(email)&&(!email.endsWith('@student.uitm.edu.my')||email===id+'@student.uitm.edu.my');
 
 const emailOK=s=>typeof s==='string'&&validEmail(s);
-const urlOK=s=>!s||typeof s==='string'&&(/^https:\/\/[^\s]+$/i.test(s)||/^\/api\/club\?action=media&key=[a-f0-9-]{36}\.(png|jpg|webp)$/.test(s));
+const urlOK=s=>!s||typeof s==='string'&&(/^https:\/\/[^\s]+$/i.test(s)||/^\/api\/club\?action=media&key=(?:[a-f0-9-]{36}|[a-z0-9]+(?:-[a-z0-9]+)*-[a-f0-9]{8})\.(png|jpg|webp)$/.test(s));
 function fail(status,msg){const e=new Error(msg);e.status=status;throw e}
 function equal(a,b){if(typeof a!=='string'||typeof b!=='string'||a.length!==b.length)return false;let diff=0;for(let i=0;i<a.length;i++)diff|=a.charCodeAt(i)^b.charCodeAt(i);return diff===0}
 function isIncompleteMember(r){
