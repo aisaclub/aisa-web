@@ -778,3 +778,6 @@ body.public .site-header .nav-toggle,body .site-header .nav-toggle.icon-action{d
 .up-done h2{margin:6px 0 0;font-size:1.8rem;color:var(--clay-ink)}.up-done p{margin:0;color:#3d5b8a;line-height:1.5}
 .up-actions{display:grid;gap:12px;width:100%;margin-top:10px}
 .up-ghost{display:grid;place-items:center;min-height:50px;border-radius:999px;font-weight:800;color:#2559c7;background:#eef4ff;border:2px solid #fff;border-bottom:5px solid #c3d6f2;text-decoration:none}
+/* V17.30 — upload thumbnails: small round remove button (beats global button styles) */
+.up-thumbs div>button{position:absolute!important;top:6px!important;right:6px!important;width:28px!important;height:28px!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border-radius:50%!important;border:2px solid #fff!important;background:#173c8e!important;color:#fff!important;font-size:17px!important;line-height:1!important;box-shadow:0 4px 8px -2px #0c2a6a99!important;display:grid;place-items:center}
+.up-thumbs div>button:active{transform:scale(.92)}
