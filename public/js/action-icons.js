@@ -2,6 +2,7 @@ import {icon} from './visuals.js';
 const paths={
  eyeoff:'<path d="m3 3 18 18M10.5 10.5a2 2 0 0 0 3 3M9 5.4A13 13 0 0 1 12 5c6 0 10 7 10 7a19 19 0 0 1-3.3 3.8M6 6C3.4 8 2 12 2 12s4 7 10 7a11 11 0 0 0 4-.8"/>',
  eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+ image:'<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="9" r="1.7"/><path d="m21 16-5-5-9 9"/>',
  edit:'<path d="m14 5 5 5M4 20l4-1 12-12-5-5L3 14l1 6Z"/>',
  trash:'<path d="M3 6h18M9 6V3h6v3m-10 0 1 15h12l1-15M10 10v7m4-7v7"/>',
  plus:'<path d="M12 5v14M5 12h14"/>',x:'<path d="m6 6 12 12M18 6 6 18"/>',
@@ -37,7 +38,7 @@ export function actionGlyph(label,id=''){
  if(/publish record|upload/.test(s))return 'upload';if(/retry save/.test(s))return 'refresh';if(/copy/.test(s))return 'copy';if(/enlarge/.test(s))return 'expand';
  if(/manage (membership|status)|membership status/.test(s))return 'shield';if(/edit member profile/.test(s))return 'edit';if(/renew membership/.test(s))return 'refresh';if(/send|submit/.test(s))return 'send';if(/email/.test(s)&&!/confirm|subscribe/.test(s))return 'mail';
  if(/activate/.test(s))return 'usercheck';if(/confirm|update status/.test(s))return 'check';
- if(/edit|manage/.test(s))return 'edit';if(/preview|view|read|details/.test(s))return 'eye';
+ if(/manage media|activity media/.test(s))return 'image';if(/attendance/.test(s))return 'usercheck'; if(/edit|manage/.test(s))return 'edit';if(/preview|view|read|details/.test(s))return 'eye';
  if(/save/.test(s))return 'save';if(/join aisa|^register$|register for activity|add member/.test(s))return 'userplus';
  if(/assign committee/.test(s))return 'userplus';if(/add/.test(s))return 'plus';if(/membership/.test(s))return 'usercheck';
  if(/activities|registrations/.test(s))return 'calendar';if(/people/.test(s))return 'users';

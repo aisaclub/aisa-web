@@ -815,3 +815,17 @@ body.public .site-header .nav-toggle,body .site-header .nav-toggle.icon-action{d
 .att-pick{display:grid;gap:10px;max-height:60vh;overflow:auto}
 .att-pick-row{display:grid;gap:2px;text-align:left;justify-items:start;padding:12px 16px;border-radius:20px}
 .att-pick-row small{color:#4a6694;font-weight:600}
+
+/* V17.33 — confirmation dialog (public + admin): padded clay card, round icon, stacked full-width buttons */
+dialog.aisa-confirm,.admin dialog.aisa-confirm,.public dialog.aisa-confirm{width:min(420px,calc(100% - 32px));max-width:none;padding:26px 24px 24px;margin:auto;border:2px solid #fff;border-bottom:8px solid #b4c9ee;border-radius:30px;color:var(--clay-ink);background:linear-gradient(160deg,#fff,#eef5ff 70%,#dbe8fb);box-shadow:0 28px 50px -18px #173c8eaa,inset 0 2px 0 #fff;text-align:center}
+.aisa-confirm::backdrop{background:#14305a8c;backdrop-filter:blur(3px)}
+.aisa-confirm .confirm-symbol{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 14px;border-radius:50%;color:#fff;background:linear-gradient(180deg,#6aa1f5,#2559c7);box-shadow:0 10px 16px -8px #1f4cb4,inset -3px -4px 8px #12378366,inset 3px 3px 8px #a1c6ff77}
+.aisa-confirm .confirm-symbol.critical{background:linear-gradient(180deg,#f27a7a,#c93a3a);box-shadow:0 10px 16px -8px #a82a2a,inset -3px -4px 8px #7a1a1a66,inset 3px 3px 8px #ffc1c177}
+.aisa-confirm .confirm-symbol svg{width:30px;height:30px;position:static}
+.aisa-confirm h2{margin:0 0 8px;font-size:1.4rem;line-height:1.2;color:var(--clay-ink)}
+.aisa-confirm p{margin:0 0 20px;color:#3d5b8a;line-height:1.55}
+.aisa-confirm .confirm-actions{display:grid;gap:12px;grid-template-columns:1fr;margin:0}
+.aisa-confirm .confirm-actions button{width:100%;min-height:52px;margin:0;justify-content:center}
+.aisa-confirm .confirm-actions .confirm-danger{color:#fff;background:linear-gradient(180deg,#f27a7a,#c93a3a);border:2px solid #f59a9a;border-bottom:6px solid #962323;box-shadow:0 10px 16px -10px #962323}
+.aisa-confirm .confirm-actions [data-yes]:not(.confirm-danger){color:#fff;background:linear-gradient(180deg,#6aa1f5,#2f67d8);border:2px solid #7aa9f2;border-bottom:6px solid #1f4cb4}
+@media(min-width:480px){.aisa-confirm .confirm-actions{grid-template-columns:1fr 1fr}}
