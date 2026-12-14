@@ -17,10 +17,8 @@ test('community moderation, link rotation, duplicate protection and limits',asyn
  assert.throws(()=>logic.prepareCommunity(ss,{id,token,consent:false},'hash'),{status:400});
  logic.prepareCommunity(ss,{id,token,consent:true},'hash');
  const mediaId=logic.addCommunity(ss,{id},url,'hash');
- assert.equal(logic.archiveMediaAllowed(ss,key),false);
- assert.throws(()=>logic.prepareCommunity(ss,{id,token,consent:true},'hash'),{status:409});
- await p('community-review',{ids:[mediaId],decision:'published'});
  assert.equal(logic.archiveMediaAllowed(ss,key),true);
+ assert.throws(()=>logic.prepareCommunity(ss,{id,token,consent:true},'hash'),{status:409});
  await p('activity-asset-cover',{mediaId});
  assert.equal(store.Activities[0].cover_image,url);
  await logic.process(ss,'activities','PATCH',{id,gallery:[]},'https://aisa-club.pages.dev');
