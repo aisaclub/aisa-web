@@ -1,0 +1,28 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {TABLES,createCore} from '../migration/google-direct/core.mjs';
+test('QR attendance: valid, forged, duplicate, unregistered and manual toggle',async()=>{
+ const store=Object.fromEntries(Object.keys(TABLES).map(k=>[k,[]]));
+ store.Members=[{id:'MEM000001',full_name:'Ammar',program:'CS',status:'Active',membership_id:'MEM000001'},{id:'MEM000002',full_name:'Other',program:'CS',status:'Active',membership_id:'MEM000002'}];
+ store.Membership_Access=[{member_id:'MEM000001',token_hash:'secret-one'},{member_id:'MEM000002',token_hash:'secret-two'}];
+ store.Activities=[{id:'ACT000001',title:'Event',event_date:'2027-01-01'}];
+ store.Event_Registrations=[{id:'REG000001',activity_id:'ACT000001',member_id:'MEM000001',status:'Registered'}];
+ const ss={rows:t=>store[t].map(r=>({...r})),save:(t,o)=>{const k=TABLES[t][0],i=store[t].findIndex(r=>r[k]===o[k]);if(i<0)store[t].push({...o});else store[t][i]={...store[t][i],...o}},remove:()=>{},flush:async()=>{}};
+ const logic=createCore({clock:()=>Date.parse('2026-12-14T10:00:00Z')});
+ const p=(a,d)=>logic.process(ss,a,'POST',d,'https://aisa-club.pages.dev');
+ const code=(id,secret)=>'AISA1.'+id+'.'+createHash('sha256').update(secret+'|checkin|'+id).digest('hex').slice(0,12);
+ const ok=await p('attendance-checkin',{activityId:'ACT000001',code:code('MEM000001','secret-one')});
+ assert.equal(ok.already,false);assert.equal(ok.name,'Ammar');
+ assert.ok(store.Event_Registrations[0].attendance_at);
+ assert.equal((await p('attendance-checkin',{activityId:'ACT000001',code:code('MEM000001','secret-one')})).already,true);
+ await assert.rejects(()=>p('attendance-checkin',{activityId:'ACT000001',code:'AISA1.MEM000001.000000000000'}),{status:400});
+ await assert.rejects(()=>p('attendance-checkin',{activityId:'ACT000001',code:'MEM000001'}),{status:400});
+ await assert.rejects(()=>p('attendance-checkin',{activityId:'ACT000001',code:code('MEM000002','secret-two')}),{status:409});
+ await assert.rejects(()=>p('attendance-checkin',{activityId:'ACT999999',code:code('MEM000001','secret-one')}),{status:404});
+ const list=await p('attendance-admin',{activityId:'ACT000001'});
+ assert.equal(list.total,1);assert.equal(list.present,1);
+ const undo=await p('attendance-admin',{activityId:'ACT000001',op:'unmark',registrationId:'REG000001'});
+ assert.equal(undo.present,0);assert.equal(store.Event_Registrations[0].attendance_at,'');
+ assert.equal((await p('attendance-admin',{activityId:'ACT000001',op:'mark',registrationId:'REG000001'})).present,1);
+});

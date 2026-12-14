@@ -1,7 +1,6 @@
 import {api} from './api.js';
 import {dialog,esc} from './ui.js';
-import qrcode from './qrcode-lib.js';
-function drawQr(canvas,text,title){const q=qrcode(0,'M');q.addData(text);q.make();const n=q.getModuleCount(),m=4,k=Math.max(4,Math.floor(640/(n+2*m))),size=(n+2*m)*k,top=title?70:0;canvas.width=size;canvas.height=size+top;const g=canvas.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,canvas.width,canvas.height);g.fillStyle='#16315f';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))g.fillRect((c+m)*k,top+(r+m)*k,k,k);if(title){g.textAlign='center';g.font='bold 26px Segoe UI,Arial,sans-serif';g.fillText(title.length>40?title.slice(0,39)+'…':title,size/2,44)}}
+import {drawQr} from './qr-draw.js';
 const img=['image/jpeg','image/png','image/webp'],pdf='application/pdf',pptx='application/vnd.openxmlformats-officedocument.presentationml.presentation';
 const assetTypes={poster:img,slide:[pdf,pptx],document:[pdf]};
 const safeImage=u=>/^\/api\/club\?action=media&key=archive-[a-f0-9-]{36}\.(png|jpg|webp)$/.test(u);

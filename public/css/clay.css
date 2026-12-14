@@ -798,3 +798,17 @@ body.public .site-header .nav-toggle,body .site-header .nav-toggle.icon-action{d
 .public .activity-media .event-thumbs button[aria-pressed=true]{opacity:1;transform:translateY(-3px);border-color:#2f67d8;box-shadow:0 0 0 3px #bcd3fb,0 12px 16px -8px #2f67d8}
 .public .activity-media .event-thumbs img{width:100%;height:100%;object-fit:cover;border-radius:0}
 @media(max-width:560px){.public .activity-media .gallery-main{padding:10px;border-radius:24px;min-height:180px}.public .activity-media .event-thumbs button{width:64px;height:64px;border-radius:15px}}
+
+/* V17.32 — attendance: member check-in QR + admin scanner */
+.public .mc-qr{display:flex;gap:14px;align-items:center;margin:14px 0 4px;padding:12px;border-radius:22px;background:#ffffffd9;border:2px solid #fff;border-bottom:5px solid #c3d6f2;box-shadow:inset 0 3px 8px #c9daf5}
+.public .mc-qr canvas{flex:none;width:112px;height:112px;border-radius:14px;background:#fff;box-shadow:0 6px 10px -6px #2f67d8aa}
+.public .mc-qr strong{display:block;color:var(--clay-ink)}.public .mc-qr small{display:block;margin-top:3px;color:#4a6694;line-height:1.4}
+.att-head{display:flex;justify-content:space-between;gap:14px;align-items:center}.att-head small{display:block;color:#4a6694}
+.att-count{text-align:right;font-size:1.5rem;color:#2559c7}.att-count b{font-size:2rem}.att-count small{display:block;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase}
+.att-bar{height:14px;border-radius:99px;background:#dbe8fb;box-shadow:inset 0 2px 5px #9ebcec}.att-bar span{display:block;height:100%;border-radius:99px;background:linear-gradient(180deg,#5fd39a,#1f9d63);transition:width .3s}
+.att-video{border-radius:24px;overflow:hidden;border:3px solid #fff;box-shadow:0 14px 24px -14px #173c8ebb;background:#0d1d3d}.att-video video{display:block;width:100%;max-height:48vh;object-fit:cover}
+.att-result{min-height:1.4em;margin:0;padding:0;font-weight:800}.att-result.ok{color:#177a4c}.att-result.warn{color:#a56300}.att-result.bad{color:#b42d2d}
+.att-result.ok,.att-result.warn,.att-result.bad{padding:10px 14px;border-radius:16px;background:#f3f8ff;border:2px solid #fff;border-bottom:4px solid #cfdef7}
+.att-list{display:grid;gap:8px;max-height:44vh;overflow:auto}
+.att-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 12px;border-radius:18px;background:#f3f8ff;border:2px solid #fff;border-bottom:4px solid #cfdef7}.att-row.on{background:#e9fbf2;border-bottom-color:#b7e6cd}
+.att-row small{display:block;color:#4a6694}
