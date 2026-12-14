@@ -56,7 +56,7 @@ function profileFields(profile){
 }
 function profileSummary(profile){
  const row=(l,v)=>'<div><dt>'+l+'</dt><dd>'+esc(v||'—')+'</dd></div>';
- return '<dl class="profile-summary">'+row('Email address',profile.email)+row('Phone / WhatsApp',profile.phone_number)+row('Academic programme / code',profile.program)+row('Current semester',profile.semester)+row('Area of interest',profile.ai_interest)+'</dl>';
+ return '<dl class="profile-summary">'+row('Email address',profile.email)+row('Phone / WhatsApp',profile.phone_number)+row('Academic programme / code',profile.program)+row('Current semester',profile.semester)+row('Area of interest',profile.ai_interest)+row('What I expect from AISA',profile.expectation||'—')+row('What I can contribute',profile.contribution||'—')+'</dl>';
 }
 function profileVerification(){
  const f=form('Verify your email','Confirm the requested email change. This link expires after one hour.','<button>Confirm email change</button><a href="/track.html">Return to membership access</a>');
