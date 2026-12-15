@@ -120,3 +120,42 @@
  .admin .member-directory-records .table-wrap .table-actions{flex-wrap:wrap}
  .admin .member-directory-records .table-wrap tr:last-child{border-bottom:0}
 }
+
+
+/* Compact profile dialog — local layout overrides, no theme changes. */
+body.admin #dialog.member-profile-dialog{width:min(690px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
+body.admin #dialog.member-profile-dialog .dialog-top{padding:12px 24px 0!important;flex:none}
+body.admin #dialog.member-profile-dialog .dialog-top::after{display:none}
+body.admin #dialog.member-profile-dialog #dialog-title{padding:0 24px 4px;font-size:21px;flex:none}
+body.admin #dialog.member-profile-dialog #dialog-body{display:flex;flex:1 1 auto;min-height:0;max-height:none!important;overflow:hidden!important;padding:4px 24px 20px!important;margin-top:0}
+body.admin #dialog.member-profile-dialog .member-full-profile{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:12px;width:100%;min-width:0;min-height:0}
+body.admin #dialog.member-profile-dialog .profile-compact-header{padding:10px 12px;gap:12px;margin:0}
+body.admin #dialog.member-profile-dialog .profile-compact-header .avatar{width:48px;height:48px}
+body.admin #dialog.member-profile-dialog .profile-compact-header h3{font-size:15px;line-height:1.35}
+body.admin #dialog.member-profile-dialog .profile-compact-header .tag{white-space:normal;max-width:100%}
+body.admin #dialog.member-profile-dialog .profile-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:4px;border-radius:18px;background:#e5effb}
+body.admin #dialog.member-profile-dialog .profile-tab{min-height:44px;padding:6px 8px;font-size:13px;font-weight:700;border-radius:14px;white-space:normal;box-shadow:none!important;background:transparent!important;border:1px solid transparent!important;color:inherit!important}
+body.admin #dialog.member-profile-dialog .profile-tab[aria-selected="true"]{background:#fff!important;color:#173c8e!important;border-color:#fff!important;box-shadow:0 3px 8px #173c8e20!important}
+body.admin #dialog.member-profile-dialog .profile-panel-scroll{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:0 2px}
+body.admin #dialog.member-profile-dialog .profile-panel{min-width:0;padding:0 1px 4px}
+body.admin #dialog.member-profile-dialog .profile-compact-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;margin:0;padding:0}
+body.admin #dialog.member-profile-dialog .profile-compact-facts>div{padding:8px 0;border-bottom:1px solid #cbd9ec;min-width:0}
+body.admin #dialog.member-profile-dialog .profile-compact-facts dt{font-size:12px;color:var(--muted);margin-bottom:2px}
+body.admin #dialog.member-profile-dialog .profile-compact-facts dd{margin:0;font-weight:700;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+body.admin #dialog.member-profile-dialog .profile-answer{padding:8px 0;border-bottom:1px solid #cbd9ec}
+body.admin #dialog.member-profile-dialog .profile-answer h3{font-size:13px;margin:0 0 4px}
+body.admin #dialog.member-profile-dialog .profile-answer p{font-size:14px;line-height:1.5;margin:0}
+body.admin #dialog.member-profile-dialog .member-profile-actions{display:flex;flex-wrap:wrap;gap:8px;padding-top:10px;border-top:1px solid #cbd9ec;align-items:center}
+body.admin #dialog.member-profile-dialog .member-profile-actions>*{flex:1 1 auto;min-width:0;min-height:44px;font-size:13px;padding:8px 12px}
+@media(max-width:540px){
+ body.admin #dialog.member-profile-dialog .dialog-top{padding:10px 14px 0!important}
+ body.admin #dialog.member-profile-dialog #dialog-title{padding:0 14px 4px;font-size:19px}
+ body.admin #dialog.member-profile-dialog #dialog-body{padding:4px 14px 14px!important}
+ body.admin #dialog.member-profile-dialog .member-full-profile{gap:9px}
+ body.admin #dialog.member-profile-dialog .profile-compact-header{gap:8px;padding:8px}
+ body.admin #dialog.member-profile-dialog .profile-compact-header .avatar{width:40px;height:40px}
+ body.admin #dialog.member-profile-dialog .profile-compact-header h3{font-size:13px}
+ body.admin #dialog.member-profile-dialog .profile-compact-facts{grid-template-columns:1fr;gap:0}
+ body.admin #dialog.member-profile-dialog .profile-tab{font-size:12px;padding:5px}
+ body.admin #dialog.member-profile-dialog .member-profile-actions>*{font-size:12px;padding:6px 8px}
+}
