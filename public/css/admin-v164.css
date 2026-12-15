@@ -159,3 +159,17 @@ body.admin #dialog.member-profile-dialog .member-profile-actions>*{flex:1 1 auto
  body.admin #dialog.member-profile-dialog .profile-tab{font-size:12px;padding:5px}
  body.admin #dialog.member-profile-dialog .member-profile-actions>*{font-size:12px;padding:6px 8px}
 }
+
+
+/* Activation follow-up: same compact directory pattern, limited to this section. */
+.admin .activation-records .member-identity small{font-variant-numeric:tabular-nums;white-space:nowrap;overflow-wrap:normal}
+.admin .activation-records .member-name-link{min-height:32px;padding:2px 0}
+.admin .activation-records .table-wrap td[data-label="Last attempt"]{white-space:nowrap}
+.admin .activation-records .activation-email-tag{white-space:nowrap}
+.admin .activation-records .activation-failed{color:#a22532;background:#fff0f1}
+.admin .activation-records .table-actions{justify-content:flex-start}
+body.admin #dialog.activation-detail-dialog .member-full-profile{grid-template-rows:auto minmax(0,1fr) auto}
+body.admin #dialog.activation-detail-dialog .activation-note{font-size:12px;line-height:1.5;padding:10px 0 2px}
+body.admin #dialog.activation-detail-dialog #activation-detail-error:empty{display:none}
+body.admin #dialog.activation-detail-dialog #activation-detail-error{color:#a22532;font-size:13px;padding:6px 0}
+@container (max-width:590px){.admin .activation-records .table-wrap td[data-label="Last attempt"]{white-space:normal}}
