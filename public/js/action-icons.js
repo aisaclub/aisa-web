@@ -56,7 +56,7 @@ export function actionMode(label,{id='',compact=false,confirmation=false,primary
  return 'label';
 }
 export function enhanceAction(el){
- if(!el.matches(selector)||el.matches('.filter-tab,[data-photo]'))return;
+ if(!el.matches(selector)||el.matches('.filter-tab,[data-photo],[data-member-profile]'))return;
  const old=el.querySelector(':scope > .action-name');
  const raw=el.textContent.trim().replace(/^[↻+]\s*/,'').replace(/\s*[↗→]$/,'');
  const previous=el.dataset.actionLabel,explicit=el.getAttribute('aria-label');

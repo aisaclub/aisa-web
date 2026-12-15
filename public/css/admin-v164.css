@@ -89,3 +89,34 @@
 .admin .appointment-match:not([hidden]){display:grid;gap:9px;padding:14px;border:1px solid #d6e1ed;border-radius:10px;background:#f5f8fc}.admin .appointment-match[hidden]{display:none}.admin .appointment-match .appointment-status{font-size:13px;color:#465d78;overflow-wrap:anywhere}.admin .appointment-match a{color:#155bc7;font-weight:650;min-height:44px;display:inline-flex;align-items:center}.admin #member-match-status{margin:0;font-size:13px;line-height:1.5}.admin .appointment-match .member-cell{min-width:0;overflow-wrap:anywhere}
 
 .admin .recruitment-intro{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:0 0 16px}.admin .recruitment-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}.admin .recruitment-kpi{display:grid;gap:9px;min-width:0}.admin .recruitment-kpi span{font-size:13px;color:#465d78;overflow-wrap:anywhere}.admin .recruitment-kpi strong,.admin .recruitment-number{font-size:clamp(25px,3vw,36px);font-variant-numeric:tabular-nums;color:#102644}.admin .recruitment-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 16px}.admin .recruitment-grid>*{min-width:0}.admin .recruitment-grid .row{flex-wrap:wrap;gap:6px}.admin .recruitment-bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}.admin .recruitment-bars>div{display:grid;grid-template-rows:24px 112px auto;gap:4px;align-items:end}.admin .recruitment-bar-track{height:112px;display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid #d6e1ed}.admin .recruitment-bar-track i{width:65%;background:#155bc7;border-radius:4px 4px 0 0}.admin .recruitment-bars small{font-size:10px;color:#465d78}.admin .recruitment-grid progress{width:100%;accent-color:#155bc7;height:12px}.admin .recruitment-grid h2{font-size:19px}.admin .recruitment-grid small{overflow-wrap:anywhere}@media(max-width:1100px){.admin .recruitment-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:760px){.admin .recruitment-grid{grid-template-columns:1fr}.admin .recruitment-kpi{padding:12px}.admin .recruitment-bars{gap:2px}}
+
+
+/* Member directory only: preserve the existing Blue Clay theme and keep actions visible. */
+.admin .member-directory-records{container-type:inline-size;min-width:0}
+.admin .member-directory-records .table-wrap{overflow:auto}
+.admin .member-directory-records table{min-width:0;width:100%;table-layout:auto}
+.admin .member-directory-records td,.admin .member-directory-records th{padding:12px 14px}
+.admin .member-directory-records .member-cell{min-width:0;align-items:center}
+.admin .member-directory-records .member-identity{min-width:0;flex:1}
+.admin .member-directory-records .member-identity small{display:block;white-space:normal;overflow-wrap:anywhere}
+.admin .member-directory-records button.member-name-link{display:inline-block;max-width:100%;min-height:44px;padding:4px 0;background:transparent!important;color:inherit;border:0!important;box-shadow:none!important;border-radius:4px;font:inherit;font-weight:750;text-align:left;white-space:normal;overflow-wrap:break-word;word-break:normal;transform:none}
+.admin .member-directory-records button.member-name-link:hover{text-decoration:underline;text-underline-offset:3px}
+.admin .member-directory-records td[data-label="Programme"]{white-space:nowrap}
+.admin .member-directory-records td[data-label="Actions"]{min-width:0;width:1%;white-space:nowrap}
+.admin .member-directory-records .table-actions{gap:6px;flex-wrap:nowrap}
+.admin .member-directory-records .table-actions>*{flex-shrink:0}
+.admin .member-full-profile .member-profile-section{gap:10px}
+.admin .member-full-profile .detail-copy{white-space:pre-wrap;overflow-wrap:anywhere}
+.admin .member-full-profile .member-profile-actions{flex-wrap:wrap}
+.admin .member-full-profile .member-facts strong{overflow-wrap:anywhere}
+@container (max-width:590px){
+ .admin .member-directory-records .table-wrap table,.admin .member-directory-records .table-wrap tbody{display:block;width:100%;min-width:0}
+ .admin .member-directory-records .table-wrap thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .admin .member-directory-records .table-wrap tr{display:block;border-bottom:1px solid #dce5f0;padding:10px 14px}
+ .admin .member-directory-records .table-wrap td{display:grid;grid-template-columns:minmax(76px,100px) minmax(0,1fr);gap:8px;padding:6px 0;border:0;white-space:normal;width:auto}
+ .admin .member-directory-records .table-wrap td:before{content:attr(data-label);font-size:11px;font-weight:700;align-self:center}
+ .admin .member-directory-records .table-wrap td[data-label="Status"] .tag{justify-self:start;white-space:normal}
+ .admin .member-directory-records .table-wrap td[data-label="Actions"]{width:auto;min-width:0}
+ .admin .member-directory-records .table-wrap .table-actions{flex-wrap:wrap}
+ .admin .member-directory-records .table-wrap tr:last-child{border-bottom:0}
+}
