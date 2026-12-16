@@ -5,3 +5,5 @@ The member ID is the authoritative relationship. Linked appointments obtain name
 Spreadsheet appointment_visibility should use Members column Q (17), not duplicate_check column O (15). No new tab is required.
 
 Department is no longer a logical Committee attribute. The adapter accepts both the legacy physical column and a department-free layout, preserving positional alignment. Hide legacy column E until all production consumers are upgraded and verified; then delete E and verify downstream formulas and dependent reports. Do not delete it while older strict-schema deployments are serving traffic.
+
+Role is the sole appointment classification. The logical schema no longer uses level or reports_to. The public directory uses a single ordered grid, and the backend still enforces one appointment per member per session and exclusive executive positions. The adapter tolerates obsolete physical columns (department, level, reports_to) until migration is verified. Existing appointment IDs, member links, status and session history are retained.
