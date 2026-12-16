@@ -254,7 +254,7 @@ async function issueMemberLink(ss,r,origin,kind){
  await ss.flush();
  const link=origin+'/#membership/'+token,active=isActiveMember(r.status);
  const subject=active?'AISA | Your membership access':'AISA | Welcome! Activate your membership';
- const message='Hello '+r.full_name+',\n\n'+(active?'Your AISA membership access link is ready.':'Thank you for joining the Artificial Intelligence Student Association. Activate your membership using the button below.')+'\n\nMembership reference: '+memberId(r)+'\n\n'+link+'\n\nKeep this private email for future access. Your link has no scheduled expiry unless replaced or revoked. If you did not register, please ignore this message.';
+ const message='Hello '+r.full_name+',\n\n'+(active?'Your AISA membership access link is ready.':'Your AISA registration is recorded. Open your private link and confirm your membership.')+'\n\nMembership reference: '+memberId(r)+'\n\n'+link+'\n\nKeep this private link for future access. It has no scheduled expiry unless replaced or revoked. If you did not register, ignore this email.';
  let ok=false;try{ok=await mail(ss,r.email,r.full_name,subject,message,kind)}catch(e){}
  
  return ok;

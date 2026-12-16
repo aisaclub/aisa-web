@@ -1,4 +1,5 @@
 import {TABLES} from './core.mjs';
+import {EMAIL_LOGO_BASE64} from './email-logo.mjs';
 const S='https://sheets.googleapis.com/v4/spreadsheets/',D='https://www.googleapis.com/drive/v3/',G='https://gmail.googleapis.com/gmail/v1/users/me/',OWNER='aisaclub.uitmjasin@gmail.com',LOCK='aisa_v15_write_lock';
 const enc=encodeURIComponent,form=o=>Object.entries(o).map(([k,v])=>enc(k)+'='+enc(v)).join('&'),idOK=v=>typeof v==='string'&&/^[a-zA-Z0-9_-]{10,200}$/.test(v),keyOK=v=>typeof v==='string'&&/^(?:[a-f0-9-]{36}|[a-z0-9]+(?:-[a-z0-9]+)*-[a-f0-9]{8})\.(png|jpg|webp)$/.test(v);
 export class GoogleError extends Error{constructor(stage,status){super('Google '+stage+' failed ('+status+').');this.stage=stage;this.status=status}}
@@ -10,7 +11,13 @@ const wrap=s=>s.match(/.{1,76}/g)?.join('\r\n')||'';
 export function mimeMessage({to,subject,text,html},uuid){
  if(typeof to!=='string'||!/^[^\s<>@,;:\r\n]+@[^\s<>@,;:\r\n]+\.[^\s<>@,;:\r\n]+$/.test(to)||typeof subject!=='string'||!subject||subject.length>180||/[\r\n]/.test(subject)||typeof text!=='string'||typeof html!=='string')throw new GoogleError('mail-input',400);
  const boundary='aisa_'+uuid().replace(/-/g,''),sub=Array.from(subject).reduce((a,x)=>{if(!a.length||encodeURIComponent(a.at(-1)+x).length>90)a.push(x);else a[a.length-1]+=x;return a},[]).map(s=>'=?UTF-8?B?'+text64(s)+'?=').join('\r\n ');
- return text64(['From: Artificial Intelligence Student Association <'+OWNER+'>','To: '+to,'Reply-To: '+OWNER,'Subject: '+sub,'MIME-Version: 1.0','Content-Type: multipart/alternative; boundary="'+boundary+'"','','--'+boundary,'Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: base64','',wrap(text64(text)),'--'+boundary,'Content-Type: text/html; charset=UTF-8','Content-Transfer-Encoding: base64','',wrap(text64(html)),'--'+boundary+'--',''].join('\r\n')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
+ const related=boundary+'_related',cid='aisa-logo@aisa-club.pages.dev';
+ // Embed only the known first-party logo. No runtime image download, tracking pixel or recipient-specific image.
+ const logoSource='src="https://aisa-club.pages.dev/aisa-logo.png"',inline=html.includes(logoSource);
+ const content=inline?html.replaceAll(logoSource,'src="cid:'+cid+'"'):html;
+ const htmlPart=['Content-Type: text/html; charset=UTF-8','Content-Transfer-Encoding: base64','',wrap(text64(content))];
+ const body=inline?['Content-Type: multipart/related; boundary="'+related+'"; type="text/html"','','--'+related,...htmlPart,'--'+related,'Content-Type: image/jpeg; name="aisa-logo.jpg"','Content-Transfer-Encoding: base64','Content-ID: <'+cid+'>','Content-Disposition: inline; filename="aisa-logo.jpg"','',wrap(EMAIL_LOGO_BASE64),'--'+related+'--']:htmlPart;
+ return text64(['From: Artificial Intelligence Student Association <'+OWNER+'>','To: '+to,'Reply-To: '+OWNER,'Date: '+new Date().toUTCString(),'Subject: '+sub,'MIME-Version: 1.0','Content-Type: multipart/alternative; boundary="'+boundary+'"','','--'+boundary,'Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: base64','',wrap(text64(text)),'--'+boundary,...body,'--'+boundary+'--',''].join('\r\n')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
 }
 export function imageFormat(b,t){const sig=(a,o=0)=>a.every((v,i)=>b[i+o]===v);return t==='image/png'&&sig([137,80,78,71,13,10,26,10])?'png':t==='image/jpeg'&&sig([255,216,255])?'jpg':t==='image/webp'&&sig([82,73,70,70])&&sig([87,69,66,80],8)?'webp':''}
 
