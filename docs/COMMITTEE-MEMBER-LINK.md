@@ -1,0 +1,5 @@
+# Committee member lookup
+
+The member ID is the authoritative relationship. Linked appointments obtain name, student ID (admin only), academic programme, semester and interest from Members on each read. Profile photos are obtained from the member's private photo record; public display requires consent, a current active membership and an active appointment and session. Legacy photo URLs never override member consent. New or edited linked appointments clear redundant photo, programme and interest values. Existing physical columns and legacy name/student ID snapshots remain for compatibility with the deployed positional Sheets adapter and historical appointments. Do not delete columns until a separately tested coordinated schema migration. Unlinked legacy appointments are retained, with no public photo, and can link using their verified student ID on registration. Do not infer links from names alone.
+
+Spreadsheet appointment_visibility should use Members column Q (17), not duplicate_check column O (15). No new tab is required.
