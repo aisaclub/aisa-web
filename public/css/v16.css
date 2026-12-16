@@ -393,3 +393,14 @@ dialog.academic-dialog{width:min(700px,calc(100% - 28px));padding:0;max-height:9
  .registration-success-card .registration-reference{padding:9px 11px}
  .registration-reference strong{font-size:19px}
 }
+
+/* Registration consent and activation email guidance — scoped to registration. */
+.registration-photo-permission{display:grid;gap:8px;padding:12px 14px;border:1px solid #cbd9ec;border-radius:16px}
+.registration-photo-permission h3{font-size:15px;line-height:1.4;margin:0}
+.registration-photo-permission h3 small{font-size:11px;font-weight:600;margin-left:5px}
+.registration-photo-permission p,.registration-photo-permission>small{font-size:12px;line-height:1.5;margin:0}
+.registration-photo-permission .wizard-consent{margin:0;padding:8px 0}
+.registration-email-find{display:grid;gap:4px;border-top:1px solid #cbd9ec;padding-top:8px;min-width:0}
+.registration-email-find strong{font-size:13px;overflow-wrap:anywhere}
+.registration-email-find button{justify-self:start;font-size:12px;min-height:44px}
+.registration-email-find small:empty{display:none}
