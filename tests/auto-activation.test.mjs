@@ -1,0 +1,27 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createCore,TABLES} from '../migration/google-direct/core.mjs';
+const origin='https://aisa-club.pages.dev';
+test('24-hour activation is idempotent, excludes invalid and blocked records, preserves private access',async()=>{
+ let clock=Date.parse('2026-12-16T12:00:00Z');
+ const store=Object.fromEntries(Object.keys(TABLES).map(t=>[t,[]]));
+ store.Settings=[{Key:'academicSession',Value:'2026/2027'},{Key:'autoActivationBlocked_MEM000006',Value:true}];
+ const rec=(n,age,status='Awaiting email')=>({id:'MEM'+String(n).padStart(6,'0'),membership_id:'MEM'+String(n).padStart(6,'0'),registered_at:new Date(clock-age).toISOString(),consent_at:new Date(clock-age).toISOString(),student_id:'20260000'+String(n).padStart(2,'0'),email:'qa'+n+'@example.test',full_name:'TEST STUDENT',phone_number:'+60123456789',program:'CS230',semester:'Semester 2',ai_interest:'AI',expectation:'Learn practical skills',contribution:'Help organise events',status});
+ const day=86400000;
+ store.Members=[rec(1,day-1),rec(2,day),rec(3,day+1,'Suspended'),rec(4,day+1,'Withdrawn'),rec(5,day+1,'Rejected'),rec(6,day+1),rec(7,day+1,'Graduated'),{...rec(8,day+1),consent_at:''},{...rec(9,day+1),email:'invalid'},rec(10,day+1,'Active')];
+ const token='a'.repeat(64),hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token))),b=>b.toString(16).padStart(2,'0')).join('');
+ store.Membership_Access=[{member_id:'MEM000002',token_hash:hash,last_sent_at:1,activated_at:'',replacement_hash:''}];
+ const ss={rows:t=>store[t].map(x=>({...x})),save:(t,o)=>{const k=TABLES[t][0],i=store[t].findIndex(x=>x[k]===o[k]);if(i<0)store[t].push({...o});else store[t][i]={...store[t][i],...o}},remove:(t,id)=>{store[t]=store[t].filter(x=>x[TABLES[t][0]]!==id)},flush:async()=>{}};
+ const logic=createCore({clock:()=>clock});
+ assert.deepEqual(logic.autoActivationCandidates(ss).map(x=>x.id),['MEM000002']);
+ assert.deepEqual(logic.autoActivateDue(ss),{activated:1,remaining:0});
+ assert.equal(store.Members[1].status,'Active');assert.equal(store.Members[0].status,'Awaiting email');
+ assert.equal(store.Membership_Access[0].activated_at,'');assert.equal(store.Membership_Access[0].token_hash,hash);
+ assert.equal(store.Audit_Logs.filter(x=>x.action==='AUTO_ACTIVATION').length,1);
+ assert.deepEqual(logic.autoActivateDue(ss),{activated:0,remaining:0});
+ const pending=await logic.process(ss,'membership','POST',{token},origin);assert.equal(pending.active,false);assert.equal(pending.membershipActive,true);assert.equal(pending.accessConfirmationRequired,true);assert.equal(pending.profile,undefined);assert.equal(pending.checkin,undefined);
+ await assert.rejects(()=>logic.process(ss,'event-records','POST',{token},origin),{status:403});
+ const active=await logic.process(ss,'membership','POST',{token,activate:true},origin);assert.equal(active.active,true);assert.ok(store.Membership_Access[0].activated_at);assert.equal(store.Audit_Logs.filter(x=>x.action==='EMAIL_ACCESS_CONFIRMED').length,1);
+ clock++;assert.deepEqual(logic.autoActivateDue(ss),{activated:1,remaining:0});assert.equal(store.Members[0].status,'Active');
+ assert.deepEqual(store.Members.slice(2,9).map(r=>r.status),['Suspended','Withdrawn','Rejected','Awaiting email','Graduated','Awaiting email','Awaiting email']);
+});

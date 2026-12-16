@@ -1,0 +1,16 @@
+{
+  "name": "aisa-membership-auto-activation",
+  "main": "workers/membership-auto-activation.mjs",
+  "compatibility_date": "2024-09-23",
+  "workers_dev": false,
+  "preview_urls": false,
+  "triggers": {
+    "crons": [
+      "*/5 * * * *"
+    ]
+  },
+  "vars": {
+    "AISA_DIRECT_ENABLED": "1",
+    "AISA_PUBLIC_ORIGIN": "https://aisa-club.pages.dev"
+  }
+}
