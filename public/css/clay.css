@@ -829,3 +829,6 @@ dialog.aisa-confirm,.admin dialog.aisa-confirm,.public dialog.aisa-confirm{width
 .aisa-confirm .confirm-actions .confirm-danger{color:#fff;background:linear-gradient(180deg,#f27a7a,#c93a3a);border:2px solid #f59a9a;border-bottom:6px solid #962323;box-shadow:0 10px 16px -10px #962323}
 .aisa-confirm .confirm-actions [data-yes]:not(.confirm-danger){color:#fff;background:linear-gradient(180deg,#6aa1f5,#2f67d8);border:2px solid #7aa9f2;border-bottom:6px solid #1f4cb4}
 @media(min-width:480px){.aisa-confirm .confirm-actions{grid-template-columns:1fr 1fr}}
+
+/* Gallery loading and failure states retain the Clay theme. */
+.public .activity-media .gallery-main img[hidden],.public .activity-media .event-thumbs img[hidden]{display:none!important}.gallery-image-feedback{display:grid;justify-items:center;gap:10px;text-align:center;grid-area:1/1}.gallery-image-feedback:has(>p[hidden]):has(>button[hidden]){display:none}.public .activity-media .gallery-thumb-status{font-size:11px;color:#24466f;font-weight:700}.public .activity-media .event-thumbs button[data-image-state=failed]{border-style:dashed;opacity:1}.public .activity-media .gallery-zoom:disabled{opacity:.5;cursor:default}
