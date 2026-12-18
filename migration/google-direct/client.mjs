@@ -92,10 +92,12 @@ export function googleDirect(env,{fetcher=(url,init)=>globalThis.fetch(url,init)
    }
   }
   async function close(){
-   if(!held||poison)return;
-   // Never release another owner's lock, including after a late response.
-   try{await batch([del(guardId),del(LOCK)],'unlock');held=false}
-   catch(e){if(e.status===400||e.status===409){const ranges=(await meta()).namedRanges||[];if(!ranges.some(x=>x.namedRangeId===guardId)){held=false;return}}throw e}
+   if(!held)return;
+   // Atomically invalidate this owner's unique guard before relinquishing the mutex.
+   // Even when a prior write has an unknown outcome, a late Sheets write cannot
+   // apply after this guarded release. The poisoned session itself cannot retry.
+   for(let attempt=0;;attempt++){try{await batch([del(guardId),del(LOCK)],'unlock');held=false;return}
+   catch(e){if(e.status===400||e.status===409){const ranges=(await meta()).namedRanges||[];if(!ranges.some(x=>x.namedRangeId===guardId)){held=false;return}throw e}if(attempt>=2||!(e.status===429||e.status>=500))throw e;await sleep(500*2**attempt+Math.floor(jitter()*200))}}
   }
   const layouts={};let store;try{store=await read(names,layouts)}catch(e){await close();throw e}
   const ensure=t=>{if(!Object.hasOwn(store,t))throw new GoogleError('table-not-loaded',503);return store[t]},rows=t=>ensure(t).map(x=>({...x}));
