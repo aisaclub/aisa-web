@@ -1,5 +1,6 @@
 import {createCore,TABLES} from './core.mjs';
 import {directEnabled} from './config.mjs';
+import {coordinatorEnv} from './coordinator-env.mjs';
 import {googleDirect,configuredGoogle,GoogleError} from './client.mjs';
 export {configuredGoogle};
 const PUBLIC=['Settings','Members','Reference_Data','News','Activities','Activity_Gallery','Committee','Committee_Sessions','Advisors','Event_Registrations'],ADMIN=[...PUBLIC,'Membership_Access','Subscribers','Email_Templates','Email_Logs','Audit_Logs','Email_Queue'];
@@ -38,10 +39,11 @@ export async function directCall(request,env,action,method,body){
  const origin=new URL(request.url).origin,expected=env.AISA_PUBLIC_ORIGIN||official;
  if(origin!==expected||origin!==official&&env.GOOGLE_SPREADSHEET_ID===liveSheet)return {status:403,data:{error:'This deployment cannot access the live club database.'}};
  const stub=coordinator(env);if(!stub)return {status:503,data:{code:'coordinator-required',error:'The transaction coordinator is not configured. Contact AISA technical support.'}};
- try{return await stub.execute({spreadsheet:env.GOOGLE_SPREADSHEET_ID,origin,action,method,body,ip:request.headers.get('CF-Connecting-IP')||'unknown'})}
+ const credentials=coordinatorEnv(env);if(!credentials||!directEnabled(env))return {status:503,data:{error:'Production transaction configuration is unavailable.'}};
+ try{return await stub.executeV2({spreadsheet:env.GOOGLE_SPREADSHEET_ID,origin,action,method,body,ip:request.headers.get('CF-Connecting-IP')||'unknown'},credentials)}
  catch{console.error('AISA_COORDINATOR_REQUEST_FAILED');return {status:503,data:{code:'unconfirmed-write',error:'The request outcome could not be confirmed. Check your record before retrying.'}}}
 }
 export async function runAutoActivation(env){
- const stub=coordinator(env);if(!stub)throw Error('Transaction coordinator is not configured.');
- const result=await stub.activate(env.GOOGLE_SPREADSHEET_ID);if(!result||result.status!==200)throw Error('Automatic activation deferred: '+(result?.data?.code||'unknown'));return result.data
+ const stub=coordinator(env),credentials=coordinatorEnv(env);if(!stub||!credentials)throw Error('Transaction coordinator is not configured.');
+ const result=await stub.activateV2(credentials);if(!result||result.status!==200)throw Error('Automatic activation deferred: '+(result?.data?.code||'unknown'));return result.data
 }

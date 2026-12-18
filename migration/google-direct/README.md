@@ -28,3 +28,6 @@ A login attempt reads and updates only System_Limits, not all club tables. This 
 
 ## Current architecture
 The named-range lease descriptions above apply to legacy builds only. The current runtime requires AISA_TRANSACTIONS for all writes and creates no named ranges. See docs/TRANSACTION-COORDINATOR-CUTOVER.md before deploying. Public/admin reads no longer trigger automatic activation writes; scheduled activation and member access reconciliation use the coordinator.
+
+## Credentials at runtime (current)
+Only production Pages requires Google/session secrets. The bound Durable Object receives the allowlisted runtime configuration via private RPC, without persistent credential copies. The five-minute cron invokes the fixed, throttled activation tick on production Pages. Follow the current cutover guide instead of older duplicated-secret instructions above.

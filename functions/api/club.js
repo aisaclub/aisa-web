@@ -3,6 +3,7 @@ import {uitmPhoto} from './_uitm-photo.js';
 import {media} from './_media.js';
 import {directEnabled,configStatus} from '../../migration/google-direct/config.mjs';
 import {sheets,loginLimit,sheetsConfigured} from './_sheets.js';
+import {runAutoActivation} from '../../migration/google-direct/service.mjs';
 
 // Cache only successful, anonymous public directory responses at the Cloudflare edge.
 export async function cachedPublic(request,env,waitUntil){
@@ -23,7 +24,12 @@ export async function onRequest({request,env,waitUntil}){
  if(!['media-upload','community-upload','activity-asset-upload','register','profile-photo'].includes(action)&&method!=='GET'&&Number(request.headers.get('Content-Length')||0)>32000)return json({error:'Request too large.'},413);
  if(method!=='GET'&&!sameOrigin(request))return json({error:'Forbidden.'},403);
  try{
-  if(action==='health'&&method==='GET')return json({service:'AISA',release:'16.8-preview-direct',directEnabled:directEnabled(env),configuration:configStatus(env),sheetsConfigured:sheetsConfigured(env),adminConfigured:configured(env),mediaProvider:'Google Drive',mailProvider:'Official AISA Gmail API',backend:'Direct Google APIs'});
+  if(action==='activation-tick'){
+   if(method!=='GET')return json({error:'Method not allowed.'},405);
+   if(new URL(request.url).origin!=='https://aisa-club.pages.dev'||!sheetsConfigured(env)||!env.AISA_TRANSACTIONS)return new Response(null,{status:503,headers:{'Cache-Control':'no-store'}});
+   try{await runAutoActivation(env);return new Response(null,{status:204,headers:{'Cache-Control':'no-store'}})}catch{return new Response(null,{status:503,headers:{'Cache-Control':'no-store'}})}
+  }
+  if(action==='health'&&method==='GET')return json({service:'AISA',release:'16.8-preview-direct',transactionCoordinatorBound:!!env.AISA_TRANSACTIONS,directEnabled:directEnabled(env),configuration:configStatus(env),sheetsConfigured:sheetsConfigured(env),adminConfigured:configured(env),mediaProvider:'Google Drive',mailProvider:'Official AISA Gmail API',backend:'Direct Google APIs'});
   if(action==='uitm-photo'&&method==='GET')return await uitmPhoto(request);
   if(['media','media-upload','community-upload','activity-asset-upload','media-status','member-photo','committee-photo','membership-photo'].includes(action))return await media(request,env,action);
   if(action==='session'){
