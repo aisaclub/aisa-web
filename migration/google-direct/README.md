@@ -25,3 +25,6 @@ Admin Settings → Check connection performs a read-only check of all 17 Sheets 
 
 ## Short-lived write lock recovery
 A login attempt reads and updates only System_Limits, not all club tables. This preserves both per-client and global password-attempt limits. On an uncertain Sheets write, the session remains poisoned (never replay the write), but finally attempts atomic deletion of its unique guard and the mutex so other requests can proceed. Late guarded writes are rejected once the guard is removed. Release retries are bounded and only apply to the same owner. If the release cannot be confirmed, the existing V2 lease expiry is the fallback. Verify real records and mail delivery before repeating any uncertain registration or update. Do not use the legacy production writer concurrently or manually delete either of a V2 owner's ranges separately.
+
+## Current architecture
+The named-range lease descriptions above apply to legacy builds only. The current runtime requires AISA_TRANSACTIONS for all writes and creates no named ranges. See docs/TRANSACTION-COORDINATOR-CUTOVER.md before deploying. Public/admin reads no longer trigger automatic activation writes; scheduled activation and member access reconciliation use the coordinator.

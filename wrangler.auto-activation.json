@@ -12,5 +12,27 @@
   "vars": {
     "AISA_DIRECT_ENABLED": "1",
     "AISA_PUBLIC_ORIGIN": "https://aisa-club.pages.dev"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "AISA_TRANSACTIONS",
+        "class_name": "AisaTransactions"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "transactions-v1",
+      "new_sqlite_classes": [
+        "AisaTransactions"
+      ]
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
   }
 }
